@@ -569,3 +569,21 @@ npm run build
     只会让人误判「这个设置没用」。**做法：遇到重名键，先把它的每一处出现并列出来，写明各自计什么、默认多少、
     上限由谁决定，再动手。** 同类还有 `agents.defaults.model` 与 `agents.entries.*.model`、
     `bootstrapMaxChars` 与 `USER.md` 的固定 4000（后者只能降不能升）。
+
+82. **`gateway/config-tools/*` 与 `gateway/config-channels/*` 是第二十四层素材——配置层的外部面，写的是「同一份名单在两层里的空值方向相反」。**
+    第 213 批 20 篇里有 16 篇出自 `config-tools`（tool-policy 6、built-in-tools 4、custom-providers 4、sessions-and-subagents 2、github-identity 1），
+    4 篇出自 `config-channels`（mention-gating-and-history 2、commands 1、shared-policies 1）。这一层不写能力也不写接口，
+    写的是**一个键在哪个作用域生效、缺省往哪一端解释、改完要不要重启**：`tools.agentToAgent.allow` 省略或空是「全放开」
+    而代理级 `send: []` 是「全禁」、`models.mode: merge` 下 models 列表并不限制发现、`autoApproveChanges: false` 连完全访问也要人批、
+    `request.allowPrivateNetwork` 默认关闭反而是「退出精确源信任」。**判据：一个空值在两处含义相反 + 一条只能收紧的上限 +
+    一处配了但不生效的键，就能切 3–5 篇**（`tool-policy` 一页切 6 篇、`custom-providers` 一页切 4 篇）。
+83. **同名名单要先认层再改，两两都不同层。** 同一批里至少 4 篇的主线是「两个名字看起来一样的东西管的是两件事」：
+    `commands.allowFrom`（一旦设置就是命令与指令的唯一授权源）vs `commands.ownerAllowFrom`（所有者档位，且要看渠道能否证明发送者）、
+    `tools.sessions.visibility`（工具能碰到哪些会话）vs 运维侧的 `sessions.others`（一个人能看见哪些会话）、
+    `messages.visibleReplies`（直聊默认）vs `messages.groupChat.visibleReplies`（群聊默认，且 harness 级默认在这一层被忽略）、
+    `channels.<p>.dmHistoryLimit`（渠道侧窗口，按条数）vs 嵌入转录窗口（按用户轮次）。**做法：看到同名键先把每一处出现并列出来，
+    写清各自管谁、缺省多少、由哪一层覆盖，再动手；调错层既不生效也不报错。**
+84. **文档站拆页之后，索引页只剩锚点表，素材全在子页。** `gateway/config-tools`(7.5k) 与 `gateway/config-channels`(5.4k)
+    本轮核验为零正文的跳转表，每个旧锚点都指向新子页；若拿索引页的字数判断「这一棵没料」会整组跳过 12 个高密度子页
+    （`tool-policy` 24k、`custom-providers` 19k、`github-identity` 60k）。**判据：先数子页、再逐个 `.md` 直取看字数，
+    不要用父页正文长度评估子树产能。**

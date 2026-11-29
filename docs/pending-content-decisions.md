@@ -1233,3 +1233,61 @@ cron 的继承规则又不同 / 子代理 8 并发、5 准入、5 层深度 / US
 其余：`gateway/doctor/config-migrations`（86k，本轮仅略读）、`concepts/qa-e2e-automation` 余 5 页、
 `gateway/sandboxing/{images-and-setup,crabbox-backend,openshell-backend,supported-capability-matrix}`、
 `tools/acp-agents-setup`（20k）。以上均为 `.md` 直取可用、与既有 1125 篇无来源重叠的子树。
+
+## 三十三、第 213 批（2026-11-29）：教程首次开采工具配置层与渠道配置层（1125 → 1145）
+
+**一、基线**
+
+起始 HEAD `1e031eab`（含一条新闻 cron 提交）。工具 1293、原创池 1127（四条件通过 1127 == `tools.xml` 1127，
+池外 166 条为 noindex）、教程 1125、快讯 14（解读 ≥180 字 14 == `news.xml` 14）、工作区干净。
+按任务口径未动工具页与 `news.json`。`docs.openclaw.ai/sitemap.xml` 本轮 15582 条 `loc`、英文根路径 1479 条；
+`gateway/config-tools/*` 与 `gateway/config-channels/*` 两棵子树此前整组零采，14 个候选页 `.md` 直取 14/14 全部 200，
+正文 5.3k–60k。代理 `127.0.0.1:7897` 未起（curl exit 7），属「代理通道缺失」而非「素材缺失」，
+抓取与线上复核全部走 node 直连。
+
+**二、本批产出：教程页 20 条（1125 → 1145，`tutorials.xml` 1125 → 1145）**
+
+素材首次系统开采两棵此前零采的配置子树：`gateway/config-tools/{tool-policy,built-in-tools,custom-providers,sessions-and-subagents,github-identity}`
+（16 篇）与 `gateway/config-channels/{mention-gating-and-history,commands,shared-policies}`（4 篇）。
+两棵子树的索引页（`config-tools` 7.5k、`config-channels` 5.4k）本轮核验为纯锚点跳转表，无正文，选题全部从子页取。
+与既有 1125 篇 14 字滑窗跨文 0、批内 0（修正 2 处：与 `openclaw-sandbox-tool-policy-layers` 撞的「工具策略按名字过滤」、
+与 `openclaw-codex-tool-timeout-order` 撞的「作用于请求本身」）。
+
+二十条主线：档案只选工具不授权、full 与未设置档案在插件工具上不同 / `allow: ["write"]` 会带上 `apply_patch` 而
+`deny` 不会、allow 与 alsoAllow 不能并存 / 沙箱 MCP 白名单写的是前缀化后的服务器名（`Outlook Graph` → `outlook-graph`）/
+按模型的执行上限只往下压、人问胜过复核器自动 / 发件人键六种前缀与固定匹配顺序、代理级空对象也覆盖 /
+部署级白名单拒绝通配与工具组、空数组等于全禁、hook 改不动 / 委派审批三态（省略 / false 在 Full Access 下也算数 / true 是常驻授权）/
+重复护栏比名字与参数不比结果，第三次提示、第二十次结束回合 / 取回的字符上限被天花板钳制、字节上限有自己的区间 /
+媒体模型只有一份清单、capabilities 决定分流 / baseUrl 即网络信任决策（精确源 + 三类例外 + 私网开关是退出项）/
+strict 字段三处缺省方向相反、顶层指令只有两家默认开 / 无用量标成不可用而非零、估算补不回账单 /
+显式认证覆盖空凭据是错误不回落 / 全局空名单全放开而代理级 `send: []` 全禁 / 会话可见性默认全部、沙箱按派生钳制 /
+GitHub 执行前校验失败即拒绝、只注入一个变量家族 / 群聊可见回复切工具模式的「打字完沉默」与一次恢复重试 /
+账号级 `dms` 映射是整份替换、两个历史窗口计不同单位 / 所有者名单取决于渠道能否证明发送者。
+
+**三、新方法论 82–84（已写入 SOP）**
+
+- 82：`gateway/config-tools/*` 与 `config-channels/*` 是第二十四层素材——**配置层的外部面**，
+  写的是「同一份名单在两层里的空值方向相反」；判据「一个空值在两处含义相反 + 一条只能收紧的上限 + 一处配了但不生效的键」。
+- 83：**同名名单要先认层再改**。`commands.allowFrom`（命令授权唯一源）vs `commands.ownerAllowFrom`（所有者档位）、
+  `tools.sessions.visibility`（工具能看谁）vs 运维侧的 `sessions.others`（人能看谁），两两都不同层。
+- 84：**文档站拆页后，索引页只剩锚点表，素材全在子页。** `config-tools` 与 `config-channels` 两个索引页核验为纯跳转表
+  （7.5k/5.4k，零正文），若按索引页正文长度判「这一棵没料」会整组跳过；判据是子页数量与 `.md` 直取字数。
+
+**四、自检与提交**
+
+独立复算（与 `scripts/generate-sitemap.mjs` 同口径，按 `lib/tools.ts` 的 `toolPlainText`/`isCleanToolName` 实现）：
+工具 1293、原创池 1127、四条件通过 1127 == `tools.xml` 1127（池内未通过 0）；教程 1145、≥600 字 1145 ==
+`tutorials.xml` 1145；快讯 14 == `news.xml` 14；可索引合计 **1127 + 1145 + 14 = 2286**。
+20 个新 slug 全部命中 `tutorials.xml`；红线词 0（修正 1 处「实测」、1 处「体验」）、金额 0；标签闭合 20/20；
+h2 5–8；字数 785–1225；正文全部含 OpenClaw 自身名。
+`categories.json` 15 类 count 合计 1293 == 工具总数，无需重算。
+
+**五、下一批建议**
+
+`gateway/config-channels/{personal-messaging,community-chat,workplace-chat}` 三页本轮已抓未切，是最现成的产能
+（Telegram 的 `apiRoot` 只填根与本地文件根白名单、iMessage 的 SSH 包装三路径分别在哪解释与 TCC -1743、
+Discord 的 `presenceEvents` 快照播种与 300 秒静默/8 条 60 秒限速、`allowBots` 默认接受与 `"mentions"` 档、
+Matrix 的 `autoJoin` 默认关与代理/私网两个独立开关、Slack 的 `postAs: "user"` 只要一对 token）。
+`gateway/config-tools/{provider-examples,built-in-tools 余项}` 仍有未采事实（九个提供方的 worked config、
+`tools.exec` 的四个时间值、`tools.updatePlan` 的 kill switch 与 `progress_card` 改名映射）。
+`gateway/config-agents/*` 余量与 `gateway/doctor/config-migrations`（86k）仍未开采。以上均为 `.md` 直取可用。
