@@ -1291,3 +1291,56 @@ Matrix 的 `autoJoin` 默认关与代理/私网两个独立开关、Slack 的 `p
 `gateway/config-tools/{provider-examples,built-in-tools 余项}` 仍有未采事实（九个提供方的 worked config、
 `tools.exec` 的四个时间值、`tools.updatePlan` 的 kill switch 与 `progress_card` 改名映射）。
 `gateway/config-agents/*` 余量与 `gateway/doctor/config-migrations`（86k）仍未开采。以上均为 `.md` 直取可用。
+
+## 三十四、第 214 批（2026-11-30）：教程首次开采渠道文档层（1145 → 1167）
+
+**一、基线**
+
+起始 HEAD `c6c2a38e`（含一条新闻 cron 提交）。工具 1293、原创池 1127（四条件通过 1127 == `tools.xml` 1127，池外 166 条 noindex）、
+教程 1145、快讯 13（`news.xml` 13）、工作区干净。按任务口径未动工具页与 `news.json`。
+`docs.openclaw.ai/sitemap.xml` 本轮 15582 条 `loc`、英文根路径 1479、未采 1170；35 个候选页 `.md` 直取 35/35 全部 200
+（1.6k–85k），代理 `127.0.0.1:7897` 未起，属「代理通道缺失」而非「素材缺失」。
+
+**二、本批产出：教程页 22 条（1145 → 1167，`tutorials.xml` 1145 → 1167）**
+
+素材首次系统开采**渠道文档层**：`channels/telegram/{rich-messages,messaging}`、`channels/discord/*`、
+`gateway/config-channels/{personal-messaging,community-chat,workplace-chat,shared-policies}`、
+`tools/acp-agents/{quickstart,troubleshooting}`、`gateway/sandboxing/images-and-setup`、
+`gateway/security/running-the-audit`、`gateway/doctor/{running,provider-repairs}`、
+`concepts/qa-e2e-automation/{channel-qa-reference,whatsapp-and-credentials}`。
+与既有 1145 篇 14 字滑窗跨文 0、批内 0（修正 2 处：`openclaw-discord-access-control` 的 `ignoreOtherMentions` 描述、
+本篇与 `openclaw-telegram-*` 的 `actions.reactions` 同句）；红线词 0（1 处金额示例 `$400-600K` 改为泛指）、标签闭合 22/22；
+字数 941–1175；8 篇补入 OpenClaw 自身名。
+
+二十二条主线：`apiRoot` 只填根而 `trustedLocalFileRoots` 是宿主路径白名单 / `joinIntro` 默认开、每房间一次、读不到入群前历史 /
+多账号默认账号与「顶层单账号值提升」 / `allowBots` 三档不改可见性 / 2000 字符与 17 行两个上限 /
+`presenceEvents` 播种与 7.5 万人上限、300 秒静默与 8 条限速 / `thread` 三键与「0 等于关」 / `postAs: user` 的两套凭据 /
+Enterprise Grid 的 `team:` 限定与不可用清单 / Mattermost 三档 chatmode 与 callbackPath≠callbackUrl /
+审批 `target` 三档与「频道里只有审批人能按」 / 富消息默认关、20 列表格回落 / widget 的 QuickJS 试跑与 32KB/4KB /
+行内按钮五档与 62 字节回调 / 动作默认表里贴纸是例外、编辑不带旧键盘 / ACP 四个可用条件 /
+ACP 单条消息 64 MiB 与热会话保留旧值 / 默认镜像不含 Node 且不静默替换 / 浏览器容器 `--no-sandbox` 恒定与三个环境变量 /
+`security audit --fix` 只动三件事 / `doctor --lint` 三个退出码与裸 `--json` 恒 0 / QA 证据的三种姿态。
+
+**三、新方法论 85–87（已写入 SOP）**
+
+- 85：渠道文档层写「消息走哪一步、在哪被拒」，配置层写「键在哪个作用域」；判据「一份可用/不可用清单 + 一个身份模式 + 一条限速」，
+  一页可切 3 篇以上。高产点是**默认值与回落**，不是功能名。
+- 86：端到端测试的「通过」要分级，`user-path` / `direct-gateway` / `native-approval` 不可互换；写评测必须写「证据到哪一步为止」。
+- 87：官方明说自动修复只做三件事时，读者要的是「它不动什么 + 剩余手工顺序」，并提醒姿态警告不是漏洞证明。
+
+**四、自检与提交**
+
+独立复算（与 `scripts/generate-sitemap.mjs` 同口径，按 `lib/tools.ts` 的 `toolPlainText`/`isCleanToolName` 实现）：
+工具 1293、原创池 1127、四条件通过 1127 == `tools.xml` 1127（池内未通过 0）；教程 1167、≥600 字 1167 ==
+`tutorials.xml` 1167；快讯 13 == `news.xml` 13；可索引合计 **1127 + 1167 + 13 = 2307**。
+22 个新 slug 全部命中 `tutorials.xml`；`categories.json` 15 类 count 合计 1293 == 工具总数，无需重算。
+
+**五、下一批建议**
+
+`channels/telegram/{messaging 22k,threads-and-sessions,media,events,troubleshooting}` 与
+`channels/discord/{messaging,rich-messages,troubleshooting,sessions}` 已抓未切，是最现成的产能；
+`gateway/config-channels/shared-policies` 里 `channels.modelByChannel` 的 DM 键六种形态尚未成篇。
+`gateway/doctor/config-migrations`（85k）与 `gateway/doctor/gateway-and-services`（28k）本轮只略读；
+`concepts/qa-e2e-automation/{slack-qa,extending-the-stack,scenario-coverage}` 三页未切。
+`tools/acp-agents/{runbook,quickstart}` 余量、`gateway/security/{hardened-baseline,operator-incident-response}` 未采。
+以上均为 `.md` 直取可用、与既有 1167 篇无来源重叠。

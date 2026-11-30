@@ -12533,5 +12533,225 @@
     "date": "2026-11-29",
     "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
     "content": "<h2>两份名单，不是一份</h2><p>命令配置里有两个看着像的字段：一个是所有者名单，明确列出可以使用所有者专属命令、以及触发受所有者限制的频道动作的人；另一个是按提供方的允许名单，管的是谁能用命令与指令。文档特意说明两者是分开的。把一个人写进所有者名单，不会自动让他进入命令允许名单，反过来也一样。</p><h2>证明不了发送者，就只给一半</h2><p>关键的分档在这里：在传输层能证明消息是谁发的渠道上，所有者名单里的人就是网关所有者，他的回合拿到与所有者自己在控制台操作时相同的权限，包括运维工具与拉取请求类动作。文档列出能证明发送者的那一批渠道，覆盖了多数主流聊天平台与企业平台。而在其它渠道上——文档举的例子是一条同时承载短信的通路，另外还有中继聊天与纯短信——名单上的人仍然拥有所有者专属命令与工具，但拿不到运维权限；需要运维操作时，要走控制台或能证明身份的那两个渠道。</p><h2>为什么这条限制存在</h2><p>因为所有者权限里包含能改配置、能装插件、能操作仓库的那一类动作。仅仅「号码对」或「昵称对」不足以支撑这个级别：这些标识在网络层是可伪造的，或者至少无法证明就是本人。所以系统把「你能用所有者命令」与「你是所有者」拆成两级，给了前者而不给后者。</p><h2>身份关联会改结果</h2><p>文档补了两条与关联有关的分支：名单上的人，如果他的渠道身份同时关联到一个用户档案，他仍然是所有者；反过来，一个已关联但不在名单上的身份，拿到的是那个档案在控制台里的权限。也就是说，关联本身不会把人提升成所有者，也不会把名单上的人降级。</p><h2>命令允许名单是唯一授权源</h2><p>另一条容易忽略的规则：按提供方的命令允许名单一旦设置，它就是命令与指令的唯一授权来源。例外是以运维管理员身份接入的网关客户端，因为他们本来就能改这份名单。没有设置时，命令授权才跟随渠道允许名单与配对状态走，渠道名单里的访问组条目会被自动展开。所以「名单设了但有人进不来」通常不是漏了谁，而是这份名单一旦存在就不再看别处。</p><h2>代价高的那几个命令</h2><p>同一节里还有几条与权限挂钩的开关：shell 命令需要执行提权开启，且发送者在提权允许名单里；配置命令能读写主配置文件，对网关聊天客户端来说，持久的写入还需要运维管理员权限，只读的展示则对普通写权限客户端仍然可用；插件与 MCP 命令各自有独立开关；重启命令默认开启，关掉会同时禁用外部信号触发的重启。这些开关与所有者名单是叠加关系，不是替代关系——名单对、开关没开，命令照样不可用。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-apioroot-and-local-file-roots",
+    "title": "自建 Telegram Bot API：apiRoot 只填到根，本地文件另有一张宿主路径白名单",
+    "summary": "apiRoot 指的是 Bot API 的服务根地址，不是带 token 的完整接口地址；把自建服务的数据卷挂到网关主机后，还要用 trustedLocalFileRoots 显式列出可读的宿主路径，容器内的路径会被映射进这些根，其余绝对路径仍然拒绝。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/personal-messaging",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>apiRoot 是根，不是接口全地址</h2><p>把 OpenClaw 的 Telegram 渠道指向自建 Bot API 服务时，配置项叫 <code>apiRoot</code>。文档对它的定义很窄：它是 Bot API 的服务根，写 <code>https://api.telegram.org</code> 或你自己的自建/代理根地址，不能写成带 <code>/bot&lt;TOKEN&gt;</code> 的完整调用地址。token 有单独的字段，根地址里再塞一遍 token 只会让后续请求拼出双重路径。文档还提到一个细节：如果历史上误加了尾部，<code>openclaw doctor --fix</code> 会把这个多余的 <code>/bot&lt;TOKEN&gt;</code> 后缀删掉。所以排障时先看根地址是否干净，再怀疑 token 本身。</p><h2>自建服务默认读不到网关主机上的文件</h2><p>自建 Bot API 服务跑在 <code>--local</code> 模式下时，它自己保存收到的文件。OpenClaw 这台网关主机要读这些文件，就必须知道它们落在哪个目录。这时用到的是 <code>trustedLocalFileRoots</code>：它列的是宿主路径，也就是你把自建服务的数据卷挂到网关主机上的那个位置。文档给的例子是 <code>/srv/telegram-bot-api-data</code>。可以配数据根，也可以配到按 token 分的子目录。</p><p>这里有一层容器路径的换算：自建服务容器内部习惯把数据放在 <code>/var/lib/telegram-bot-api</code>，而这个路径要被映射到你在 <code>trustedLocalFileRoots</code> 里写的那几个根上。换句话说，白名单认的是宿主视角的路径，容器视角的路径由部署时的挂载关系负责对上。</p><h2>白名单之外仍然拒绝</h2><p>这是一张正面清单，不是一次性的开关。文档明确写了「其它绝对路径保持拒绝」。也就是说，即使自建服务能读到某个文件，只要那个文件所在的目录没有被列进 <code>trustedLocalFileRoots</code>，OpenClaw 这一侧依然不会去读。排查「文件收到了但内容为空」这类问题时，先确认文件实际落盘目录在白名单内，再确认容器内路径与宿主路径的映射关系。</p><h2>多账号时默认账号要写死</h2><p>Telegram 支持按账号组织配置。账号里可以各自带 token，也可以用 <code>tokenFile</code>，但文档限定它必须是普通文件，符号链接会被拒绝；默认账号还允许用环境变量作为回落。当账号数量达到两个以上，文档建议显式指定默认账号：要么写 <code>defaultAccount</code>，要么让账号集合里存在名为 <code>default</code> 的那一项。理由是回落路由在这种情况下不再可靠，而 <code>openclaw doctor</code> 会在缺失或无效时给出警告。</p><h2>另外两个容易被忽略的开关</h2><p>一是 <code>configWrites</code>。设成 <code>false</code> 会挡掉由 Telegram 侧发起的配置写入，包括超级群 ID 迁移和聊天里的配置设置/取消命令。二是 <code>actions.reactions</code>，它同时控制两件事：给消息加反应，以及列出当前聊天允许的标准与自定义反应。把这两件事当成一个开关，能省掉一处「明明开了反应却列不出表情」的困惑。</p><h2>网络层的一个默认值</h2><p>渠道的 <code>network.dnsResultOrder</code> 默认是 <code>ipv4first</code>。文档给的理由很直接：避免常见的 IPv6 取址失败。自建服务或代理环境里出现「偶发连不上」，可以先确认这个默认值有没有被改掉，再去看代理链。</p>"
+  },
+  {
+    "slug": "openclaw-join-intro-once-per-room",
+    "title": "入群自我介绍默认开着，而且每个房间只发一次",
+    "summary": "Telegram、Discord、Slack、Matrix、LINE 的 joinIntro 默认都是开启的，机器人加入允许的房间后会发一条介绍；它读不到入群之前的历史，私聊里从不触发，每个房间只发一次，且可以按账号单独关掉。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/shared-policies",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>默认是开的，不是默认沉默</h2><p>OpenClaw 的多个渠道都有一个叫 <code>joinIntro</code> 的键，默认值为真。含义是：当机器人加入一个被允许的群、服务器或房间时，它会发一条介绍。这条介绍不是固定文案，而是用这个房间已有的信息拼出来的。Telegram 用群标题、群描述和可读的置顶消息；Slack 用频道名、用途或主题，加上能读到的近期消息；Matrix 用房间名、主题，以及最多一百条可读的近期消息；Discord 优先发在系统频道，没权限就选第一个能看能发的文本频道。若想彻底关掉，把 <code>joinIntro</code> 设为 <code>false</code>；多账号场景下可以只在某个账号上关，写法是 <code>accounts.&lt;id&gt;.joinIntro</code>。</p><h2>读不到入群之前的历史</h2><p>这条介绍的素材边界，各渠道写得都很清楚。Telegram 明说它的 Bot API 无法读取入群之前的历史，所以介绍只能依赖标题、描述与置顶。LINE 更进一步：它连多人房间的名字与主题都不暴露，Messaging API 也读不到既往消息，所以能用上的信息更少。Discord 的限定条件是「机器人能读消息历史」时才带上近期消息，最多一百条。Matrix 则把失败路径写进了文档：如果历史读取失败，介绍会降级成只有元数据的一版，而不是整条不发。</p><h2>什么时候不触发</h2><p>文档列出的不触发情形比触发情形更有用。所有渠道一致的一条：私聊里从不触发。Matrix 额外列了四种：未被接受的邀请、启动时的房间快照、把机器人留在房间里的成员变更、以及直接房间，都不算「加入」。Discord 是每个服务器一次，Slack 是每个频道一次，Telegram 与 LINE 是每个房间一次。把「一次」理解成幂等而不是去重，更容易对上现象：同一个房间第二次加入不会再发。</p><h2>它和提及门控是两回事</h2><p>新手常把介绍当成「机器人会主动说话」的证据，接着以为群里不 @ 也会回。这两件事没有关系。介绍是一次性的入场动作，回复仍然受群策略与提及门控约束。Discord 里另有一个 <code>ignoreOtherMentions</code>，管的是消息指向了别的身份时要怎么处理；它不改变入场介绍，也不改变点名时的优先顺序。</p><h2>排查时的顺序</h2><p>如果加了群却没看到介绍，按这个顺序核对：房间是否在允许名单内（群策略默认是白名单，未在名单里的房间根本不进入后续流程）；账号级是否把 <code>joinIntro</code> 关掉了；该房间此前是否已经发过一次；若是 Matrix，是不是属于上面那四种不算加入的情形。反过来，如果介绍内容太单薄，多半是渠道本身不给历史，而不是配置写错。</p>"
+  },
+  {
+    "slug": "openclaw-channel-multi-account-default-promotion",
+    "title": "多账号渠道的默认账号不是随便挑的：环境变量只喂默认账号",
+    "summary": "省略 accountId 时会用名为 default 的账号，环境变量里的 token 也只对默认账号生效；从单账号改多账号时，顶层那份单账号配置会被提升进账号表，多数渠道进 accounts.default，Matrix 可能保留已有的命名目标。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/shared-policies",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>省略 accountId 等于点名 default</h2><p>OpenClaw 的渠道配置支持一份账号表，每个账号有自己的 id。文档对默认值的说法很短：<code>default</code> 这个 id 会在省略 <code>accountId</code> 时被使用，命令行与路由都按这个规则走。这解释了一类常见现象——配置里明明写了三个账号，命令却总是打到第一个。它不是在按顺序挑，而是在找那个叫 <code>default</code> 的项。</p><h2>环境变量只喂默认账号</h2><p>同一个页面上还有一句限定：环境变量形式的 token 只适用于默认账号。也就是说，把第二个账号的 token 放进环境变量不会生效，它必须写进那个账号自己的配置项。多个渠道的文档都在重复这一点，Slack 甚至把它写成两个环境变量的组合，并明确说是「默认账号的环境回落」。排查「新账号起不来」时，先看凭据是不是被塞进了只能管默认账号的位置。</p><h2>基础设置继承，账号值优先</h2><p>账号表之下的继承关系也写得很细。频道根上的设置对所有账号生效，除非某个账号自己覆盖。对于 Discord、Google Chat、iMessage、Microsoft Teams、Signal、Slack、Telegram、WhatsApp 这几个渠道，账号级省略 <code>groupPolicy</code> 或 <code>dmPolicy</code> 时会继承频道策略；账号上写了显式值就赢，包括写成白名单或配对。两者都没有配时，群访问停在白名单，私聊用配对。WhatsApp 多一层：它会先从 <code>accounts.default</code> 继承共享设置，再回落到频道根。Google Chat 则是把共享的 <code>accounts.default</code> 设置放在根设置之下。</p><h2>从单账号转多账号时的「提升」</h2><p>这是最容易踩的一步。原本是顶层单账号写法，后来用命令行新增了一个非默认账号，OpenClaw 会先把顶层那份账号范围的单账号值提升进账号表，让原来那个账号继续工作。多数渠道把它移进 <code>accounts.default</code>；Matrix 可以保留一个已经存在的同名或默认目标，而不是硬塞一个新的。Microsoft Teams 提升的是原来的机器人身份，同时保留根上的共享策略。文档还提到 <code>openclaw doctor --fix</code> 会修这种混合形状，规则同上。</p><h2>把账号路由到不同代理</h2><p>账号不只是凭据的分组，也是路由的单位。绑定表的匹配项里可以写 <code>accountId</code>，从而让不同账号落到不同代理。而只写了渠道、没写账号的老绑定，会继续匹配默认账号；账号级绑定是可选的，不是必需的。迁移配置时若发现某个账号的消息全跑到了一个代理上，先看绑定是不是还停留在「只有渠道」的形状。</p><h2>该显式就显式</h2><p>文档在多处给出同一个建议：账号数量到两个以上时，把默认账号写明确。理由不是配置洁癖，而是回落规则在账号表变长之后不再直观——它既可能是排序后的第一个，也可能被 <code>defaultAccount</code> 改写，还可能因为账号 id 不存在而静默失效。写死一个存在的 id，是这类问题里成本最低的修法。</p>"
+  },
+  {
+    "slug": "openclaw-discord-allow-bots-three-states",
+    "title": "Discord 里允不允许别的机器人触发：三档，而且不改它能看见什么",
+    "summary": "allowBots 默认接受机器人消息，可以改成 false 完全关闭，也可以改成 mentions 要求必须 @ 当前机器人；这个开关只影响能不能触发回合，不影响历史与人工选定回复目标里的机器人消息可见性。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/community-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>三个值，不是两个</h2><p>OpenClaw 的 Discord 渠道有个 <code>allowBots</code> 键。文档对它的描述是：机器人发的消息默认会被接受，走正常的提及与访问规则；把它设成 <code>false</code> 会关闭机器人触发的回合；设成字符串 <code>mentions</code> 则要求有一条指向当前机器人的有效提及。第三档容易被漏掉，因为它不是布尔值。实际配置里写成 <code>true</code>、<code>false</code>、<code>\"mentions\"</code> 三种，语义完全不同。</p><h2>自己的消息始终被过滤</h2><p>无论选哪一档，文档都补了一句：机器人自己发的消息仍然会被过滤。这是防止自问自答的第一道闸。它和第二道闸不是同一件事——第二道是跨机器人的回环保护，配置位置在渠道默认层，文档给的名字是 <code>channels.defaults.botLoopProtection</code>，可以先在默认层设一对机器人之间的预算，再只在需要不同限额的渠道或账号上覆盖。</p><h2>可见性不受这个开关管辖</h2><p>文档特意写明了边界：这个设置不会把能访问到的机器人消息从历史里藏起来，也不会让它从人工选定的回复目标里消失；补充上下文的可见性由另一个键 <code>contextVisibility</code> 管。这条区分很关键。有人为了「别让机器人互相说话」把 <code>allowBots</code> 关掉，随后发现模型仍在引用别的机器人的历史消息，就以为开关没生效；其实生效了——它拦的是触发，不是读取。</p><h2>和提及门控叠加</h2><p><code>mentions</code> 这一档是叠在提及门控之上的，不是替代。也就是说，即使写了 <code>mentions</code>，频道本身若要求 @，两条都要满足；而频道若设了 <code>requireMention: false</code>，机器人消息仍需要一条指向自己的提及才能触发。文档在 Discord 的服务器配置里还提供了 <code>ignoreOtherMentions</code>，用于丢掉那些 @ 了别人（或回复了另一个非 webhook 机器人）却没 @ 当前机器人的消息；明确 @ 当前机器人时这一条优先。</p><h2>什么时候该用哪一档</h2><p>按文档给出的语义归纳：如果频道里只有人类，保持默认即可，机器人消息本来就少；如果频道里有多个自动化程序，且不希望它们互相唤醒，写 <code>false</code> 最干净；如果确实需要机器人之间协作、但只希望在明确点名时响应，写 <code>mentions</code>，并把频道的提及要求一并打开。三档之外没有第四种「只接受某些机器人」的写法，需要按发送者过滤时，要用服务器或频道的 <code>users</code> 名单来做。</p>"
+  },
+  {
+    "slug": "openclaw-discord-two-message-ceilings",
+    "title": "Discord 一条消息两个上限：2000 字符和 17 行",
+    "summary": "textChunkLimit 管的是字符数，maxLinesPerMessage 管的是行数，默认 17 行，即使整条消息没到 2000 字符也会被拆开；另外 suppressEmbeds 默认开着，出站链接不会展开成预览卡片。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/community-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>两个独立的上限</h2><p>OpenClaw 的 Discord 渠道配置里有两个容易被当成同一件事的键。<code>textChunkLimit</code> 出现在示例中的值是 2000，管的是字符数；<code>maxLinesPerMessage</code> 的默认值是 17，管的是行数。文档对这一条的解释是「即使低于 2000 字符，也会拆分过高的消息」。也就是说，一条只有几百字符、但排了三十行的列表，仍会被切开。反过来，一行很长的段落只要没超字符上限，就不会因为行数被拆。</p><h2>为什么会多出这个行数上限</h2><p>Discord 客户端对「一条消息能有多高」有自己的显示约束，长消息在移动端会占满整屏并影响滚动。按行数切分是对显示效果的处理，不是协议限制。理解这一点之后，调参就有方向了：想让表格类内容保持完整，调的是行数；想让长段落不被截断，调的是字符数。两个都调大，单条消息会更长，但读者要滚动的距离也更大。</p><h2>链接不展开是默认行为</h2><p>另一个默认值在同一个页面上：<code>suppressEmbeds</code> 默认为真，所以出站消息里的网址不会自动展开成 Discord 的链接预览。文档补了两条例外：显式给出的 embeds 负载仍然正常发送；单条消息的工具调用可以自己覆盖这个开关。</p><p>这条默认对导航、日志类输出很有用——一条消息里出现十几个网址时，若每个都展开，版面会被预览卡片占满。但做公告类内容时，如果希望链接带预览，就要显式打开，或者在单条消息上覆盖。</p><h2>分片与流式是两套机制</h2><p>不要把这三个键和流式混在一起。Discord 的预览流式默认是关的，需要显式设置 <code>streaming.mode</code> 才会开启，可选 <code>progress</code>（一条被反复编辑的工具/进度消息）、<code>partial</code> 或 <code>block</code>。分片发生在「一条最终消息太长」的时候，流式发生在「答案还没生成完」的时候。两者都会让读者看到多条或被编辑的消息，但触发条件不同。</p><p>文档还提醒旧键已经不再被运行时读取：<code>streamMode</code>、<code>chunkMode</code>、<code>blockStreaming</code>、<code>draftChunk</code>、<code>blockStreamingCoalesce</code> 这几个扁平键，需要 <code>openclaw doctor --fix</code> 迁移到 <code>streaming</code> 下的新结构。改完没效果时，先确认写的是新键。</p><h2>调参的顺序</h2><p>遇到「消息被切得七零八落」，先看行数上限是不是 17 这个默认值；遇到「长回答被截成两段」，先看字符上限；遇到「一条命令回了七八条消息」，那多半是流式或工具进度在起作用，而不是分片。三类现象对应三个不同的键，混着调通常只会把问题挪个位置。</p>"
+  },
+  {
+    "slug": "openclaw-discord-presence-events-budget",
+    "title": "谁上线了要广播给 agent：播种、7.5 万人上限与两条限速",
+    "summary": "presenceEvents 把成员从离线变为在线的信号路由进一个频道当作系统事件；它从 GUILD_CREATE 快照播种，超过 7.5 万成员的公会需要先有一次显式离线更新，并且受 300 秒静默窗口与每分钟 8 条的限速约束。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/community-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>它解决的是「人在不在」</h2><p>OpenClaw 的 Discord 服务器配置里有个 <code>presenceEvents</code>，作用是把人类成员的可用性变化，路由到一个指定的 Discord 频道，作为代理的系统事件。它不是给机器人加一个在线状态，而是把「某人现在可用了」变成 agent 能看到的一条事件。配置里要给出 <code>channelId</code>，事件就往那个频道投。</p><h2>三道可见性门槛</h2><p>文档把「谁的变化会被转发」拆成三层。第一层是频道可见性：合格的成员必须能看到那个 <code>channelId</code>；公开线程继承父频道可见性，私有线程还额外要求成员资格或「管理线程」权限。第二层是发件人名单：成员还要通过服务器或目标频道的 <code>users</code>/<code>roles</code> 白名单。第三层是 <code>presenceEvents.users</code>，它可以在这个基础上再收窄一次。三层是求交关系，任一层不通过就不会产生事件。</p><h2>播种与「首次见到」</h2><p>状态从哪来？文档说它从完整的 <code>GUILD_CREATE</code> 快照里播种当前在线成员，之后观察发生的离线到在线跃迁。这里有个明确的口径：对于一个在快照里没出现过的成员，之后第一次收到在线信号会被当作「新可用」，而不去断言他究竟是刚上线还是快照之后才入群。写自动化时要接受这个模糊性——事件说「现在可用」，不说「刚刚上线」。</p><h2>7.5 万人的硬边界</h2><p>超过 Discord 七万五千人快照上限的公会，需要先有一次显式的离线更新，否则播种不完整。这是渠道侧的限制被直接写进了行为说明。对超大社区，这意味着上线初期会有一段「状态不全」的窗口，靠一次离线刷新补齐，而不是等它自己长出来。</p><h2>两条限速与一个冷却</h2><p>限速有两个。一个是 <code>reconnectSuppressSeconds</code>，默认 300 秒：新的网关会话建立时，公会在线状态正在重建，这段时间内静默，设 0 关闭。文档补了一句容易忽略的话——恢复的会话不会启动这个静默窗口。另一个是 <code>burstLimit</code>/<code>burstWindowSeconds</code>，默认是每 60 秒滑动窗口内成功入队 8 条，按公会计。除此之外还有每人 8 小时的再次问候冷却，这是旧有机制，仍然有效。</p><h2>前置条件不止一个</h2><p>要让这套事件真正工作，需要三样东西同时成立：<code>channels.discord.intents.presence</code> 为真、在 Discord 开发者门户里开启了特权的 Presence Intent、以及一个启用的 agent 心跳。缺任何一样，事件都不会来。排障时先确认这三项，再去怀疑名单与限速——后者只会让事件变少，不会让它完全没有。</p>"
+  },
+  {
+    "slug": "openclaw-slack-thread-history-scope",
+    "title": "Slack 线程里能看见多少历史：三个键决定，写 0 是关掉",
+    "summary": "thread.historyScope 决定线程会话只看本线程还是共享频道历史，inheritParent 会把父频道转录复制进新线程，initialHistoryLimit 默认 20 且写 0 表示不抓线程历史；另外原生流式与打字状态都需要一个回复线程目标。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/workplace-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>三个键各管一段</h2><p>OpenClaw 的 Slack 渠道里，<code>thread</code> 配置下有 <code>historyScope</code>、<code>inheritParent</code>、<code>initialHistoryLimit</code>。文档给的默认值分别是 <code>thread</code>、<code>false</code>、<code>20</code>。三者的分工是：范围决定会话能看见哪一块历史，继承决定新线程要不要复制父频道的转录，初始上限决定新线程会话启动时抓多少条既有消息。</p><h2>范围是「只看线程」还是「看整个频道」</h2><p><code>historyScope</code> 只有两个取值。默认的 <code>thread</code> 表示线程会话只拥有本线程的上下文；换成 <code>channel</code> 则与频道共享历史。这个选择的后果不在功能上，而在「同一个问题问第二遍时它记不记得」：线程隔离的会话更干净，但会丢掉频道里此前讨论过的前提；共享范围的会话记得更多，也更容易被无关内容带偏。</p><h2>继承是把父频道抄一份</h2><p><code>inheritParent</code> 默认关闭。打开后，新线程会拿到父频道的转录副本。注意「副本」这个词：它是在线程会话建立时复制过去的历史，不是一条实时共享的引用。所以打开它并不会让线程持续看到频道后续的对话，只解决「刚开线程时一片空白」的问题。</p><h2>20 条与 0</h2><p><code>initialHistoryLimit</code> 默认 20，作用是限定新线程会话启动时抓取多少条既有线程消息。文档特别写了 <code>0</code> 的语义：关闭线程历史抓取。这又是一个「零不是最小值而是关闭」的例子。把它设成 0 之后，线程会话从第一条消息开始，之前刷屏的内容不会进入上下文，适合那些把线程当作一次性任务的用法。</p><h2>流式需要回复线程</h2><p>同一页面上还有一条与线程相关的限制：Slack 的原生流式，以及助手式的「正在输入」线程状态，都需要一个回复线程目标。默认的 <code>progress</code> 模式在没有回复线程时——包括普通的顶层私聊——只发最终答案，中间过程不会以预览形式出现。文档列出了三种会切到预览的写法：设置 <code>streaming.progress.style</code>、设置 <code>streaming.progress.toolProgress</code>、或把 <code>streaming.progress.nativeTaskCards</code> 设为 <code>false</code>。线程内的回合、Agent View、Assistant View，以及显式指定 <code>off</code>/<code>partial</code>/<code>block</code> 的模式，各自保持原有行为。</p><h2>读的时候注意迁移</h2><p>Slack 的流式键也做过一轮重命名。文档说明旧写法 <code>streamMode</code>、布尔型 <code>streaming</code>、<code>chunkMode</code>、<code>blockStreaming</code>、<code>blockStreamingCoalesce</code>、<code>nativeStreaming</code> 已经不再被运行时读取，需要用 <code>openclaw doctor --fix</code> 迁到 <code>streaming.{mode,chunkMode,block.enabled,block.coalesce,nativeTransport}</code>。改完不生效时，先确认自己写的是新结构而不是旧键名。</p>"
+  },
+  {
+    "slug": "openclaw-slack-post-as-user-credentials",
+    "title": "以真人身份发 Slack 消息：两套凭据，而且没有 bot token 的位置",
+    "summary": "postAs 设成 user 后，Slack 渠道以授权人的身份收发消息；Socket Mode 需要 userToken 配 appToken，HTTP 模式需要 userToken 配 signingSecret，两种组合都不需要 bot token 或机器人用户。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/workplace-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>这个模式和机器人模式不是同一套凭据</h2><p>OpenClaw 的 Slack 渠道默认用机器人身份工作，凭据是 <code>botToken</code>，Socket Mode 再加 <code>appToken</code>，HTTP 模式改用 <code>signingSecret</code>。文档另给了一条路：把 <code>postAs</code> 设为 <code>user</code>，渠道就以授权人的身份收发消息。这时凭据组合变了，而且变化很彻底——不再需要 bot token，也不再需要机器人用户。</p><h2>两种传输模式各自要什么</h2><p>文档把组合写死了。走 Socket Mode：需要 <code>userToken</code> 加 <code>appToken</code>。走 HTTP 模式：需要 <code>userToken</code> 加 <code>signingSecret</code>。共同点是 <code>userToken</code> 必在其中；差别在于长连接靠 <code>appToken</code>，回调靠签名密钥。准备开这个模式时，先确定用哪种传输，再按对应组合去申请权限与订阅事件，顺序反过来会白申请一批 scope。</p><h2>四个凭据都能写成引用</h2><p>文档说明 <code>botToken</code>、<code>appToken</code>、<code>signingSecret</code>、<code>userToken</code> 都接受明文，也接受 SecretRef 对象。用引用形式时，账号快照会额外暴露每个凭据的来源与状态字段，比如 <code>botTokenSource</code>、<code>botTokenStatus</code>、<code>userTokenStatus</code>、<code>appTokenStatus</code>，HTTP 模式下还有 <code>signingSecretStatus</code>。</p><p>这里面有个状态值值得专门记住：<code>configured_unavailable</code>。它的含义不是「没配」，而是「通过 SecretRef 配了，但当前这条命令或运行路径解析不到这个值」。这两种情况在排障时结论完全不同——前者要去补配置，后者要去查密钥后端与解析环境。</p><h2>身份切换会改变谁在说话</h2><p>用机器人身份时，Slack 里显示的是应用；用用户身份时，显示的是授权的那个真人。文档把这称为「以真人身份发」，并在用户身份的说明里给出权限与事件订阅的要求。这带来的实际影响不只是署名：可用的动作、能被搜索到的范围、以及对方看到的信任程度都会不同。对需要代表本人回复的场景这是必要的，对公告类场景则可能不合适。</p><h2>群私聊还有一层限制</h2><p>同一页面上有条限制与凭据无关但常一起踩：<code>dm.groupEnabled</code> 与 <code>dm.groupChannels</code> 只能过滤应用已经是成员的群私聊（MPDM）。文档说得很直接——它们无法让应用看见一个它从未加入的既有群私聊；要么把群私聊转成私有频道并邀请应用，要么让应用用会话打开接口新建一个。身份模式改了、凭据也对了，仍然收不到消息时，先确认应用在不在那个会话里。</p>"
+  },
+  {
+    "slug": "openclaw-slack-enterprise-grid-targets",
+    "title": "Enterprise Grid 装一次管全组织：目标要带 team 前缀，且有一批功能用不了",
+    "summary": "组织级安装由 bot token 通过身份校验自动识别，不需要安装模式开关；频道策略必须写成 team:<team-id>:channel:<channel-id>，用户策略另外支持组织级稳定 ID，而不支持的那批功能在文档里有明确清单。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/workplace-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>识别是自动的</h2><p>Slack 的企业版组织级安装，在 OpenClaw 里不需要单独选安装模式。文档明确说：它会从 bot token 出发，用 Slack 的身份校验接口自动判断这是不是一次组织级安装，配置里没有对应的模式开关。原先那个表示企业级安装的键已经退役，<code>openclaw doctor --fix</code> 会在 Slack 根配置与账号层把它删掉。所以升级后如果看到这个旧键相关的提示，正确动作是让它删，而不是换个地方再写一遍。</p><h2>目标要带 team 前缀</h2><p>工作区之间会撞 ID，这是组织级安装最现实的问题。文档给出的规则是：频道策略必须写成 <code>team:&lt;team-id&gt;:channel:&lt;channel-id&gt;</code> 的形式；用户策略可以接受组织级稳定用户 ID，也可以接受 <code>team:&lt;team-id&gt;:user:&lt;user-id&gt;</code> 这种带工作区范围的形式。此外，提及模式的频道范围与静态路由绑定的对端，也都要用带工作区限定的 Slack 目标。</p><p>还有一条硬校验：可变的名字，以及不支持的频道前缀，会在启动时直接失败，而不是被悄悄忽略。这条设计是对的——如果配置里写的是会变的显示名，运行时匹配早晚出错，失败在启动阶段反而好排查。</p><h2>能用与不能用的清单</h2><p>文档把功能分成两侧。<b>可用的一侧</b>包括：直接的 Socket Mode 或 HTTP 消息、提及、带工作区限定的动作、延迟投递、主动发送、受支持的事件监听与交互、静态路由绑定，以及来自工作区限定回合的 Slack 原生审批。<b>不可用的一侧</b>写得同样明确：中继、频道 ID 变更事件、App Home、Agent 与 Assistant 生命周期事件、配置好的 ACP 绑定、以及运行时当前会话绑定。</p><p>这份清单的价值在于避免把时间花在不可用的方向上。比如想在企业版上给每个频道挂一个持久 ACP 会话，文档说的就是「配置好的 ACP 绑定不可用」，而不是「需要额外权限」。</p><h2>企业版私聊的四档</h2><p>企业版的私聊策略支持四种：<code>disabled</code>、<code>open</code>、<code>allowlist</code>，以及带工作区范围的 <code>pairing</code>。注意最后一档——配对在企业版里不是全局的，而是限定在工作区内。这会影响「一个人在一个工作区配对过，换到另一个工作区算不算」的预期。</p><h2>动作组的默认值</h2><p>Slack 的动作按组授权，文档给了一张默认值表：频道创建默认关闭；反应、消息读写删除、置顶、成员信息、自定义表情列表、会话列表默认开启。要收窄时按组关闭，而不是逐条禁。这张表在企业版里同样适用，因为限制来自应用权限范围而不是安装形态。</p><h2>建议的做法</h2><p>先用最小权限的清单装一次，只在需要的地方加范围；所有频道与用户目标一律带 <code>team</code> 前缀，不要用显示名；把上面「不可用」那一侧当作设计约束，而不是待办事项。文档也把最小权限清单与完整限制写在了企业版专门页面里，遇到边界问题时以那一页为准。</p>"
+  },
+  {
+    "slug": "openclaw-mattermost-chatmode-and-slash-callbacks",
+    "title": "Mattermost 三种应答姿势，和斜杠命令回调的两个地址",
+    "summary": "chatmode 有 oncall、onmessage、onchar 三档，分别对应被 @ 才回、每条都回、以及以指定前缀开头才回；原生斜杠命令是逐个开启的，回调地址要分路径与完整 URL 两个字段，认证靠注册时拿到的每命令 token。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/workplace-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>三档应答姿势</h2><p>Mattermost 渠道有个 <code>chatmode</code> 键，取三个值。<code>oncall</code> 是默认档，只在被 @ 提及的时候回应；<code>onmessage</code> 会对每一条消息回应；<code>onchar</code> 只回应那些以触发前缀开头的消息，前缀由 <code>oncharPrefixes</code> 给出，文档的示例是 <code>&gt;</code> 与 <code>!</code> 两个符号。三档的选择实际上是在「打扰程度」和「漏接概率」之间取一个点。</p><p>这与提及门控不是同一件事。提及门控是「这条消息算不算在叫我」，而 chatmode 决定的是「叫我的时候我用什么姿势应答」。在 <code>onmessage</code> 档下，群里每一条消息都会触发，这时仍可以用按频道的提及覆盖来收窄，写法是 <code>groups.&lt;channelId&gt;.requireMention</code>，其中 <code>*</code> 表示默认项。</p><h2>原生命令是逐个开启的</h2><p>Mattermost 的原生斜杠命令不是装上就有。文档把 <code>commands.native</code> 标成需要显式开启的项，另有 <code>nativeSkills</code> 控制技能是否也能作为原生命令出现。默认关闭的理由不难理解：原生命令需要在 Mattermost 侧完成注册，注册本身要动服务端状态。</p><h2>路径与完整 URL 是两个字段</h2><p>这是这一页里最容易写错的地方。回调配置有两个键：<code>callbackPath</code> 必须是路径，比如 <code>/api/channels/mattermost/command</code>，不能写完整 URL；<code>callbackUrl</code> 才是完整 URL，用于反向代理或公网部署，而且它必须能解析到 OpenClaw 网关的端点，并且从 Mattermost 服务器那一侧可达。</p><p>两个字段的分工是「我监听在哪」与「对方该往哪打」。写反了的典型症状是：注册成功但点击命令没有任何反应，或者日志里出现对某个不存在路径的请求。</p><h2>失败时的报错长什么样</h2><p>原生斜杠命令的回调，用 Mattermost 在注册命令时返回的每命令 token 来认证。文档给了一条很具体的失败信息：如果注册失败，或者没有任何命令被激活，OpenClaw 会拒绝回调，报 <code>Unauthorized: invalid command token.</code>。</p><p>这条信息值得记住，因为它把两类问题合在了一起。看到它时，先确认命令是否真的注册成功，再确认 token 是否还对应那一批命令；不要一上来就怀疑网络。</p><h2>私网回调还要放行</h2><p>如果回调主机是私有地址、tailnet 地址或内网域名，Mattermost 可能要求把回调主机或域名写进它自己的不受信内网连接许可里。文档强调这里要填主机或域名，而不是完整 URL。这与前面的 <code>callbackPath</code> 规则正好相反——一个要路径，一个要主机名，两个都填错的组合并不少见。</p><h2>配置写入也能关</h2><p>最后一个开关是 <code>configWrites</code>：设成 <code>false</code> 可以挡掉由 Mattermost 侧发起的配置写入。对只读运维的场景，这比事后审计更省事。</p>"
+  },
+  {
+    "slug": "openclaw-channel-exec-approval-target",
+    "title": "审批提示发到哪：dm、channel、both，以及频道里到底谁能按",
+    "summary": "Discord、Matrix、Slack、Telegram 都支持把执行审批发到聊天里，target 有三档；发到频道时按钮只有已解析出的审批人可用，而 Telegram 的频道投递会把命令文本直接显示在聊天中。",
+    "url": "https://docs.openclaw.ai/gateway/config-channels/community-chat",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>四个渠道，同一套形状</h2><p>Discord、Matrix、Slack、Telegram 的渠道配置里都有 <code>execApprovals</code>。字段基本一致：<code>enabled</code> 取 <code>true</code>、<code>false</code> 或 <code>auto</code>；<code>approvers</code> 是允许审批的人；<code>agentFilter</code> 与 <code>sessionFilter</code> 用于限定哪些代理、哪些会话的请求会被转发；<code>target</code> 决定提示发往哪里。Discord 还多一个 <code>cleanupAfterResolve</code>，可以在通过、拒绝或超时之后删掉审批私聊。</p><h2>auto 的真实含义</h2><p>文档对 <code>auto</code> 的解释是：当能从 <code>approvers</code> 或 <code>commands.ownerAllowFrom</code> 里解析出至少一个审批人时才启用。Discord 那一段更细：未设置或写成 <code>false</code> 会关闭原生投递；设成 <code>true</code> 或 <code>auto</code>，则在审批人可解析时激活。换句话说，<code>auto</code> 不是「自动批准」，而是「自动决定要不要用这条投递通道」。这两个「自动」混起来，就会得到完全相反的预期。</p><h2>approvers 省略时的回落</h2><p>多个渠道都写明：<code>approvers</code> 省略时回落到命令所有者名单。这条回落解释了「我明明没配审批人，卡片却发到了某个人那里」。它同时也是一个安全边界——所有者名单通常比审批人名单更宽，如果希望审批只落在更小的圈子里，就要显式写 <code>approvers</code>，而不是依赖回落。</p><h2>target 的三档</h2><p><code>dm</code> 是默认值，把提示发到审批人的私聊；<code>channel</code> 发到发起请求的那个频道或房间；<code>both</code> 两边都发。Discord 的文档补了一句关键限定：当 target 包含 <code>channel</code> 时，按钮只有已解析出的审批人才能用。也就是说，频道里的人都能看见卡片，但按不动。这个设计避免了「谁看见谁能批」的误解。</p><h2>频道投递会暴露命令文本</h2><p>Telegram 那一段写得最直白：频道投递会在聊天里显示命令文本，所以只有在可信的群或话题里才应该开 <code>channel</code> 或 <code>both</code>。如果提示落在一个论坛话题里，OpenClaw 会保留该话题，后续的追问也在同一话题内。另外审批默认 30 分钟过期，这条时限对「发到频道后没人理」的场景尤其重要。</p><h2>Telegram 的两处特有细节</h2><p>第一，审批人必须是数字形式的 Telegram 用户 ID。文档特意说明：<code>allowFrom</code>、<code>groupAllowFrom</code>、<code>defaultTo</code> 管的是谁能跟机器人说话、回复发到哪里，它们不会让某个人变成审批人。第二，第一次通过私聊配对时，如果此前还没有命令所有者，这次配对会顺带把该用户写进所有者名单，因此单所有者部署不必在两处重复填同一个 ID。</p><h2>卡片之后的结果回到哪</h2><p>文档还补了一条关于结果的路径：被委派的变更审批，最终结果会回到发起请求的聊天或话题，即使审批卡是发到审批人私聊的；如果请求所在话题里的卡片被编辑过，那张卡就充当结果，不再额外发一条通知。排查「批了但发起方没收到结果」时，先看这张卡是不是已经被编辑过。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-rich-messages-optin",
+    "title": "Telegram 富消息默认关着：20 列以上的表格会退回代码块",
+    "summary": "richMessages 默认关闭，开启后每个回合都能用 Bot API 的富块语法；但媒体说明仍走 HTML 且上限 1024 字符，超过 20 列的表格回落成代码块，时间标签用的是 32 位秒，超前约三年会被拒绝。",
+    "url": "https://docs.openclaw.ai/channels/telegram/rich-messages",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>默认发的是标准 HTML</h2><p>Telegram 渠道默认用标准的 Telegram HTML 消息发送文本：加粗、斜体、链接、代码、剧透、引用都能用，但不用 Bot API 那一层「只有富消息才支持」的块，例如原生表格、折叠详情、富媒体与公式。这样做的原因写在文档里——兼容现在仍在用的各类客户端。代码围栏里的内容会保留原始字符与空格，包括围栏示例本身。</p><h2>打开之后，每个回合都被告知</h2><p>把 <code>richMessages</code> 设为真即可开启。开启后的行为不是「某几类消息变富」，而是「每一个投递给这个机器人/账号的 OpenClaw 回合都被告知富消息可用」，文档列的范围包括回复、心跳、定时任务公告、以及子代理公告。模型按支持的 Markdown 加 HTML 岛写法输出，Markdown 经 OpenClaw 的中间表示渲染成带类型的富块：标题、表格、详情、清单、富媒体、公式、地图、拼贴。</p><h2>说明文字没有跟着升级</h2><p>一条容易忽略的边界：媒体说明仍然使用 Telegram 的 HTML 说明，富消息不会替换说明，而且说明上限是 1024 字符。所以给图片配长段解释时，长的那部分要么进正文，要么就会被截。这不是配置能改的，是渠道那一侧的限制。</p><h2>20 列与货币符号</h2><p>两个具体的回落规则值得记住。第一，表格超过 20 列会回落成代码块——列太多时富表格在客户端里没法读。第二，模型文本不再直接暴露在 Telegram 的富 Markdown 记号下，所以文本里出现的金额区间不会被当成公式解析。文档还说明表后跟引用、列表、标题、代码块或段落时，表格仍是独立块；写在引用或列表里的表格留在那个容器内，即使它是容器的最后一块内容。</p><h2>实体只解码一次</h2><p>文档用一组例子把转义规则讲清楚了：<code>&amp;amp;</code> 显示成 <code>&amp;</code>，而 <code>\\&amp;amp;</code> 与 <code>&amp;amp;amp;</code> 显示的是字面的 <code>&amp;amp;</code>；被转义的标签如 <code>&lt;b&gt;</code> 保持可见文本；图片替代文字也保持纯文本，两者都不会变成 HTML 岛。不支持的 HTML 会保持可见，同时不影响其中的 Markdown 格式。</p><h2>时间标签的 32 位边界</h2><p>富消息支持一种时间标签，可以把 Unix 秒数渲染成读者本地时区与语言的日期，格式可用相对、星期、短日期、长日期、短时间、长时间几种。边界有三条：<code>unix</code> 必须是秒并且要落在 Telegram 的 32 位时间内，也就是最晚到 2038 年 1 月 19 日；Telegram 会拒绝超前约三年以上的日期，这类消息回落成纯文本；标签内的文本保持纯文本，它是客户端无法格式化时的兜底，所以写在里面的格式会被丢掉。</p><h2>为什么默认是关的</h2><p>文档给的答案很实际：一些现有的桌面端、网页端、安卓端与第三方客户端，会把「被接受的富消息」渲染成不支持的内容。所以除非你能确认与这个机器人打交道的每一个客户端都能渲染，否则就保持关闭。渠道状态里可以看到当前会话的富消息是开还是关，排障时先看这一项，再怀疑模型输出。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-widget-trial-run",
+    "title": "发一个消息小卡之前，先在 QuickJS 里跑一遍并点每个按钮",
+    "summary": "Telegram 的消息小卡需要显式开启，体积上限 32 KB、压缩后 4 KB，运行环境无网络也无文本输入；发送前 OpenClaw 会在 QuickJS 里用替身 DOM 跑一次并点击每个启用的按钮，脚本错误与不支持的 CSS 会被打回。",
+    "url": "https://docs.openclaw.ai/channels/telegram/rich-messages",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>这是另一种消息形态</h2><p>Telegram 渠道可以把 <code>show_widget</code> 的输出作为消息小卡发出去，前提是把 <code>widgets</code> 设为真。这个小卡是私聊里的一张可交互卡片，不是图片，也不是普通富消息。默认关闭，理由和富消息一样：旧客户端渲染不了，文档建议只在确认所有客户端都是较新版本时才打开。这个开关同样支持按账号设置，渠道状态里能看到它是开是关。</p><h2>沙箱里没有网络</h2><p>小卡运行在 Telegram 的沙箱里，没有 CDN、没有外部库、也没有远程图片。图表要用内联 SVG 或画布画，图片要以数据 URL 的形式内联。体积上，HTML 上限 32 KB，压缩后上限 4 KB。没有文本输入，交互只能靠按钮。</p><p>这三条限制合起来，实际是在说：小卡适合展示与选择，不适合承载一个网页。把它当网页做，第一关就过不去。</p><h2>发送前的试跑</h2><p>这是这个功能最有意思的一段。发送之前，OpenClaw 会把这个小卡在 QuickJS 里跑一次，配一个替身 DOM、它自己的计时器，并逐个点击每个启用的按钮。以下情况会回到模型那一侧要求修改，改好之前小卡不会发出：脚本报错、死循环、元素被移除、用了不支持的 CSS（文档点名了视口单位、粘性定位、滚动、颜色混合函数）、发生网络请求、超出元素与 CSS 规则数量限制、以及在点击之外调用请求接口。</p><p>还有一类不是拦下而是提示：超过 16 个半透明或带阴影的元素、屏幕上出现 <code>undefined</code> 或非数字，这些会作为说明交给模型，小卡照发。另外，用了试跑没有建模的网页接口（文档举的例子是 URL 相关接口）的小卡，会不经检查直接发出——这条要记住，它意味着「试跑通过」并不等于「所有接口都被验证过」。</p><h2>点击之后的状态更新</h2><p>小卡里调用请求接口时，数据会以特定前缀的形式到达代理。这次点击会被立刻确认。代理回应用的方式是再次调用发送小卡的能力，但只带新的状态，上限 1024 字节；这样原地更新那一张卡，不会出现「已编辑」标记，也不会多出一条消息。新的小卡代码总是发一条新消息，而用户手打的消息也总是开启新的一条。</p><h2>频率限制</h2><p>小卡代码不能发送以斜杠或感叹号开头的命令。每张小卡每分钟最多 10 次请求，同一段请求文本每分钟只会到达代理一次。做「多人同时点」的交互时，这两条决定了你会看到多少条事件。</p><h2>关闭时的行为</h2><p>文档说明：关闭状态下 <code>show_widget</code> 的行为与以前一致，之前发出的小卡上的点击会被丢弃。私聊里的机器人话题是支持的，小卡请求会回到发起的话题；群、频道，以及频道的私信话题，总是走普通的小卡面。所以同一个工具在不同聊天类型里表现可能不同，排障时先看聊天类型。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-inline-buttons-scope",
+    "title": "行内按钮的五档范围，和 62 字节的回调预算",
+    "summary": "inlineButtons 有 off、dm、group、all、allowlist 五档，默认是 allowlist；回调数据本身限 64 字节而 OpenClaw 占 2 字节，所以自定义值最多 62 个 UTF-8 字节，超出就只能改存短标识。",
+    "url": "https://docs.openclaw.ai/channels/telegram/rich-messages",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>五个范围值</h2><p>Telegram 渠道的 <code>capabilities.inlineButtons</code> 取五个值：<code>off</code>、<code>dm</code>、<code>group</code>、<code>all</code>、<code>allowlist</code>。文档标注的默认值是 <code>allowlist</code>，也就是说默认只对通过发送者授权的对象放行按钮，而不是对所有聊天都放。旧的数组写法 <code>capabilities: [\"inlineButtons\"]</code> 会被映射成 <code>all</code>，这是一条兼容路径，不是新写法。</p><h2>空数组是继承，不是关闭</h2><p>文档给了一条很容易误读的规则：账号上写 <code>capabilities: []</code> 表示继承频道的 capabilities；要显式关掉按钮，得写 <code>capabilities: { inlineButtons: \"off\" }</code>。这与配置层里反复出现的「空值方向相反」是同一类坑——空在这里表示「没意见」，不表示「全禁」。</p><h2>回调数据只有 64 字节</h2><p>这是最硬的限制。Telegram 把回调数据限制在 64 字节，而 OpenClaw 自己要占掉 2 字节，所以留给业务值的空间最多是 62 个 UTF-8 字节。中文字符在 UTF-8 里通常占 3 字节，因此一个纯中文的回调值大概二十个字就到顶了。</p><p>实践上的结论是：回调值应当是短标识或序号，不要塞 JSON，更不要塞整段文本。需要携带更多信息时，把它存在会话状态里，用短键去索引。</p><h2>没人认领的回调会变成文本</h2><p>来自发送、编辑、回复这几类动作的回调值，如果没有被任何已注册的插件交互处理器认领，会作为文本交给代理，形式是带回调数据前缀的一行内容。文档说明这在网关重启之后仍然有效，因为值本身携带着归属信息。</p><p>还有一条安全相关的细节：以斜杠开头的值仍然被当作数据，不会当成命令执行；要发命令按钮，必须用命令类型的动作。这一点很关键——回调值来自按钮，而按钮可能被构造，若它以斜杠开头就被当命令跑，等于开了一条绕过授权的路。</p><h2>禁用按钮的两种渲染</h2><p>标了禁用的按钮永远不会向代理发送回调。它的显示方式取决于富消息开关：开启时渲染成 Telegram 的禁用按钮，标签留在键盘里，点下去没有反应；关闭时标签会被移到消息正文（如果这次编辑只改按钮，标签就不会出现在键盘里），原因是旧客户端会把含有禁用按钮的整条消息显示为不支持。</p><h2>两个前置条件</h2><p>要让按钮真正发出去，需要同时满足：对应账号已配置并启用、本次运行允许消息工具、并且渠道的动作开关没有把发送消息关掉。带按钮的发送还要通过上面的范围判定；回调点击则另外由 Telegram 的访问策略授权。最后一条适用范围：小程序按钮只在用户与机器人的私聊里有效。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-action-gating-defaults",
+    "title": "哪些消息动作默认开着：贴纸是例外，编辑不会带上旧键盘",
+    "summary": "发送、投票、删除、反应、编辑、创建与编辑话题默认都开，贴纸默认关；投票需要发送与投票两个开关同时为真，而编辑消息不带旧键盘副本，要保留就得把完整按钮结构一起发。",
+    "url": "https://docs.openclaw.ai/channels/telegram/rich-messages",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>默认值表</h2><p>OpenClaw 的 Telegram 渠道动作是按项开关的，写在 <code>actions</code> 下面。文档把默认值列成两组：<code>sendMessage</code>、<code>poll</code>、<code>deleteMessage</code>、<code>reactions</code>、<code>editMessage</code>、<code>createForumTopic</code>、<code>editForumTopic</code> 默认开启，写成 <code>false</code> 才会关；<code>sticker</code> 默认关闭，必须显式开启。这是整张表里唯一的例外项。</p><p>为什么贴纸单独一档，文档没有解释。但从使用面看也合理：贴纸属于「内容形态」的选择，而其它几项是会话的基本操作。</p><h2>投票要两个开关</h2><p>文档写明：创建投票需要 <code>sendMessage</code> 与 <code>poll</code> 同时开启。这意味着只关掉其中一个，投票就发不出去，而不是「另一个补上」。同理，<code>reactions</code> 这一个键覆盖两个动作：加反应与列反应。只关列表、保留加反应，在配置上做不到。</p><h2>编辑不会复制旧键盘</h2><p>这是一个很具体的实现细节：编辑消息时，系统手上没有上一条消息的键盘副本。所以要保住已有按钮，必须在发新内容的同时，把完整的按钮结构一起带上，包括每个按钮及其动作；如果只想更新键盘，就只发聊天 ID、消息 ID 和按钮结构，不带正文。</p><p>踩过的人常描述成「一编辑按钮就消失了」。这不是渲染问题，而是编辑请求里没带键盘，客户端自然按「无键盘」处理。</p><h2>反应列表的三条限制</h2><p>列反应这个动作有三个边界。第一，只能查当前可信聊天与当前账号，代理不能去查别的聊天；直接操作的人可以另外指定聊天 ID。第二，条数上限默认且不超过 100。第三，聊天若没有反应限制，返回里会附一条说明，告诉你所有标准反应都允许；若 Telegram 拒绝某个反应，错误里会带一小段允许的标准反应示例与自定义表情数字标识；如果连这份允许列表都查不到，错误里就不带示例。</p><h2>发送时不再解析密钥</h2><p>文档还有一条与密钥有关的说明：运行期发送使用启动或重载时的配置与密钥快照，动作路径不会每次发送都重新解析密钥引用。这条对轮换密钥的场景很重要——换了密钥之后，正在跑的进程仍用旧值，要让它生效得重载配置。排查「密钥明明换了却还报旧错误」，先看这一条。</p><h2>一个动作的成本提醒</h2><p>这些动作都是真实的外部调用，会产生真实的副作用：删了就没了，投票发出去了就有人能投。文档在授权部分反复强调分层——工具策略决定这次运行能不能用消息工具，渠道动作开关决定这一项开不开，聊天侧策略决定这个人能不能触发。三层都通过，动作才会真的落下去。</p>"
+  },
+  {
+    "slug": "openclaw-acp-truly-usable-gates",
+    "title": "ACP 只在四个条件同时成立时才教给 agent",
+    "summary": "ACP 必须已启用、自动派发未被禁用、当前会话没有被沙箱挡住、后端已加载且健康，四项同时成立时 OpenClaw 才会把 ACP 技能与派发指引交给代理；策略改动不重启生效，但已准入的回合保留原有会话归属。",
+    "url": "https://docs.openclaw.ai/tools/acp-agents/quickstart",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>先装后端，才有 ACP</h2><p>ACP 在 OpenClaw 里不是一个内置能力，而是一个运行时后端插件。文档给的起步命令是先装官方插件，再把插件条目的启用开关打开；源码检出可以用工作区里的本地插件。装完用 ACP 自带的诊断命令看就绪状态。第一次派发时后端是懒启动的，并发的派发会等同一个初始就绪检查，受配置里的后端超时限制；检查失败时，派发会直接报「后端不可用」，而不是排队等下去。</p><h2>四个条件，缺一个就沉默</h2><p>文档有一段很关键的说明：只有当 ACP <b>真正可用</b>时，OpenClaw 才会教代理怎么用 ACP 派发。真正可用包含四项：ACP 已启用、派发没有被禁用、当前会话没有被沙箱挡住、以及运行时后端已加载且健康。任何一项不成立，ACP 技能与派发指引都会保持隐藏。</p><p>这个设计的目的写得很清楚：避免代理建议一个其实用不了的后端。所以「代理从来不提 ACP」通常不是模型的问题，而是这四个条件里有缺口。按顺序核对，比反复改提示词有效。</p><h2>策略热生效，归属不热变</h2><p>ACP 的策略改动不需要重启网关。文档把影响面拆成两段：启用状态、派发开关、默认代理、允许的代理，这几项管的是<b>新准入</b>；后端与回落设置管的是<b>后续回合</b>。已经准入的回合保留它原有的会话归属，不会被中途改派。</p><p>这句话解释了另一类现象：把某个代理从允许名单里去掉之后，已经在跑的 ACP 会话仍然继续，直到那个回合结束。想立刻停，要用会话层面的控制，而不是改名单。</p><h2>健康检查用哪个代理</h2><p>文档提到一个细节：ACP 后端的健康检查会从当前允许的代理里挑一个，除非插件配置里显式指定了探测用的代理。这意味着允许名单的变化会间接改变「谁被拿去试连」。如果某个代理有额外的启动成本，建议显式指定探测代理，避免每次名单变动都拿它去试。</p><h2>沙箱里派不出去</h2><p>排障表里有一条写得很硬：被沙箱化的会话不能派发 ACP 会话，因为 ACP 运行时在宿主侧。与之配套的还有一条：把沙箱要求写成「必须」时，对 ACP 运行时不支持。可选的替代路径是从沙箱会话改用子代理运行时，或者从非沙箱会话发起 ACP 派发。</p><h2>模型名不跨 harness 通用</h2><p>文档在运行时前提里列了一条：所选模型必须存在于那个 harness 里，模型 id 在不同 harness 之间不可移植。配套的报错是「无法应用模型，因为目标没有声明支持模型切换」——意思是那个 harness 根本没有暴露通用的模型切换接口。遇到这条，要么换一个声明支持模型切换的 harness，要么去 harness 自己的配置里设模型。</p>"
+  },
+  {
+    "slug": "openclaw-acp-message-size-ceiling",
+    "title": "一条 ACP 消息 64 MiB：改环境变量要重启，热会话保留旧值",
+    "summary": "acpx 后端默认把 harness 发来的每一条 ACP 消息限制在 64 MiB 原始字节，超限报专门错误；上限可以通过环境变量放大甚至设为不限，但改完必须重启网关，直接开的热会话还会保留启动时的设置。",
+    "url": "https://docs.openclaw.ai/tools/acp-agents/troubleshooting",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>限制在哪一侧</h2><p>ACP 排障文档里有一节专门讲「过大的 harness 消息」。限制落在 acpx 后端：每条来自 harness 的入站 ACP 消息，默认上限是 64 MiB 的原始字节。注意是原始字节，不是字符数，也不是编码后的长度。一个包含大量日志或整份文件内容的回包，很容易在这个量级上顶到边界。</p><h2>超限时报什么</h2><p>文档给了两个可识别的错误：<code>ACP_MESSAGE_TOO_LARGE</code>，以及带具体提示的「ACP 消息超出字节上限」。看到这两个字符串，就不用再猜是网络断开或 harness 崩了——连接是好的，是这一条消息太胖。区分清楚这点很重要，因为两类问题的下一步完全不同：前者要缩输出或抬上限，后者要查进程。</p><h2>怎么抬</h2><p>抬上限的方式是给网关进程的环境里设一个字节数值。文档还写明一个特殊值：设成 <code>0</code> 表示允许不限大小的入站消息。不限听起来方便，但它等于把内存风险交给对端决定——一条几 GB 的消息进来会发生什么，取决于当时的可用内存。</p><h2>改完必须重启</h2><p>文档在这一节最后写了两条生效规则。第一条：改完环境变量之后要重启网关，新的 harness 连接才会用上新上限。第二条更细：如果是直接用 acpx 命令行开的会话，要关掉现有的热所有者再开新会话，因为热所有者会保留它启动时的设置。</p><p>这两条合起来解释了一类「明明改了却没效果」的现象。环境变量是进程级的，热会话是进程内的；只有前者变了，后者不会跟着变。排查时需要确认「现在跑的这个会话是什么时候起的」。</p><h2>为什么要有这个上限</h2><p>文档没有给设计动机，但从行为可以推断它的定位：这是一道保护，防的是一次异常巨大的回包把内存吃干净。它不属于协议约束，所以可调；而它默认值偏大（64 MiB），说明设计上希望正常流量永远碰不到它，碰到就是异常。</p><h2>和另一条「消息」上限区分开</h2><p>OpenClaw 里还有别的地方在讲消息大小：网关协议的帧上限、单条聊天附件的上限、以及渠道侧的媒体上限。它们各自管不同的层。本文讲的这一条只作用于 ACP 边界，也就是外部 harness 与 OpenClaw 之间那一段。遇到「大文件传不过去」，要先确认卡在哪一段，再去找对应的上限，否则会改错地方且看不到任何变化。</p><h2>缩输出的做法</h2><p>如果抬上限不是选项，另一条路是让 harness 少说。文档在排障表里给的相关建议是减少 harness 输出：让它把中间产物写到文件、只回摘要，或者把长日志截断。这两条路没有优劣，取决于你更愿意承担内存风险还是信息损失。</p>"
+  },
+  {
+    "slug": "openclaw-sandbox-image-not-substituted",
+    "title": "默认沙箱镜像不含 Node，也不会拿 debian:trixie-slim 顶替",
+    "summary": "默认镜像叫 openclaw-sandbox:trixie-slim，基于 Debian 13；它不含 Node，缺失时沙箱会直接失败并给出构建提示，而不是悄悄换成裸 debian 镜像，也不会静默复用旧的 Bookworm 镜像。",
+    "url": "https://docs.openclaw.ai/gateway/sandboxing/images-and-setup",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>镜像是要自己构建的</h2><p>沙箱的默认 Docker 镜像叫 <code>openclaw-sandbox:trixie-slim</code>，基于 Debian 13。它不是随装随有的东西：源码检出用仓库里的安装脚本构建，npm 安装则可以让诊断修复命令在安装包里定位到构建脚本，只要有 Docker 就能跑。文档还说明，沙箱模式处于关闭（默认值）时，诊断会跳过镜像检查。</p><h2>不会静默替换成裸 debian</h2><p>这是这一页最重要的一条：如果默认镜像不存在，OpenClaw 不会悄悄拿 <code>debian:trixie-slim</code> 顶上，而是让针对默认镜像的沙箱运行直接失败，并给出构建说明。原因是捆绑镜像里带了 <code>python3</code>，沙箱的写入与编辑辅助工具依赖它。用裸 debian 顶上，表面上容器起来了，实际会在写文件那一步坏掉，而且坏得很隐蔽。</p><h2>也不会静默复用旧镜像</h2><p>从上一版 Bookworm 默认值升级之后，需要先构建 trixie 镜像再启动新沙箱。文档说得很明确：不会静默复用之前的 Bookworm 镜像，因为两者的操作系统与已装工具不同。显式写了自定义镜像的配置保持不动，只有想换镜像时才去改，改完要重建受影响的沙箱。</p><h2>默认镜像没有 Node</h2><p>这条限制经常被忽略：默认镜像不含 Node。技能如果需要 Node 或别的运行时，两条路——烤一个自定义镜像，或者用沙箱的安装命令在容器里装（这条路要求出网、可写根文件系统、以及 root 用户）。后一条在默认姿态下走不通，因为默认是无出网、只读根、非 root。</p><h2>功能更全的 common 镜像</h2><p>如果只是要常用工具，文档给了一个 common 镜像：带 <code>curl</code>、<code>jq</code>、Node 24、<code>pnpm</code>、<code>python3</code> 与 <code>git</code>。默认情况下它还会装 Playwright 对应的 Chromium 系统库与字体，跳过这一步要显式关掉。构建这个镜像时，<code>package.json</code> 必须出现在构建上下文里——它提供锁定版本的 pnpm 与 Playwright，即使你把 pnpm 安装关掉也一样需要，因为它是只读输入。</p><p>这里有个边界值得记住：npm 安装只带默认镜像的构建脚本与 Dockerfile，common 与浏览器镜像的构建器仍需要源码检出。</p><h2>系统包与证书属于镜像阶段</h2><p>文档专门写了一段：系统包安装与证书库变更属于镜像准备，不属于正常的沙箱回合行为。默认值刻意把无出网、只读根、非 root 三者组合在一起，所以回合内安装系统包本来就应当失败。要私有证书根，就做进自定义镜像；如果 Node 进程需要私有 CA，还要另外给它配 CA 路径，比如通过环境变量写在镜像里或沙箱的环境配置里。</p><h2>出口代理这一版到不了沙箱</h2><p>还有一条容易误解的说明：默认关闭的密钥出口代理只监听网关回环地址，沙箱执行拿不到它的代理与证书环境，也拿不到受保护的标记值。文档直接写了这一版没有实现沙箱/容器的代理可达性——不要为了用密钥替换去打开沙箱网络，它不会生效。</p>"
+  },
+  {
+    "slug": "openclaw-sandbox-browser-flag-defaults",
+    "title": "沙箱浏览器容器里 --no-sandbox 是常态，图形与扩展默认关",
+    "summary": "捆绑的沙箱浏览器镜像始终带 --no-sandbox 与 --disable-setuid-sandbox，默认还关掉 3D、GPU 与扩展，并把渲染进程限制为 2 个；要用 WebGL、扩展或更多渲染进程，得靠三个环境变量逐个打开。",
+    "url": "https://docs.openclaw.ai/gateway/sandboxing/images-and-setup",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>看起来矛盾的一组参数</h2><p>OpenClaw 的沙箱浏览器镜像会给容器里的 Chromium 加一组保守的启动参数。列表里既有 <code>--remote-debugging-address=127.0.0.1</code>、<code>--no-first-run</code>、<code>--disable-dev-shm-usage</code> 这类常规项，也有 <code>--no-sandbox</code> 与 <code>--disable-setuid-sandbox</code>——而且文档标注它们「在沙箱浏览器容器里始终启用」。</p><p>一个跑在容器里的浏览器关掉自己的沙箱，初看是反直觉的。但这一层要分清：容器沙箱与浏览器进程沙箱是两层不同的隔离，前者由容器提供，后者由 Chromium 自己提供。在容器内再叠一层进程沙箱，常常与容器的权限模型冲突而直接起不来。文档没有解释动机，只给了行为，这里按行为读即可。</p><h2>图形相关的三个开关</h2><p>默认情况下，镜像会加 <code>--disable-3d-apis</code>、<code>--disable-gpu</code>、<code>--disable-software-rasterizer</code>。文档给的理由是这些参数对没有 GPU 的容器有帮助。需要 WebGL 或其它 3D 能力时，把图形加固参数整体关掉，做法是设一个环境变量为 0。</p><h2>扩展默认关</h2><p>另一个默认值是 <code>--disable-extensions</code>。依赖扩展的流程要把对应的环境变量设成 0 才能打开。这两个 0 是独立的两处，不是同一个总开关——一个管图形，一个管扩展。想同时打开，就得设两个。</p><h2>渲染进程只给两个</h2><p>默认还带 <code>--renderer-process-limit=2</code>。文档说明这个值由环境变量控制，设为 0 则回到 Chromium 自己的默认。对内存紧张的环境，限制渲染进程是有效的手段；对多标签、重前端页面的抓取任务，两个进程可能成为瓶颈，表现为页面渲染变慢而不是报错。</p><h2>调试端口是派生出来的</h2><p>远程调试地址固定在本机回环，端口从一个环境变量派生。这意味着端口不是随机的，也不是配置文件里的独立字段。做端口映射或抓包时，要先知道这个派生关系，否则会看到「容器里明明开了调试端口，宿主上却连不上」。</p><h2>无头模式跟着主开关走</h2><p><code>--headless=new</code> 只在浏览器配置里开启无头时才会加上，不是恒定的。这一点在排障时有用：容器里的浏览器究竟是可见模式还是无头模式，取决于这个上层开关，而不是镜像本身。文档的收尾建议也很直接：需要不同的运行时画像，就做自定义浏览器镜像并提供自己的入口脚本；本地非容器的 Chromium 画像，用浏览器配置里的额外参数追加启动项。</p>"
+  },
+  {
+    "slug": "openclaw-security-audit-fix-scope",
+    "title": "security audit --fix 只动三件事，其余靠你按顺序改",
+    "summary": "安全审计的自动修复刻意做得很窄：只把开放的群策略翻成白名单、收紧状态与配置文件的权限、并在 Windows 上用 ACL 重置替代 chmod；其余发现项要按「先开放面、再公网暴露、再浏览器控制、再权限、最后插件」的顺序手工处理。",
+    "url": "https://docs.openclaw.ai/gateway/security/running-the-audit",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>四个调用方式</h2><p>OpenClaw 的安全审计有四种用法：直接跑、加深度检查（会尝试对运行中的网关做实时校验）、加自动修复、以及输出 JSON。文档建议在任何配置变更之后、以及暴露网络面之前跑一次。这个时机建议比工具本身更重要——审计回答的是「当前姿态与安全默认值差多远」，配置一动，答案就变了。</p><h2>修复只做三件事</h2><p>文档对自动修复的描述很短，但限定得很死：把开放的群策略翻成白名单；收紧状态、配置与包含文件的权限（文件 600、目录 700）；在 Windows 上用 ACL 重置而不是 POSIX 的权限位修改。</p><p>三件事都属「改了不会改变系统结构」的类型。反过来，任何需要判断「这个开放面是不是业务需要的」的发现项，它都不动。这就是文档说的「刻意做窄」。</p><h2>发现项带结构化编号</h2><p>每条发现都有编号，例如绑定无认证、执行安全级别为完全放开。编号带前缀，可以按前缀判断属于哪一面：文件系统权限一类、网关绑定与认证一类、钩子与浏览器与沙箱与执行一类、插件与技能一类（供应链）、访问策略与潜在工具破坏的组合一类、以及共享上下文与跨代理默认值一类。按前缀分组，比逐条读描述更快看出问题集中在哪。</p><h2>处置顺序</h2><p>文档给了一个明确的五步顺序。第一，任何「开放」且工具已启用的组合：先把私聊与群收紧（配对或白名单），再收工具策略与沙箱。第二，公网暴露（局域网绑定、隧道、缺少认证）：立刻修。第三，浏览器控制的远程暴露：按操作者访问对待，只走内网、谨慎配对节点、不公网暴露。第四，权限：状态、配置、凭据、认证目录不能被组或其他用户读。第五，插件：只加载你明确信任的。</p><p>这个顺序不是按严重度排的，是按「修复成本与影响面」排的。先关开放面能在不改架构的前提下降低最大风险；调工具策略往往要试错，放在后面。</p><h2>一条容易被误读的警告</h2><p>文档专门澄清：执行安全级别设成「完全放开」本身只是一条姿态警告，不是漏洞证明——对可信操作者环境，这本就是选定的默认。只有当你的威胁模型需要审批或白名单护栏时，才需要收紧它。把警告当 bug 追，会浪费很多时间。</p><h2>两类「看起来生效其实不生效」的配置</h2><p>审计还会检查策略漂移。文档举了两个例子：节点命令的拒绝名单只匹配精确的命令 ID（例如某个运行命令的标识），而不匹配负载里的 shell 文本；以及全局工具档案设为最小、却被代理级覆盖。这两类发现的共同形状是「配置写了，作用面却不是你以为的那个」。遇到这类警告，正确动作是去读那条配置实际作用在哪一层，而不是再加一条更严的配置。</p>"
+  },
+  {
+    "slug": "openclaw-doctor-lint-exit-codes",
+    "title": "doctor --lint 的三个退出码，和裸 --json 为什么总是 0",
+    "summary": "只读检查模式有 0、1、2 三个退出码，非零与否由严重度阈值决定；而单独的 --json 仍按普通诊断返回 0，机器消费要读输出里的 ok 与发现项，不能只看退出码。",
+    "url": "https://docs.openclaw.ai/gateway/doctor/running",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>它和修复模式共享规则，但不共享动作</h2><p>OpenClaw 的诊断命令有一个只读检查模式。文档说它和修复模式共用同一套规则登记表，但两者选择与执行规则的方式不同：修复模式会按顺序走修复路径，有些检查提供修复实现，老的部分仍走旧的修复流程；只读模式只报告发现项，不写状态、不迁移、不重启、不弹提示。</p><h2>默认只跑「广而安全」的一档</h2><p>默认的只读检查跑的是一个自动化档位的子集：静态的、本地的、在持续集成或预检里有用的检查。文档明确列出了被跳过的类型——建议性的、对环境敏感的、依赖在线服务的、账号或工作区清单类的、以及历史清理类的。要跑全部，得加一个表示「全部」的开关；要只跑某一条，用按编号筛选的参数。被判为默认不启用的那些检查，仍然可以被全量或单项模式选中，也仍然参与修复流程。</p><h2>阈值决定两件事</h2><p>严重度阈值同时决定「打印什么」和「什么算失败」。默认阈值是警告级。这意味着信息级的发现会出现在输出里但不导致非零退出；把它调到信息级，信息级也会让命令失败。文档特意说明：默认选择不是严重度级别，也就是说「这条检查默认不跑」与「这条发现是信息级」是两件独立的事。</p><h2>三个退出码</h2><p>文档给了一张表：0 表示没有任何发现达到所选阈值；1 表示有一条或多条达到阈值；2 表示命令或运行时在产出发现之前就失败了。第三种与前两种的性质完全不同——它不是「有问题」，是「没查成」。在流水线里把 2 当成 1 处理，会把工具故障误报成安全问题。</p><h2>裸 --json 的坑</h2><p>这是这一页里最容易踩的一条。文档写明：带阈值判定的退出码属于显式的只读检查模式，带不带 JSON 都一样；而单独的 <code>--json</code> 保留普通诊断的建议性退出码 0，即使里面已经列出了发现项。机器消费方应当去读输出里的「是否通过」字段与发现项列表，而不是只看退出码。</p><p>如果确实想让退出码反映严重度，就必须显式进入只读检查模式并给出阈值，两者不能省。</p><h2>参数之间的约束</h2><p>文档还列了几条互斥关系：阈值、全量、单项、跳过这四个参数都要求进入只读检查模式；单独的 JSON 允许用于建议性报告；而修复模式不接受 JSON，除非另一种机器模式接管输出。另外修复模式不使用只读检查的默认档，也不接受全量参数——这一点常被误以为「修复等于修全部」，实际是「修复走它自己的顺序路径」。</p><h2>输出字段怎么读</h2><p>结构化输出里，第一个字段是信封版本，文档建议先按它分支再解析其余字段；然后是「是否通过」、运行与跳过的检查数、以及发现项数组，每条带编号、严重度、消息，以及可选的路径、行列、配置路径、来源、目标、要求与修复提示。跳过数不为零不代表出错——它可能只是被档位或筛选条件排除了。</p>"
+  },
+  {
+    "slug": "openclaw-qa-evidence-posture",
+    "title": "同一个「通过」，三种证据强度：user-path、direct-gateway 与 native-approval",
+    "summary": "渠道端到端场景会标注自己的姿态：从真实消息走到原生产物才算用户路径，直接调网关的检查只证明传输契约，原生审批另算一类；把后者当成前者，会高估模型在真实提示下的行为。",
+    "url": "https://docs.openclaw.ai/concepts/qa-e2e-automation/whatsapp-and-credentials",
+    "category": "AI教程",
+    "date": "2026-11-30",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>为什么要给证据分级</h2><p>OpenClaw 的端到端测试最容易出现的一种误读是：某个场景通过了，于是认为「模型在真实用户提示下会这么做」。文档在 WhatsApp 那一节把这个区别写得很清楚：场景详情里会标注自己的姿态，取值为用户路径、直接网关、或原生审批。标注的目的就是让证据不能被误当成比它实际更强的契约。</p><h2>直接网关证明的是传输契约</h2><p>文档点名的几类检查——轮询、上传文件、媒体、群轮询、群媒体、回复形状——都是传输或接口层的契约检查。它们刻意绕开模型提示，为了可重复地证明网关与渠道之间的发送契约成立。文档的原话大意是：这些不被视为「用户提示让代理选择了同样动作」的证明。</p><h2>用户路径才是那条链</h2><p>真正的用户路径证明来自另一类场景：驱动方发一条普通的 WhatsApp 消息，然后观察由此产生的原生 WhatsApp 产物，例如反应或媒体。文档举了两个例子，一个在私聊、一个在群里，都是让模型自己决定调用消息工具。只有这一类，才把「提示 → 模型 → 工具 → 原生产物」四段连起来。</p><h2>预热不算进静默窗口</h2><p>还有一条与计时有关的细节：适配器在流程准备阶段应用配置并等待渠道就绪，而这个等待发生在场景截止时间开始之前。负向场景随后观察完整的静默窗口，配置与重连的耗时不会吃掉这个窗口。</p><p>这条设计解决了一个实际问题：如果预热算在窗口内，一次慢启动就会让「没有该事件发生」的结论变得不可靠——你不知道是真的没发生，还是还没来得及发生。</p><h2>凭据源的硬约束</h2><p>同一套跑法里，各渠道对凭据来源的要求不同。Telegram 通道把凭据来源固定为共享池，文档明说它的测试服务器用户机器人凭据无法通过共享环境变量模式提供，用环境变量会被拒绝。Discord 则在环境变量模式下列了五个必需项，其中应用 ID 必须等于 Discord 返回的机器人用户 ID，不匹配会快速失败。这类校验的意义是把「配置写错」与「行为不对」分开。</p><h2>清理也是证据的一部分</h2><p>文档在 Discord 那一段写了一条与清理有关的规则：没有既有的线程管理权限时，自己创建的线程会被归档而不是删除；清理会保留租约权限直到网关停止，并且只删除自己拥有的对象。这条规则本身就是证据可信度的一部分——测试不能靠删掉别人的东西来「恢复现场」。</p><h2>怎么用这三类标签</h2><p>读报告时先看姿态标签，再看得出的结论：直接网关通过，说明这条通道能发能收，不说明模型会选它；用户路径通过，说明在这条提示下模型选了它，不说明换个说法还会选；原生审批通过，说明审批这条链在原生界面上能走通。三者不能互相替代，也不能叠加成「全面验证」。</p>"
   }
 ]
