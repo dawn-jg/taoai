@@ -1344,3 +1344,64 @@ ACP 单条消息 64 MiB 与热会话保留旧值 / 默认镜像不含 Node 且�
 `concepts/qa-e2e-automation/{slack-qa,extending-the-stack,scenario-coverage}` 三页未切。
 `tools/acp-agents/{runbook,quickstart}` 余量、`gateway/security/{hardened-baseline,operator-incident-response}` 未采。
 以上均为 `.md` 直取可用、与既有 1167 篇无来源重叠。
+
+## 三十五、第 215 批（2026-12-01）：教程首次开采渠道「消息行为层」（1167 → 1188）
+
+**一、基线**
+
+起始 HEAD `9d0896a6`（含一条新闻 cron 提交）。工具 1293、原创池 1127（四条件通过 1127 == `tools.xml` 1127，池外 166 条 noindex）、
+教程 1167、快讯 15、工作区干净。按任务口径未动工具页与 `news.json`。
+`docs.openclaw.ai/sitemap.xml` 本轮 15584 条 `loc`、英文根路径 1481、未采 1161；28 个候选页 `.md` 直取 28/28 全部 200（3.0k–109k）。
+代理 `127.0.0.1:7897` 本轮仍未起，抓取与线上复核全部走 node 直连，属「代理通道缺失」而非「素材缺失」。
+
+**二、本批产出：教程页 21 条（1167 → 1188，`tutorials.xml` 1167 → 1188）**
+
+素材首次系统开采**消息行为层**（每个通道的 `messaging` / `threads-and-sessions` / `rich-messages`）：
+`channels/telegram/{messaging,threads-and-sessions}`（7）、`channels/discord/{messaging,rich-messages}`（3）、
+`channels/slack/{messaging,threads-and-sessions}`（4）、`channels/matrix/threads-and-sessions`（1）、
+`channels/imessage/rich-messages`（1）、`channels/msteams/authentication`（1）、`gateway/secrets/operations`（1）、
+`gateway/doctor/config-migrations`（2）、`concepts/qa-e2e-automation/extending-the-stack`（1）。
+与既有 1167 篇 14 字滑窗跨文 0、批内 0（初稿有 1 处撞句：`replyToMode=off` 的表述与 `openclaw-slack-reply-off-closes-tags`
+批内重合 5 窗，已整句改写而非改词）。红线词 0（初稿 5 处「体验」全部改为「形态」）、金额 0、标签闭合 21/21、
+h2 5–8、字数 810–1282，正文全部含 OpenClaw 自身名（1 篇初稿缺，已补）。
+
+二十一条主线：入站批处理的五个窗口（300/1500/500 毫秒、12 条与 50000 字符、7.5 秒截止、转发独立 1 秒与 5 秒上限、写 0 只关普通突发）/
+预览默认改 progress 后答案不再流进预览、三个 toolProgress 开关各管一档、显式 false 压过 /verbose /
+ackReaction 四层解析与默认 group-mentions 不含私聊、scope 无通道级覆盖 / 保留历史与自动窗口是两件事（0 只关注入、上限 200、
+每页 50–100、/new 不清保留历史、无数据库版本栅栏）/ 引用回复 1024 UTF-16 与「目标变了只能换消息不能编辑」/
+General 话题发送省略 thread_id 而打字状态必须带上、topic 0 在出站前被拒、agentId 不继承 /
+bot 建话题的归属判定、2048 条缓存、3 秒根消息归位 / Discord 的 batched 档只给合并批次、内部 ID 不是回复锚点 /
+组件单次使用与 30 分钟回调预算、90 字符装不进 100 字符组件 id / 审批人不从 allowFrom 推断、target 三档、30 分钟过期 /
+Slack progress 在顶层「什么都没有」、显式 progress 才拉进预览、nativeTaskCards 是唯一例外 / 续卡的 8 分钟与 10 分钟、
+maxLines 2–50 / Slack 的 off 连显式标签一起关而 Telegram 不关 / Agent View 三个判定信号、ok 与 internal_error 都算证据 /
+Matrix 私聊会话粒度与撞会话的 m.notice、精确房间条目回落到账号而非通配 / iMessage 短 ID 会过期、全 GUID 不跨会话 /
+Teams 联邦认证两法、certificateThumbprint 接受但不读 / SecretRef 的五个激活点与 per-call token 不算激活 /
+迁移保留窗口按发布日期不按版本号、拒绝退役输入时不动库 / settings.json 四组替换（一个布尔要翻成两个字符串）/
+QA 场景文件是唯一真源、按能力分组、搬文件不改 ID。
+
+**三、新方法论 88–90（已写入 SOP）**
+
+- 88：渠道**消息行为层**是独立于配置层与准入层的第三层，写的是「一条消息在通道里经历什么」——批处理窗口、
+  预览默认值、确认表情范围、引用上限、回调生命周期。判据「一个时间窗 + 一个默认值变更 + 一个平台侧硬上限」，一页可切 5 篇以上；
+  最值钱的一类是**同一个键在两个平台含义相反**（replyToMode=off 在 Slack 连显式标签一起关、在 Telegram 只关隐式）。
+- 89：平台侧的「归位 / 补偿」数字是独立选题面：3 秒内的根消息归到新建话题、8 分钟换续卡、10 分钟关流、
+  1024 UTF-16 引用上限、约 90 字符装不进 100 字符组件 id。这些来自平台限制而非产品选择，读者搜的正是「为什么偏偏坏在这里」。
+- 90：配置迁移层有两个反直觉口径：保留窗口按**发布日期**而不是版本号；以及「接受但不读」的字段（certificateThumbprint）
+  与「退役但不动数据」的拒绝语义（拒绝后中间版本仍可用）。判据「一条按时间而非版本的截止线 + 一个接受但不生效的字段 +
+  一个拒绝后仍可用的中间态」，一页可切 2–3 篇。
+
+**四、自检与提交**
+
+独立复算（与 `scripts/generate-sitemap.mjs` 同口径，按 `lib/tools.ts` 的 `toolPlainText`/`isCleanToolName` 实现）：
+工具 1293、原创池 1127、四条件通过 1127 == `tools.xml` 1127（池内未通过 0）；教程 1188、≥600 字 1188 ==
+`tutorials.xml` 1188；快讯 15 == `news.xml` 15；可索引合计 **1127 + 1188 + 15 = 2330**。
+21 个新 slug 全部命中 `tutorials.xml`；`categories.json` 15 类 count 合计 1293 == 工具总数，无需重算。
+
+**五、下一批建议**
+
+同一批已抓未切：`channels/telegram/{media 5.4k,events 3.9k,troubleshooting 9.6k}`、`channels/discord/{events 6.5k,troubleshooting 10.7k}`、
+`channels/slack/{media 12k,transports 8k}`、`channels/imessage/media`、`channels/matrix/rich-messages`、`channels/msteams/messaging`(12k)。
+`gateway/doctor/config-migrations`(109k) 本轮只切 3 段，`retention policy`/`sender tool policies`/`channel ownership during an update`/
+`agent roster migration` 之外的子树（`channel webhook listeners`、`missing plugins during migration`、`native Codex recovery`）仍未开采；
+`gateway/troubleshooting/{channel-delivery-and-tools,config-validation-and-probes,updates-and-rollbacks}` 与
+`gateway/secrets/{runtime-model,secret-store-and-egress}` 已抓未切。以上均为 `.md` 直取可用、与既有 1188 篇无来源重叠。

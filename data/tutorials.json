@@ -12753,5 +12753,215 @@
     "date": "2026-11-30",
     "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
     "content": "<h2>为什么要给证据分级</h2><p>OpenClaw 的端到端测试最容易出现的一种误读是：某个场景通过了，于是认为「模型在真实用户提示下会这么做」。文档在 WhatsApp 那一节把这个区别写得很清楚：场景详情里会标注自己的姿态，取值为用户路径、直接网关、或原生审批。标注的目的就是让证据不能被误当成比它实际更强的契约。</p><h2>直接网关证明的是传输契约</h2><p>文档点名的几类检查——轮询、上传文件、媒体、群轮询、群媒体、回复形状——都是传输或接口层的契约检查。它们刻意绕开模型提示，为了可重复地证明网关与渠道之间的发送契约成立。文档的原话大意是：这些不被视为「用户提示让代理选择了同样动作」的证明。</p><h2>用户路径才是那条链</h2><p>真正的用户路径证明来自另一类场景：驱动方发一条普通的 WhatsApp 消息，然后观察由此产生的原生 WhatsApp 产物，例如反应或媒体。文档举了两个例子，一个在私聊、一个在群里，都是让模型自己决定调用消息工具。只有这一类，才把「提示 → 模型 → 工具 → 原生产物」四段连起来。</p><h2>预热不算进静默窗口</h2><p>还有一条与计时有关的细节：适配器在流程准备阶段应用配置并等待渠道就绪，而这个等待发生在场景截止时间开始之前。负向场景随后观察完整的静默窗口，配置与重连的耗时不会吃掉这个窗口。</p><p>这条设计解决了一个实际问题：如果预热算在窗口内，一次慢启动就会让「没有该事件发生」的结论变得不可靠——你不知道是真的没发生，还是还没来得及发生。</p><h2>凭据源的硬约束</h2><p>同一套跑法里，各渠道对凭据来源的要求不同。Telegram 通道把凭据来源固定为共享池，文档明说它的测试服务器用户机器人凭据无法通过共享环境变量模式提供，用环境变量会被拒绝。Discord 则在环境变量模式下列了五个必需项，其中应用 ID 必须等于 Discord 返回的机器人用户 ID，不匹配会快速失败。这类校验的意义是把「配置写错」与「行为不对」分开。</p><h2>清理也是证据的一部分</h2><p>文档在 Discord 那一段写了一条与清理有关的规则：没有既有的线程管理权限时，自己创建的线程会被归档而不是删除；清理会保留租约权限直到网关停止，并且只删除自己拥有的对象。这条规则本身就是证据可信度的一部分——测试不能靠删掉别人的东西来「恢复现场」。</p><h2>怎么用这三类标签</h2><p>读报告时先看姿态标签，再看得出的结论：直接网关通过，说明这条通道能发能收，不说明模型会选它；用户路径通过，说明在这条提示下模型选了它，不说明换个说法还会选；原生审批通过，说明审批这条链在原生界面上能走通。三者不能互相替代，也不能叠加成「全面验证」。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-inbound-batching-windows",
+    "title": "Telegram 连发几条消息为什么合成一轮：五个窗口与两个硬上限",
+    "summary": "同样叫批处理，普通文本、长粘贴、相册、转发各用不同的静默窗；12 条与 50000 字符是硬上限，7.5 秒是收集截止，而写 0 只关掉其中一种。",
+    "url": "https://docs.openclaw.ai/channels/telegram/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>为什么会有批处理</h2><p>OpenClaw 的 Telegram 通道会把同一个人短时间内连发的几条文本合成一个 agent 回合。这件事不止是「先等一下看看还有没有新消息」，而是由几个不同的窗口共同决定，每个窗口管的是不同的消息形态。搞清楚各自管什么，才不会把「长粘贴被拆成两轮」误判成配置没生效。</p><h2>两个静默窗：300 毫秒与 1500 毫秒</h2><p>普通文本的默认静默窗是 300 毫秒：一条发完，静默满 300 毫秒就开回合。但如果这条消息不是转发、且长度至少 4000 字符，OpenClaw 允许把窗口放到最长 1500 毫秒，因为它更像一次长粘贴的前半段，后面很可能还有。两条规则共用同一个批，所以一段短介绍、一次长粘贴、一句短追问，可以一起进同一个回合。</p><h2>相册是另一个窗口</h2><p>入站照片相册用 500 毫秒的静默窗。当同一相册的另一张已经在会话入口队列里等着，OpenClaw 会等它再冲刷，等待从第一个被缓冲的成员算起，最多 20 秒。这几个窗口覆盖的是 Telegram 的投递间隙：本地处理慢一点不会把相册或转发突发切开，只要对应成员还在这些界限内排着。</p><h2>12 条与 50000 字符</h2><p>普通文本批有两个硬上限：最多 12 条消息、最多 50000 字符。收集截止是自第一条消息起 7.5 秒，或者配置的静默窗更长时取更长的那一个。批一旦冲刷，之后到达的消息就不能再加入。文档也提醒，这套启发式不保证 Telegram 一定把所有粘贴碎片一起投递。</p><h2>转发为什么要单独一秒</h2><p>转发消息用独立的 1 秒收集窗，但和普通文本共用同一个发件人派发队列，因此它不会抢到更早文本的前面。Telegram 会把一次多消息转发拆成多条 update，常常落在更晚的一次轮询里，窗口要等够这批剩下的部分。一次单独的转发因此大约在到达后一秒才开回合；如果同一个发件人的另一次转发已经排在这条会话的入口道上，收集会先等它，受既有的 5 秒批截止约束。</p><h2>三层覆盖与一个特殊的 0</h2><p>优先级是 <code>messages.inbound.byChannel.telegram</code> 覆盖 <code>messages.inbound.debounceMs</code>，后者再覆盖 300 毫秒默认值。显式写 0 会关掉普通突发的合并，但保留长粘贴的自动拼装——这是最容易读错的一处：0 并不等于「完全关掉批处理」。控制命令绕过批处理立即派发，停止与中止命令会取消目标会话里待处理的文本。</p><h2>批按什么隔离</h2><p>批按 bot 账号、发件人、聊天与话题隔离，回复元数据与来源消息 ID 都会保留，而且消息 ID 不必连续。所以同一个群里两个人同时说话不会合成一轮，一个话题里的消息也不会混进另一个话题。</p><h2>怎么选</h2><p>想要更快响应就把静默窗调小，代价是长粘贴容易拆成两轮；想让一段连续输出只产生一次回复就保持默认，同时接受 12 条与 50000 字符这两条硬线。转发的那一秒基本没有调节空间，它是为 Telegram 的分批投递设计的。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-progress-preview-default",
+    "title": "Telegram 的预览默认变了：从「把答案流进去」改成「一张状态卡」",
+    "summary": "2026.8.1 起 streaming 未设置时默认 progress，答案不再流进预览而是单独发送；三个 toolProgress 开关管不同的模式，而 toolProgress:false 会压过 /verbose。",
+    "url": "https://docs.openclaw.ai/channels/telegram/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>一处会让人以为「流式坏了」的默认变更</h2><p>OpenClaw 在 2026.8.1 改了 Telegram 的默认预览行为。当 <code>channels.telegram.streaming</code> 未设置时，Telegram 在回合中只保留一张可编辑的状态草稿，内容是 agent 当前状态加上它的工具行，而最终答案作为一条普通消息单独发出。之前的行为是把答案文本本身流进预览。升级后旧配置不会失效，也不需要跑 doctor 修复；如果想保留旧表现，把模式设成 partial 即可。</p><h2>四档模式各自做什么</h2><p><code>streaming</code> 的取值是 off、partial、block、progress，默认 progress。partial 把最新片段替换进预览；block 按块追加；progress 只维持一张状态草稿，完成时清掉它并把答案作为普通消息发出。off 关掉预览编辑，同时把通用的工具与进度碎语一并抑制，而不是改发成一条条独立状态消息——审批提示、媒体与错误仍走正常的最终投递。</p><h2>progress 默认是「安静」的</h2><p>progress 草稿默认只显示稳定状态标题、评论、计划里程碑与审批请求。中间的工具失败与非零命令退出被隐藏，终态任务错误仍走正常错误投递。要看到滚动工具日志，必须显式打开 <code>streaming.progress.toolProgress</code>。</p><h2>三个开关分别管哪一档</h2><p>这是最容易配错的地方：<code>streaming.progress.toolProgress</code> 只管 progress 模式；<code>streaming.preview.toolProgress</code> 管 partial 与 block 模式下的工具行，且在预览流式启用时默认为真；<code>streaming.preview.commandText</code> 与 <code>streaming.progress.commandText</code> 决定那些行里是否带命令原文，取值 status（默认，只有工具标签）或 raw。把 progress 的开关写到 preview 下，效果就是「改了没反应」。</p><h2>它和 /verbose 谁说了算</h2><p>默认 progress 模式下，<code>/verbose on</code> 会另发单独的工具摘要，<code>/verbose full</code> 还会发已完成的工具输出。但显式的 <code>toolProgress: false</code> 胜过 /verbose；<code>streaming.mode: off</code> 同样压制这些诊断。也就是说，配置层面的关闭优先于会话里的临时指令。</p><h2>两处不受草稿影响的例外</h2><p>原生提问的按钮会保留，即使同一时刻有一条进度更新被撤下：进度清理与提问投递共用草稿的顺序，清理既不能丢掉待答问题，也不能删掉已被接受的问题。另一处是选中引用文本的回复：当 replyToMode 为 first、all 或 batched 且入站消息带有选中的引用文本时，最终答案走 Telegram 原生引用回复并跳过该回合的草稿预览。</p><h2>失败时怎么收尾</h2><p>纯文本回复里，短预览直接在原地收尾；被拆成多条的长答案复用预览作为第一块，只补发剩余部分；progress 模式的答案先清草稿再正常投递。如果完成前最后一次编辑失败，OpenClaw 回落到正常最终投递并清理陈旧预览；带媒体的复杂回复一律回落正常投递。</p>"
+  },
+  {
+    "slug": "openclaw-ack-reaction-scope-default",
+    "title": "一个 👀 是怎么来的：ackReaction 的四层解析与不覆盖私聊的默认范围",
+    "summary": "确认表情按账号、通道、全局、agent 身份四层依次回落，而默认范围 group-mentions 只在被提及的群里发；想让私聊也有表情，改的应该是范围而不是表情。",
+    "url": "https://docs.openclaw.ai/channels/telegram/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>先分清「发什么」和「什么时候发」</h2><p>OpenClaw 的确认表情由两个互不相干的配置决定：<code>ackReaction</code> 决定用哪个表情，<code>messages.ackReactionScope</code> 决定它在什么场景下真的发出去。只配前者不配后者，最常见的现象就是「群里被 @ 时有一个表情，私聊里却什么都没有」——因为默认范围本来就不含私聊。</p><h2>四层回落顺序</h2><p>表情的解析顺序是：账号级 <code>channels.telegram.accounts.&lt;accountId&gt;.ackReaction</code>，通道级 <code>channels.telegram.ackReaction</code>，全局 <code>messages.ackReaction</code>，最后回落到 agent 身份表情（<code>agents.entries.*.identity.emoji</code>，没有就 <code>👀</code>）。想在某条通道或某个账号上关掉它，把值写成空字符串，而不是删掉键。</p><h2>Telegram 只认 unicode 表情</h2><p>这一条与 Slack 不同：Telegram 期望的是 unicode 表情本身，Slack 期望的是 shortcode。所以同一套全局配置搬到两个通道时，ackReaction 的值往往需要分别写，不能指望一份值两边都成立。</p><h2>六种范围，默认是 group-mentions</h2><p><code>messages.ackReactionScope</code> 的取值是 all（私聊与群聊，含安静的房间事件）、direct（只私聊）、group-all（除房间事件外的每条群消息，不含私聊）、group-mentions（群里被提及时，默认值，不含私聊）、off 与 none（关闭）。两个容易忽略的细节：group-all 明确排除房间事件；只有 all 才会确认安静的房间事件。</p><h2>范围没有通道级覆盖</h2><p>Telegram 这一侧没有账号级也没有通道级的 scope 覆盖，它是网关全局的取值。所以你无法「只让某个 Telegram 账号在私聊里确认」，能做的是改全局范围，再靠表情本身的账号级覆盖去微调。这一点在同时接多个通道时尤其要注意：改一次范围，所有通道一起变。</p><h2>改动何时生效</h2><p>这类改动走配置热重载，对后续到达的消息生效，不需要重连 Telegram。已经在进行中的回合保留它开始时捕获的取值——这也解释了为什么刚改完还会看到一条旧行为，那通常是改动之前就已经组装好的回合。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-retained-group-history",
+    "title": "群里没 @ 它的那些话去哪了：保留历史与自动窗口是两件事",
+    "summary": "historyLimit 默认 50、硬上限 200，写 0 只关自动注入不关记录；显式读取每页 50 条最多 100 条，而 /new 重置的是会话上下文不是保留的对话。",
+    "url": "https://docs.openclaw.ai/channels/telegram/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>被记录但没被回应的消息</h2><p>在 <code>requireMention: true</code> 的 Telegram 群里，没提到 bot 的消息不会启动回合，但通过准入的那些会被记录下来。之后某条被点名消息触发回合时，agent 拿到的是近期上下文；需要更早的讨论时，它可以自己调 message 工具的 read 动作去翻。</p><h2>自动窗口的上限有两个</h2><p><code>channels.telegram.historyLimit</code> 或 <code>messages.groupChat.historyLimit</code> 决定自动注入的观察窗口，默认 50，硬上限 200。写 0 关闭的是自动历史注入，不是记录，也不是显式读取。还有一个容易踩的值：JSON 整数最大值 <code>9007199254740991</code> 表示选择 50 条默认，而不是「无限」。</p><h2>忙碌的群可能凑不满条数</h2><p>自动上下文先取一段有界的近期切片，再套用话题与发件人权限。所以在话题很多、或者被排除的发件人占多数的群里，实际注入的条数会少于配置值。这不是 bug，而是「先切片后过滤」的顺序造成的；要更早的内容就走显式读取翻页。</p><h2>显式读取的三条边界</h2><p>读取默认每页 50 条，最多 100 条；用 before 配合返回的 oldestMessageId 往更早翻，用 after 往更新的翻，或用 messageId 精确定位。这些读取限定在已授权的账号、聊天与话题内，省略话题不得把话题内的读取扩到整个群。此外它们读的是 OpenClaw 记录下来的内容，不会去拉 Telegram 服务器上的历史。</p><h2>/new 清的不是这里</h2><p><code>/new</code> 与 <code>/reset</code> 重置的是自动会话上下文，不是保留的对话。之前被允许记录的讨论仍可被显式读取取回——这正是「重置会话」与「删除记录」的区别，别指望用 /reset 让 agent 忘掉群里说过的话。</p><h2>存储与持久性</h2><p>保留的群消息由既有的 SQLite 插件状态表持有：成功落盘的记录可以跨网关重启存活，也不会按条数被淘汰。首次使用时，原有的群缓存记录会原子地迁入保留存储；没有准入来源的旧记录仍可作为显式回复上下文使用，但不会被当成经过核实的对话存档。</p><h2>它恢复不了什么</h2><p>历史里只有 OpenClaw 收到且被允许记录的消息：功能上线前已被淘汰的、Telegram 没有投递的、以及 bot 入群之前的消息都补不回来。媒体引用也不保证附件字节长期可用。还有一条升级提醒：更早的版本对缓存与插件配额用另一套规则，不要拿它们跑在扩展过的保留历史上；降级需要一份兼容的更新前备份，这个功能本身没有加数据库版本栅栏。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-quote-reply-ceiling",
+    "title": "引用回复的 1024 个 UTF-16 单元：三档 replyToMode 与一处只能换不能改的地方",
+    "summary": "replyToMode 的 off 只关隐式线程、显式标签仍生效；自动引用摘录被 Telegram 限在 1024 个 UTF-16 单元，而回复目标一旦不同就只能换消息不能编辑。",
+    "url": "https://docs.openclaw.ai/channels/telegram/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>两种回复方式，一套键控制</h2><p>OpenClaw 在 Telegram 上有显式标签与隐式线程两套写法。显式标签是 <code>[[reply_to_current]]</code>（回复触发它的那条）与 <code>[[reply_to:&lt;id&gt;]]</code>（回复指定消息 ID）。隐式线程由 <code>channels.telegram.replyToMode</code> 控制，取值 off（默认）、first、all。</p><h2>off 关掉的只是隐式部分</h2><p>这是与 Slack 方向相反的一处：把 replyToMode 设为 off 之后，Telegram 只是不再自动挂引用关系，手写的 <code>[[reply_to_*]]</code> 标签照样会被执行。所以「把 replyToMode 设成 off」并不等于「不再有任何回复引用」，只是不再自动挂。</p><h2>first 与 all 的区别在「目标归属」</h2><p>first 下，message 工具的发送在每个回合共享一个隐式回复目标，而每个被接纳的排队后续会重新开始一个新目标；显式回复照样被尊重。最终答案与流式预览各自维护自己的回复目标跟踪。all 则把隐式引用挂到每条出站消息上，并且有一个副作用：当你引用别人消息里的一段文字、又在回合运行时发 /followup，排队的答案会回复那段选区，而不是回复 /followup 这条命令。</p><h2>自动引用摘录有 1024 的上限</h2><p>启用回复线程且原文或说明可得时，OpenClaw 会自动加一段原生引用摘录。Telegram 把原生引用文本限在 1024 个 UTF-16 单元；更长的消息从开头引用，如果 Telegram 拒绝这段引用，就退回普通回复。这条数字值得记，因为它是按 UTF-16 单元算的，中文与表情的折算并不等于字符数。</p><h2>预览模式下的一处「只能换」</h2><p>在 partial 流式模式下，如果最终回复指向的是另一条消息，OpenClaw 会替换预览而不是原地编辑它。原因很直接：Telegram 不允许编辑改变一条消息的回复目标。所以你会看到预览消失、答案作为新消息出现，这不是失败，而是协议限制下的唯一做法。</p><h2>怎么选</h2><p>想要干净的频道观感就保持 off，显式标签按需使用；希望每个回合都自动挂上回复关系用 first；只有在确实需要每条消息都带引用时再用 all，并接受它会把排队答案的回复目标改成选区这一副作用。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-general-topic-asymmetry",
+    "title": "General 话题的特殊之处：发送要省略 thread_id，打字状态却必须带上",
+    "summary": "论坛话题的会话键追加 :topic:<id>，而 General 话题（threadId=1）在发送时要省略 message_thread_id、在打字动作里却要带上，两处方向刚好相反。",
+    "url": "https://docs.openclaw.ai/channels/telegram/threads-and-sessions",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>话题就是会话边界</h2><p>在论坛超级群里，OpenClaw 给每个话题单独的会话键，形式是在群会话后面追加 <code>:topic:&lt;threadId&gt;</code>；回复与打字状态都指向该话题线程。对应的配置路径是 <code>channels.telegram.groups.&lt;chatId&gt;.topics.&lt;threadId&gt;</code>。</p><h2>0 在发请求之前就被拒</h2><p>话题 ID 必须是正整数。OpenClaw 会在真正向 Telegram 发请求之前拒绝投递目标与显式线程选项里的 0——这意味着一个写错的话题 ID 不会变成一次失败的 API 调用，而是直接不出站。</p><h2>General 话题的两处反向行为</h2><p>General 话题（threadId=1）是特例：发送消息时要省略 message_thread_id，因为 Telegram 会用「thread not found」拒绝 <code>sendMessage(...thread_id=1)</code>；但打字动作仍然要带上 message_thread_id，文档注明打字指示器需要它才会出现。同一个话题 ID，在两条调用路径上一个必须去掉、一个必须保留，这是这一节最值钱的细节。</p><h2>哪些设置继承，哪个不继承</h2><p>话题条目默认继承群设置，包括 requireMention、requireMentionInBotThreads、allowFrom、skills、systemPrompt、enabled 与 groupPolicy，可以逐项覆盖。但 <code>agentId</code> 是话题专有的，不从群默认值继承——想让某个话题跑另一个 agent，必须在那个话题上直接写。另外 <code>topics.\"*\"</code> 给该群所有话题设默认值，而精确话题 ID 仍然胜出。</p><h2>一个话题一个 agent 会长什么样</h2><p>把话题 3 指给 zu 之后，这个会话的键会变成类似 <code>agent:zu:telegram:group:-1001234567890:topic:3</code>。它带来独立的工作区、记忆与会话——也就是「同一个群里不同话题各自有上下文」，而不是共享一份群记忆。</p><h2>还有一层：把话题固定到 ACP 会话</h2><p>论坛话题可以通过顶层类型化绑定把 ACP harness 会话钉住：<code>bindings[]</code> 里 type 为 acp、match.channel 为 telegram、peer.kind 为 group，id 用带话题的形式（例如 <code>-1001234567890:topic:42</code>）。目前的作用域限于群与超级群里的论坛话题。在聊天里也可以用 <code>/acp spawn &lt;agent&gt; --thread here|auto</code> 把当前话题绑到新的 ACP 会话，后续消息直接路由过去，生成确认会被钉在该话题内。</p>"
+  },
+  {
+    "slug": "openclaw-telegram-bot-thread-ownership",
+    "title": "「这个话题是我建的」怎么判定：mention 覆盖的归属规则与 2048 条缓存",
+    "summary": "requireMentionInBotThreads 只对接收方 bot 自己创建的话题生效，归属靠观察到的建话题事件或自己成功创建，最多记住 2048 个最近使用话题，且别家建的话题不受影响。",
+    "url": "https://docs.openclaw.ai/channels/telegram/threads-and-sessions",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>一个只对「自己建的话题」生效的开关</h2><p>OpenClaw 的 <code>requireMentionInBotThreads</code> 可以按群或按话题设置，但它改的只是提及门控在一种特定话题里的表现：由接收消息的这个 bot 自己创建的论坛话题。设成 false 时，那里未提及的消息也能起回合；设成 true 时，连回复 bot 本身都要提及；省略则保持既有行为。话题级的设置胜过群级。</p><h2>归属是怎么来的</h2><p>OpenClaw 从两处判定创建者：观察到的 <code>forum_topic_created</code> 服务消息，或者 bot 自己成功创建话题。这个归属是 bot 专属的——另一个 bot 建的话题、或者人建的话题，都保持它们原本的提及策略。还有一条容易被误解：在某个话题里回复，并不会让这个 bot 变成它的创建者。</p><h2>记忆有上限，也有失效情形</h2><p>话题归属与话题名一起存放在既有缓存里，保留最多 2048 个最近使用的话题。也就是说：功能观察到之前就存在的话题、以及被淘汰出去的条目，都回到普通提及策略。Telegram 并不提供话题属主查询接口来恢复这些事实，所以这层判定本质上是有界的本地记忆，而不是可回查的权威数据。</p><h2>它不改什么</h2><p>文档明确划了边界：这个设置不改变私聊话题（DM topics）、不改变授权、不改变群沉默策略，也不改变可见回复策略。把它当成「话题内的提及豁免」就好，不要指望它顺带调整别的准入判断。</p><h2>同一页里另一处时间窗：3 秒归位</h2><p>有些 Telegram 客户端会在私聊里建出话题，却把用户的第一条消息投到根聊天：bot 先看到一条带新 message_thread_id 的建话题服务消息，紧接着那条消息本身却不带线程 ID。当同一用户的根消息在创建话题后 3 秒内到达，OpenClaw 会把它当作该话题的第一条消息，于是会话与回复都落在话题里，而不是留下一个空话题。bot 自己建的话题与群聊不受这条规则影响。</p><h2>顺带两处小行为</h2><p>观察到的私聊建话题与改名事件会更新连接中的 Control UI 里的会话名，但不启动 agent 回合；手动选定的会话标签优先于原生话题名。给一个从未发过消息的话题改名，不会创建会话。</p>"
+  },
+  {
+    "slug": "openclaw-discord-reply-mode-batched",
+    "title": "Discord 的 replyToMode 多出一档：只有合并批次才挂原生回复",
+    "summary": "Discord 比别处多一个 batched 档，专给被防抖合并的连发消息挂原生回复；回复锚点必须是原生 snowflake，内部 ID 不能当锚点。",
+    "url": "https://docs.openclaw.ai/channels/discord/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>四档，其中一档别处没有</h2><p>OpenClaw 的 Discord 通道用 <code>channels.discord.replyToMode</code> 控制隐式回复线程，取值 off（默认）、first、all、batched。前三个与其它通道一致：off 不挂隐式引用但显式 <code>[[reply_to_*]]</code> 标签仍生效；first 把隐式原生引用挂在回合的第一条出站消息上；all 挂在每条出站消息上。</p><h2>batched 是为「连发」准备的</h2><p>batched 只在内向事件是一个被合并的多条消息批次时才挂原生引用。它的用处很具体：既想给那种「咚咚咚连发三条」的对话加上回复关系，又不想让每条单消息的普通回合都带一个引用块。如果你觉得 all 太吵、off 又太干净，这一档就是中间的取舍点。</p><h2>锚点必须是原生 snowflake</h2><p>回复锚点用的是 Discord 原生消息 ID（snowflake）。内部 ID，例如会话事件回合的 ID，不是合法的回复锚点：这类回复会照常发出，但不带原生引用。同理，消息 ID 会被放进上下文与历史里供 agent 定位，但「能定位」与「能作为引用锚点」是两件事。</p><h2>绑定线程里的身份差别</h2><p>绑定线程里的原生回复使用 bot 身份，并且需要 bot 在该处有发送权限。而不带原生回复的普通绑定线程消息会保留 webhook 身份。这个差别在排查「为什么同一个线程里有的消息显示成 bot、有的显示成 webhook」时很关键——它是回复方式带来的，不是权限掉了。</p><h2>分块之后每块自己记目标</h2><p>当一条原生回复被拆成多块，每块的回执会保留该块选定的回复目标。加上前面那句「两条投递路径都会在格式化与提及展开之后重新应用调用方给的字符上限」，可以看出这条通道对分块的处理是逐块结算的，而不是拿整条消息的一个目标覆盖所有块。</p><h2>一处相关的「不算成功」</h2><p>同一个页面还写了一条与投递可靠性有关的规则：一次发送如果回执里没有 Discord 消息 ID，就保持未确认状态。排队投递会记下这个缺失的身份用于恢复，而不是报告成功、也不是立刻重发一份重复的。要查这类警告用 <code>openclaw health --verbose</code>。把它和回复线程放在一起看，结论是同一个：Discord 这边的「发出去了」要靠 ID 证明，而不是靠调用没报错。</p>"
+  },
+  {
+    "slug": "openclaw-discord-components-callback-budget",
+    "title": "Discord 按钮点不动的时候：单次使用、30 分钟预算与 90 字符那道坎",
+    "summary": "组件默认只能用一次，回调用 agentComponents.ttlMs 管且默认 30 分钟、上限 24 小时；按钮值超过约 90 字符就装不进 100 字符的组件 id，改走过期回调注册表。",
+    "url": "https://docs.openclaw.ai/channels/discord/rich-messages",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>默认只点一次</h2><p>OpenClaw 的 Discord 组件默认是单次使用的：点过一次，那组按钮与选择就被消费掉。要让它们在被点到过期之前可以反复用，得显式设 <code>components.reusable=true</code>。这不是风格问题，而是回调注册表的生命周期决定的。</p><h2>90 字符这条线最容易被撞到</h2><p>通过 message 动作发出的回调按钮与选择不会随网关重启失效，因为值跟着组件本身走，点击后会作为 callback_data 到达该会话的 agent。但 Discord 的组件 id 只有 100 个字符，一个超过约 90 字符的按钮值放不进去，于是改走「会过期的回调注册表」这条路径。于是同一份代码，值短的时候能跨重启、值长的时候不能——差别不在代码，在值长度。</p><h2>两种生命周期，别混着算</h2><p>原生 components 与表单回调默认 30 分钟过期，可用 <code>channels.discord.agentComponents.ttlMs</code> 调整，也可按账号覆盖。该值以毫秒计，必须是正整数，上限 86400000（24 小时）。文档给的建议很直白：更长的 TTL 适合需要按钮长期可用的审核与审批流，但它同时延长了「一条旧 Discord 消息还能触发动作」的窗口，所以取能满足需求的最短值。</p><h2>谁能点：allowedUsers</h2><p>要限定某个按钮谁能按，就在按钮上设 <code>allowedUsers</code>（Discord 用户 ID、tag，或 *）。不匹配的用户会收到一条 ephemeral 拒绝——注意是「只有他能看到」的拒绝，不是静默失败。这比在回调里自己校验更早一层，也避免把拒绝信息广播到频道里。</p><h2>消费顺序与移除范围</h2><p>组件发送、编辑与原生命令回复都会等回调注册完成。一个单次选择被消费时，会先把它的兄弟回调移除完，才允许下一次交互解析它们——避免两个几乎同时的点击都拿到同一个值。点击之后，agent 的按钮与选择会从消息上移除，链接等其它控件保留。</p><h2>持久化失败时发生什么</h2><p>如果持久化不可用，OpenClaw 会报告这次失败，并为当前进程保留内存兜底。也就是说按钮在那个进程里还能用，但「跨重启」这个承诺失效了。排查「重启后旧消息的按钮还能不能点」时，先看这条。</p><h2>两处相邻的上限</h2><p>有 components v2 时，legacy 的 embeds 会被忽略；<code>/model</code> 与 <code>/models</code> 打开的选择器是 ephemeral 的、只有发起者能用，而 Discord 选择菜单本身限 25 个选项，想让动态发现的模型出现需要把 provider/* 条目加进 <code>agents.defaults.modelPolicy.allow</code>。</p>"
+  },
+  {
+    "slug": "openclaw-discord-approval-approver-routing",
+    "title": "审批卡发给谁：Discord 的审批人不从 allowFrom 推断",
+    "summary": "原生审批要 enabled 为 true 或 auto，且至少解析出一个审批人；它不会从频道 allowFrom、旧版 dm.allowFrom 或 defaultTo 推断，投递目标默认是私聊。",
+    "url": "https://docs.openclaw.ai/channels/discord/rich-messages",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>两个前置条件，缺一个就不投递</h2><p>Discord 的原生执行审批需要 <code>channels.discord.execApprovals.enabled</code> 为 true 或 auto，并且至少能解析出一个审批人：来自 <code>execApprovals.approvers</code>，或者退一步来自 <code>commands.ownerAllowFrom</code>。把 enabled 留空或设成 false，原生审批投递就关掉了。</p><h2>它刻意不从这些地方推断</h2><p>文档点名了三处不会被用来推断审批人的配置：频道级的 allowFrom、旧版的 dm.allowFrom、以及私聊的 defaultTo。这一条解释了最常见的一类「配了却不生效」：能私聊 bot 的人不等于能批准执行。审批人是一份独立的名单。</p><h2>target 三档与谁真的能按</h2><p><code>execApprovals.target</code> 取 dm、channel、both，默认 dm。设为 channel 或 both 时，审批提示在频道里可见，而只有解析出的审批人能用那些按钮，其他用户收到 ephemeral 拒绝。提示里带命令文本，所以文档建议只在可信频道开启频道投递。还有一条兜底：如果频道 ID 无法从会话键推出，就回落到私聊投递。</p><h2>敏感命令为什么走私聊</h2><p>像 <code>/diagnostics</code> 与 <code>/export-trajectory</code> 这类仅所有者可用的群命令，OpenClaw 会把审批提示与最终结果私发：先试 Discord 私聊（如果发起者有 Discord owner 路由），否则从 <code>commands.ownerAllowFrom</code> 里取第一个可用的 owner 路由——比如 Telegram。也就是说，审批通道未必和命令发起通道相同。</p><h2>按钮在时，就不要再给 /approve</h2><p>Discord 渲染的是各聊天通道共用的审批按钮，Discord 适配层主要加的是审批人私聊路由与频道分发。按钮存在时它就是主要审批界面，只有工具结果明说「聊天审批不可用」或「手动是唯一路径」时，才应该在回复里附 <code>/approve</code>。原生运行时未激活时，本地 <code>/approve &lt;id&gt; &lt;decision&gt;</code> 提示保持可见；运行时激活但卡片投递不到任何目标时，OpenClaw 会在同会话发一条带确切 /approve 命令的回落通知。</p><h2>过期与解析归属</h2><p>审批默认 30 分钟后过期。网关认证与审批解析走共享的客户端契约：plugin: 前缀的 ID 通过 <code>plugin.approval.resolve</code> 解析，其他 ID 走 <code>exec.approval.resolve</code>。这层区分在同时使用插件审批与执行审批时很重要——两条解析路径不是同一套。</p>"
+  },
+  {
+    "slug": "openclaw-slack-progress-top-level-quiet",
+    "title": "Slack 的 progress 模式在顶层消息里什么都不发：一条「没有线程就不预览」的规则",
+    "summary": "默认 progress 下，没有回复线程目标的回合不发预览也不发进度消息，只留一个临时 typing reaction；任何显式 progress 配置才会把顶层回合拉进预览。",
+    "url": "https://docs.openclaw.ai/channels/slack/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>先看结论：顶层默认是「静音」</h2><p>OpenClaw 在 Slack 上默认用 progress 模式。在线程里，它用 Slack 原生任务卡（Slack 支持时）或 Block Kit 会话卡显示进度；而在线程之外，默认只留最终答案。更准确的说法是：在 progress 模式下，没有回复线程目标的回合既不投递预览也不投递进度消息——这包括有效 replyToMode 为 off 的频道回复，也包括普通的顶层私聊。</p><h2>那这些回合靠什么提示「我在干活」</h2><p>靠一个临时的 typing reaction。这些回合只在最后投递一次答案，失败仍走正常错误投递。所以如果你在顶层私聊里看到「沙漏表情出现又消失，然后答案直接来了」，那不是预览坏了，而是这个模式的设计。</p><h2>什么情况下顶层也会出预览</h2><p>任何显式的 <code>streaming.progress</code> 设置都会把顶层回合纳入预览，包括只写 <code>commentary: true</code>，或者设了一个自定义 label。唯一的例外是 <code>nativeTaskCards: true</code>，它只影响线程。反过来说，一个空的 progress 对象、或者只设 <code>streaming.mode: \"progress\"</code>，都保持安静——「我显式写了配置」并不等于「我显式选了展示」。</p><h2>这条规则按有效设置判定</h2><p>判定用的是合并根级与账号级覆盖之后的最终设置，而不是你在某处写下的那一份。所以给某个账号单独开 progress 表现时，要确认合并结果，而不是只看那个账号的片段。</p><h2>卡片什么时候才出现</h2><p>在线程里，卡片只在回合确实做了工作之后出现——也就是工具或计划活动在短暂延迟后仍在跑。一个纯问题会被直接回答，不带卡。卡片本身是整回合的一条流式消息：旁白与实时计划/任务卡交错，最后在同一条消息里给出答案。中间的工具失败与非零退出默认被隐藏，所以成功的回答不会累积失败行或「Recovered: …」行。</p><h2>和模式的关系</h2><p>off、partial、block 三档保留各自原有行为，这条「顶层静音」的规则只属于 progress。这也是为什么升级到 progress 默认之后，很多人第一反应是「Slack 里没进度了」——频道回复与顶层私聊正是被这条规则覆盖的那部分。</p>"
+  },
+  {
+    "slug": "openclaw-slack-continuation-cards",
+    "title": "一张卡装不下的时候：Slack 进度卡的续卡、8 分钟与 50 行上限",
+    "summary": "接近大小或行数上限、或流已持续 8 分钟时的第一次更新，就会在同线程开新卡；Slack 约 10 分钟关闭原生流，而 maxLines 的范围是 2 到 50。",
+    "url": "https://docs.openclaw.ai/channels/slack/messaging",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>为什么要续卡而不是一张卡到底</h2><p>Slack 的原生流有硬边界：一条消息会长到装不下，一个流会老到被关掉。OpenClaw 的处理是续卡——在同一条线程里开一条新消息继续写，而不是把旧内容截断或丢弃。</p><h2>三个触发条件</h2><p>原生进度回合会在三种情况下续到新消息：接近 Slack 的大小或行数上限时；或者在该流已经持续 8 分钟之后的第一次更新时。文档同时给了另一条更硬的事实：Slack 大约在十分钟后关闭原生流，即使更新还在继续到达。所以 8 分钟这个数字不是随意的阈值，它是留出余量去换一条新流。</p><h2>交接时长什么样</h2><p>旧卡以「Thinking, continued below」关闭，新卡以「Thinking, continued」打开。旧卡上进行中的行会被标为完成——但这一步并不结束任何仍在运行的工具，它们的工作在后面的消息里继续。计划步骤会在其状态或标题变化时重新显示。答案在能放下时出现在最后一张卡下面，否则单独成一条消息；如果 Slack 仍然以「太大」拒绝更新，OpenClaw 会在新消息上重试，答案再被拒就回落正常回复投递。</p><h2>maxLines 的范围与「溢出」的含义</h2><p><code>progress.maxLines</code> 限制每条原生消息里的任务行数，包括 reasoning、工具、计划、摘要与注意行。它被钳制在 2 到 50 之间；溢出时是「换一条消息继续」，而不是丢掉更早的行。未设置时，原生消息可以占到 Slack 的 50 行上限，而不是草稿卡默认的 8 行。</p><h2>节奏：一秒合并，例外三类</h2><p>常规更新按一秒的间隔合并；审批请求、可见失败与完成会绕过这个延迟。这个设计解释了一个观感差异：为什么工具在跑的时候数字跳得慢，而结束的一瞬间卡片内容会一次性补齐。</p><h2>没有作者标题时的收尾</h2><p>如果既没有 agent 自己发布的计划步骤、也没有显式设置的标题，原生摘要行最终会以 Completed 或 Failed 收尾。也就是说「完成」这两个字不是装饰，它是这张卡在没有其它标题时的唯一结论行。</p><h2>续卡可能成批出现</h2><p>文档提醒 Slack 有可能把新的续卡成批显示，而且线程的「进行中」状态可能把流式卡片先遮住，直到该状态清除。排查「卡片看起来少了几张」时，先排除这两种显示层的原因，再怀疑投递。</p>"
+  },
+  {
+    "slug": "openclaw-slack-reply-off-closes-tags",
+    "title": "Slack 的 replyToMode=off 连显式标签一起关：和 Telegram 相反的一处",
+    "summary": "Slack 的 off 会关闭可选出站线程，包括显式的 [[reply_to_*]] 标签；Telegram 的 off 只关隐式线程。差异来自 Slack 线程会把消息从频道里隐藏。",
+    "url": "https://docs.openclaw.ai/channels/slack/threads-and-sessions",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>同一个键名，两个方向</h2><p>Slack 与 Telegram 都有 replyToMode，取值也都含 off、first、all（Slack 还多一个 batched），默认都是 off。但 off 的含义不同：Telegram 的 off 只关闭隐式回复线程，显式 <code>[[reply_to_*]]</code> 标签仍然生效；Slack 的 off 会关闭可选的出站回复线程，包括显式标签。把同一份配置在两个通道间照搬，最容易在这里踩空。</p><h2>为什么方向会不一样</h2><p>文档给的理由是呈现方式不同：Slack 的线程会把消息从频道时间线里隐藏起来，而 Telegram 的回复是内联可见的。对 Slack 来说，「挂到线程里」是一次可见性决策，所以关掉它要彻底；对 Telegram 来说它只是加一条引用关系。</p><h2>它压不平什么</h2><p>off 并不压平其它入站线程会话。Slack 的 Agent View 与 Assistant View 是 Slack 自己管理的线程形态，它们的回复与状态始终留在可见的根上，跟这个设置无关。</p><h2>想让线程回复也出现在频道里</h2><p>从 message 工具发显式线程回复时，可以带 <code>replyBroadcast: true</code>（配合 action 为 send 与 threadId 或 replyTo），对应 Slack 的 reply_broadcast 标志，让这条线程回复同时广播到父频道。这条只支持文本或 Block Kit 发送，不支持媒体上传；显式把目标写成 channel:C123 这类频道时同样适用，而不带它的普通线程回复只留在线程内。</p><h2>继承当前线程与强制顶层</h2><p>当 message 工具调用在某个 Slack 线程里运行、且目标是同一个频道时，OpenClaw 一般会按有效的账号、聊天类型或频道级 replyToMode 继承当前线程；自动回复与同频道的 send/upload-file 也走同一个覆盖。想强制在父频道发一条新消息，就在 send 或 upload-file 上加 <code>topLevel: true</code>；<code>threadId: null</code> 被当作同样的顶层退出写法。</p><h2>流式回复遇到目标不一致</h2><p>启用回复线程时，流式回复会尊重最终答案的显式目标。如果那个目标与预览所在的线程不同，OpenClaw 会单独发送最终答案，而不是编辑或追加到旧线程里。这条与 Telegram 的「替换预览」是同一个问题的两种解法，差别来自两个平台对编辑的限制。</p>"
+  },
+  {
+    "slug": "openclaw-slack-agent-view-detection",
+    "title": "Slack 从不告诉你它用的是哪种形态：Agent View 的三个判定信号",
+    "summary": "Agent View 靠 app_context_changed、带 app_context 的私聊、以及 setSuggestedPrompts 的返回值来判定；ok 与 internal_error 都算证据，not_agent_app 才是另一种形态。",
+    "url": "https://docs.openclaw.ai/channels/slack/threads-and-sessions",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>两种形态，行为完全不同</h2><p>Slack 的 Agent View 是给 AI 应用用的消息形态：在应用的 Messages 标签里，顶层输入框每发一条消息就开一个新的 root，后续消息属于那个 root 的线程。OpenClaw 把每个 root 当作一次独立对话——每个 root 都会在基础会话之上加 <code>:thread:&lt;rootTs&gt;</code> 后缀，所以即使 <code>session.dmScope</code> 是默认的 main，这些 root 之间也互相隔离。</p><h2>问题在于 Slack 不说</h2><p>Slack 从不声明一个应用用的是哪种形态。于是 OpenClaw 只能靠观察到的信号来记录：<code>app_context_changed</code> 事件；一条携带 app_context 的私聊；以及 OpenClaw 在成员打开 Messages 标签时主动发出的无线程 <code>assistant.threads.setSuggestedPrompts</code> 调用。三者中先出现哪个就按哪个记。</p><h2>那个调用的返回值怎么读</h2><p>Slack 对 Agent View 应用回 ok 或 internal_error，对 Assistant View 应用回 not_agent_app。所以 ok 与 internal_error 都算 Agent View 的证据；传输层失败不算结论，会在下次打开时重试。这一点反直觉：一次 internal_error 在这里反而是「确认了身份」。还有一条独立规则：一条 thread_ts 等于自身 ts 的私聊，本身就是 Slack 管理的 root。</p><h2>标记能活多久</h2><p>这个标记是持久的，按账号、工作区与 Slack 应用 ID 建键，所以知道应用 ID 之后它能跨网关重启存活。三种传输的获取方式不同：Socket Mode 在启动时从 app token 读出应用 ID；HTTP 模式从启动后第一个签名事件学到，并打一次 <code>slack app id &lt;id&gt; learned from signed event</code> 日志；relay 模式没有应用 ID 来源，标记只活在运行中的进程里。</p><h2>还没判定之前怎么走</h2><p>在一个信号被看到之前，一条普通的私聊 root 按普通私聊路由处理。已经用 <code>features.assistant_view</code> 的应用则继续保留 Assistant View 线程。</p><h2>上下文里那个 app_context</h2><p>它只作为结构化、不可信的上下文按 Slack 给的相关性顺序到达 agent。一条没有 app_context 的私聊会清掉该回合的实体，而不是复用上一次的旧实体——这是避免「上一轮的用户名被当成这一轮的对象」的那道闸。</p>"
+  },
+  {
+    "slug": "openclaw-matrix-dm-session-scope",
+    "title": "同一个人的两个 Matrix 私聊房间，是不是一个会话",
+    "summary": "dm.sessionScope 默认 per-user，同一个人多个私聊房间共用一个会话；撞会话时会投一条一次性 m.notice 建议改 per-room，而这条提示只在线程绑定启用时出现。",
+    "url": "https://docs.openclaw.ai/channels/matrix/threads-and-sessions",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>一个键决定房间与人的对应关系</h2><p><code>dm.sessionScope</code> 决定 Matrix 私聊房间怎么映射到 OpenClaw 会话。默认值 per-user 表示：路由到同一个对端的多个私聊房间共用一个会话；per-room 则让每个私聊房间各自拿到会话键，即使对端是同一个人。前者更连续，后者更干净——选哪个取决于你希望「同一个人在不同房间说的话」算不算同一段上下文。</p><h2>绑定优先于这个键</h2><p>显式的会话绑定总是胜过 sessionScope：被绑定的房间与线程保留它们选定的目标会话。而绑定到普通 OpenClaw 会话的绑定，在存储的绑定重新载入之后仍是普通会话，不会获得 ACP 的生命周期语义；空闲与最大年龄的过期规则照旧适用。</p><h2>撞会话时会有一条提示</h2><p>当 OpenClaw 检测到一个 Matrix 私聊房间与另一个私聊房间撞在同一个共享会话上，它会发一条一次性的 <code>m.notice</code>，建议用 <code>dm.sessionScope: \"per-room\"</code> 把两个房间分开。这条提示只在启用了线程绑定时出现——所以「我把线程绑定关了，也就再也看不到这条提示」是预期行为，不是提示丢失。</p><h2>另一层：threadReplies 三档</h2><p>与 sessionScope 并列的还有 <code>threadReplies</code>，它决定 bot 的回复落在哪里：off 时回复都在顶层，入站的线程消息仍留在父会话；inbound 时只有当入站消息本身就在线程里才在线程里回；always 时以触发消息为根开一个线程，并且从第一次触发起该会话就路由到对应的线程作用域会话。<code>dm.threadReplies</code> 可以只覆盖私聊，比如让房间保持线程隔离而私聊保持平面。</p><h2>话题提及的判定只认原生关系</h2><p><code>requireMentionInBotThreads</code> 在 Matrix 上也有，但它只认原生的 <code>m.thread</code> 关系；对 bot 消息的普通回复不算。OpenClaw 用接收账号解析线程根并缓存其已核实的作者，Matrix 的内容撤稿不会改变作者，所以被撤稿的 bot 根仍算合格；如果根的身份读不到或验不了，就走房间现有的提及行为。房间访问、发件人限制与 allowBots: mentions 仍然生效。</p><h2>配置继承的一处例外</h2><p>这个设置也存在于 accounts 与每个 groups/rooms 条目下，房间条目覆盖账号值。但要注意 Matrix 房间设置的一般规则：精确房间条目会替换通配条目，精确条目里省略的字段回落到账号，而不是回落到通配。这条与很多人的直觉相反，写覆盖前值得先确认。</p><h2>历史是「待处理窗口」</h2><p><code>channels.matrix.historyLimit</code> 决定房间消息触发 agent 时带多少条近期消息作为 InboundHistory，可回落到 messages.groupChat.historyLimit；两者都没设时有效默认是 0（关闭）。房间历史只属于房间，私聊仍用正常的会话历史；而且它是待处理式的：先缓冲尚未触发回复的房间消息，等到提及或其它触发到来时才对这段窗口取快照。当前触发消息本身不计入 InboundHistory，它留在该回合的入站正文里；同一条 Matrix 事件的重试会复用原始快照，而不是漂到更新的房间消息上。</p>"
+  },
+  {
+    "slug": "openclaw-imessage-short-vs-full-message-id",
+    "title": "iMessage 的两种消息 ID：短 ID 会过期，全 GUID 不能跨会话用",
+    "summary": "入站同时给短 MessageSid 与全 GUID；短 ID 只管近期 SQLite 回复缓存并要在当前聊天里校验，过期改用全 ID，但全 ID 也不绕过会话与账号绑定。",
+    "url": "https://docs.openclaw.ai/channels/imessage/rich-messages",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>两个 ID 同时出现是有原因的</h2><p>OpenClaw 的 iMessage 入站上下文会同时给短 <code>MessageSid</code> 与完整消息 GUID（<code>MessageSidFull</code>，可得时）。短 ID 的作用域限于近期那份 SQLite 支持的回复缓存，使用前会对着当前聊天做校验。这解释了为什么昨天还能用的 ID 今天报错：不是 ID 写错，而是它已经不在缓存窗口里了。</p><h2>过期之后换全 ID，但仍受绑定约束</h2><p>短 ID 失效时，改用它的 MessageSidFull，并指向当初提供这个 ID 的那个会话。但全 ID 并不绕过会话或账号绑定：你不能拿另一个聊天里的 ID 替换当前目标的 ID。远端委托调用在拿不到当前会话证据时，还会拒绝陈旧的全 ID。</p><h2>「隐藏动作」只在确知不可用时发生</h2><p>私有 API 动作的可见性是惰性判定的：只有当缓存的状态明确说桥不可用时，OpenClaw 才隐藏这些动作。状态未知时动作保持可见，并在调用时分派检查——这样 <code>imsg launch</code> 之后第一次动作就能成功，而不必先手工刷新一次状态。这条设计的取向很清楚：宁可让一次调用失败并给出原因，也不要默认把能力藏起来。</p><h2>哪些动作是默认开的</h2><p>所有动作默认开启，用 <code>channels.imessage.actions</code> 逐个关闭，包括 reactions、edit、unsend、reply、sendWithEffect、sendAttachment、renameGroup、setGroupIcon、addParticipant、removeParticipant、leaveGroup、polls。这个默认方向与某些通道相反：这里是「先给全，再收回」。</p><h2>与身份有关的动作多一道门</h2><p>renameGroup、setGroupIcon、addParticipant、removeParticipant 与 leaveGroup 会改动宿主 Messages 的身份，所以它们要求发送者是 owner，或者调用方是 operator.admin 的网关客户端。编辑与撤回也有限制：只能针对网关自己发出的消息。这两条合起来意味着「agent 能改的东西只限于它自己那部分」。</p><h2>远端与本地的一处能力差</h2><p>投票需要两个选择器（pollPayloadMessage 与 pollVoteMessage）。投票本体的选项数是 2 到 12，iOS、iPadOS 与 macOS 26 以上的收件人能原生看到并投票，更旧的系统会收到一条「Sent a poll」的文本回落。而远端 imsg v0.13.4 的投票 RPC 只接受选项 ID，所以远端必须用 <code>pollOptionId</code>，按索引或按文本的选择器只对本地有效。同样地，远端的附件回复走 JSON-RPC，只支持整条消息或 part 索引 0，非零的附件分段索引不被该方法支持。</p><h2>读回执与打字气泡</h2><p>桥可用时，被受理的入站聊天会被标记为已读，私聊在回合被受理的瞬间就显示打字气泡，此时 agent 还在准备上下文与生成。想关掉标已读用 <code>sendReadReceipts: false</code>。</p>"
+  },
+  {
+    "slug": "openclaw-msteams-federated-auth",
+    "title": "Teams 机器人的三种凭据：证书、托管标识，以及那个「接受了但不读」的字段",
+    "summary": "生产可以不用 client secret：证书或 Azure 托管标识都走 authType: federated。certificateThumbprint 能与路径一起写但认证路径不读它，未设 authType 时仍是老办法。",
+    "url": "https://docs.openclaw.ai/channels/msteams/authentication",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>为什么会有这一层</h2><p>Teams 机器人默认用 client secret 认证，也就是配置里的 <code>appPassword</code>。密钥要轮换、要落盘、要过网络，所以在生产里 OpenClaw 提供了另一种姿态：联邦认证，即 <code>channels.msteams.authType 设为 federated</code>，下分证书与托管标识两条路。</p><h2>证书这条路要动两边</h2><p>先在 Entra ID 的应用注册里上传公钥（Certificates &amp; secrets → Certificates），本地准备含私钥的 PEM 文件，然后在配置里写 <code>certificatePath</code>，或者用环境变量 MSTEAMS_AUTH_TYPE 与 MSTEAMS_CERTIFICATE_PATH。要点是「注册处放公钥、运行处放私钥」，两边不是同一个文件。</p><h2>托管标识这条路的链条更长</h2><p>Azure 上的 pod 或 VM 先有系统分配或用户分配的托管标识；然后一条联邦身份凭据把这个标识链到 Entra ID 应用注册；运行时 OpenClaw 用 @azure/identity 从 Azure IMDS 端点取 token，再交给 Teams SDK 做机器人认证。在 AKS workload identity 下，除了给 ServiceAccount 与 pod 打上 <code>azure.workload.identity/use: \"true\"</code> 标签，还要给 IMDS 地址 <code>169.254.169.254</code> 的 80 端口放行出网——用 NetworkPolicy 时这条 egress 规则最容易漏，漏了的表现就是「一切配置都对，但取不到 token」。</p><h2>那个只做前向兼容的字段</h2><p><code>certificateThumbprint</code> 可以和 certificatePath 一起写，但认证路径并不读它，它只是为前向兼容而被接受。也就是说，指望用指纹替代路径来做认证是不会生效的，而且不会报错。</p><h2>不设 authType 会发生什么</h2><p>默认行为是：authType 未设置时走 client secret（appPassword），已有配置保持原样工作。所以这是一次显式选择，不是自动升级——升级到联邦认证需要你主动改配置并完成上面的前置动作。</p><h2>三者的取舍</h2><p>client secret 配起来最简单，但要轮换密钥、且共享密钥会过网络；证书不需要共享密钥过网，代价是证书本身的签发与更新管理；托管标识没有密钥要管，但要求运行在支持托管标识的 Azure 基础设施上。选哪种，取决于你是否已经在 Azure 上、以及能不能接受证书的运维负担。</p>"
+  },
+  {
+    "slug": "openclaw-secrets-activation-points",
+    "title": "密钥什么时候才算「激活」：五个触发点，和一次不该算数的显式传参",
+    "summary": "SecretRef 只在启动、配置热应用、重载检查、手动 reload 与配置写预检这五处激活；给某次出站调用显式传 token 不触发激活，也不会让该提供方回落环境变量。",
+    "url": "https://docs.openclaw.ai/gateway/secrets/operations",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>激活不是一个持续状态，而是一组时刻</h2><p>OpenClaw 的 SecretRef 不是「配了就一直在」。它在五个地方运行：启动（预检加最终激活）、配置热应用路径、配置重载的重启检查路径、手动 <code>secrets.reload</code>，以及网关配置写 RPC 的预检——也就是 config.set、config.apply 与 config.patch 在落盘之前，先校验提交负载里的活动面 SecretRef。</p><h2>有一步明确不算激活</h2><p>给某个出站助手或工具调用显式传一个 per-call 的频道 token，不会触发 SecretRef 激活；激活点仍然只有启动、重载与显式 reload。这条边界很重要：它意味着「我临时传了个 token 让它跑通了」不能当成密钥配置已经就绪的证据。</p><h2>成功与失败的两种收尾</h2><p>成功时原子地换掉快照；严格的启动失败会中止网关启动。而冷启动时，对一个已映射、可隔离的非网关 owner，可重试的解析失败允许把快照里这个 owner 发布为 configured-unavailable，对该 owner 的请求会以 <code>SECRET_SURFACE_UNAVAILABLE</code> 失败。这里有一条容易被忽略的边界：模型提供方 owner 在显式 ref 失败之后，不会回落到环境变量或 auth-profile 凭据。</p><h2>重载时谁被隔离，谁保持旧值</h2><p>重载与重启检查会隔离可映射的 owner。如果 ref 身份没变、提供方定义没变、该 owner 的完整非密钥契约也没变，那么这个 owner 保留它上一次的 last-known-good 值，状态是 stale；只有改动过的或新配置的、且未解析的 ref 才会让该 owner 冷发布。严格的重载失败会保留此前活动的快照。健康的兄弟 owner 照常解析与发布，不受另一个 owner 冷或陈旧的影响。</p><h2>写配置时能提交未解析的 ref</h2><p>config.set、config.apply 与 config.patch 接受语法有效但尚未解析的 ref（限于可隔离的 owner），并返回一份脱敏的 <code>degradedSecretOwners</code> 报告。但网关入口认证、结构非法的配置或解析值、策略违规与未知 owner 仍然会在磁盘变更之前被拒。</p><h2>占位符与网关凭据的硬约束</h2><p>已知的脱敏占位符会让对应 owner 变成 configured-unavailable，且不复用它的旧凭据——即使同一个 owner 的另一个引用也失败。网关 token 与密码认证会拒绝启动，并给出修复指引；doctor 可以在已验证的备份之后修复 store 支撑的网关 token，其它密钥需要在源头替换。另外 <code>__OPENCLAW_REDACTED__</code> 这个脱敏哨兵是内部保留值，作为字面配置数据提交会被拒绝。</p><h2>怎么算迁移完成</h2><p>默认流程是审计、配置并应用、再审计一遍。文档的判据很直接：在重新审计干净之前，不要当成迁移完成；如果审计仍报告静态存放的明文，即运行时 API 返回的是脱敏值，agent 可读的风险也仍然存在。</p>"
+  },
+  {
+    "slug": "openclaw-migration-retention-cutoff",
+    "title": "哪些旧格式还能升级：保留窗口按发布日期算，不按版本号",
+    "summary": "能迁移的输入是 2026 年 7 月 1 日之后发布的发行版写出的格式；版本号更旧但发布更晚仍算窗口内，拒绝退役输入时 doctor 会点名一个中间版本。",
+    "url": "https://docs.openclaw.ai/gateway/doctor/config-migrations",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>一条与直觉相反的判定规则</h2><p>OpenClaw 支持从 2026 年 7 月 1 日或之后发布的发行版所写出的格式迁移。决定这条线的是发布日期，不是版本号：一个更旧的版本号如果发布得更晚，包括 extended-stable 发行版，仍然算在窗口内。反过来，版本号看起来很新、但实际发布时间更早的格式，可能已经在窗口外。用版本号大小去推断「我的旧数据还能不能升」，会得出错误结论。</p><h2>「写入者」的判定还包括保留</h2><p>规则不止看谁写出过这个格式。只要窗口内某个发行版还能写出该输入格式，就要保留对应的转换器；而一个受支持的发行版在改写既有数据时保留了旧格式，同样算作写入者。这两条合起来的意思是：保留窗口是按「还有谁能产生这种输入」算的，而不是按「最后一次有人写它」算的。</p><h2>退役是允许的，但有前提</h2><p>最后一次写入早于截止日期的格式，可以连同它的 doctor 检查一起退役。退役必须不动已落盘的源数据——这是硬约束，不是建议。</p><h2>被拒时会发生什么</h2><p>当 doctor 拒绝一个已退役的输入，它会点名一个中间发行版，让你先升到那里再重试。这条设计把「不能直接升」变成了一条可执行的路径，而不是一句错误。而且在进入修复性维护或准备数据库迁移之前，doctor 会先检查已退役的运行文件与被引用到的 OAuth 边车；一旦拒绝，数据库 schema 与运行中的网关都保持不变，因此那次中间升级仍然可用——不会出现「被拒之后连中间版本也升不上去了」的死局。</p><h2>归一化的归属</h2><p>除文档单独记录的延迟读取器之外，旧格式的归一化归 doctor 与迁移所有者处理，沿用既有的备份与校验流程；运行时读取器只消费当前的状态格式。这条分工解释了为什么有些旧字段在运行时不生效却也不报错——它们等的是 doctor，而不是运行时。</p><h2>一个具体的延迟案例</h2><p>会话条目的 compactionCheckpoints 是一个被显式保留的延迟读取器，连同它的抄本保留引用与历史 token 指标。文档给了放弃它的成本估算：换成一次性持久迁移会增加三百多行净生产代码。最后确认能创建该格式的发行版是 v2026.9.3，而 v2026.9.7 在抄本回绕与分支操作时会保留既有检查点——所以它也构成写入者。计划退役日期是 2027 年 1 月 1 日，前提是确认之后没有新的发行版写入或保留该格式；到那一步是直接删掉读取器，而不是加一个临时迁移。</p>"
+  },
+  {
+    "slug": "openclaw-settings-json-four-rewrites",
+    "title": "settings.json 被拒时的四组替换：一个布尔值要翻成两个字符串",
+    "summary": "读取器在发现 agent 资源之前就拒绝退役设置并保留原文件；queueMode、websockets、skills、retry.maxDelayMs 四组各自有明确的替换写法。",
+    "url": "https://docs.openclaw.ai/gateway/doctor/config-migrations",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>拒绝发生在读取资源之前</h2><p>OpenClaw 的全局与项目 settings.json 读取器会在发现 agent 资源之前就拒绝已退役的设置，并保留原文件、点名需要修的字段。这个顺序值得注意：它不是「先加载再报错」，所以你不会看到一个半初始化的工作区，而是直接被挡在门外并拿到一份待修清单。</p><h2>正确的修法：备份、保留现值、再替换</h2><p>文档给的步骤是先备份该文件、保留其中已经是当前格式的值，然后替换下面四项。第三步容易被跳过：如果同一个文件里既有旧字段又有已经改成新格式的值，直接整份重写会把新值冲掉。</p><h2>第一组：queueMode 改名</h2><p><code>queueMode</code> 换成 <code>steeringMode</code>。这是纯改名，值本身沿用。</p><h2>第二组：一个布尔变成两个字符串</h2><p><code>websockets</code> 换成 <code>transport</code>：true 变成 websocket，false 变成 sse。这是四组里唯一需要改变值形态的地方，也是最容易写错的一处——把布尔原样搬过去，新键在结构上就不成立。</p><h2>第三组：skills 的形状变了</h2><p>对象形状的 <code>skills</code> 要连同它的 <code>customDirectories</code> 数组一起处理，缺失时用空数组 []。如果里面还有 <code>skills.enableSkillCommands</code>，要把它移到顶层的 <code>enableSkillCommands</code>。也就是说这一组既是「换形状」，也是「拆一层出来」。</p><h2>第四组：重试字段搬家但要保留邻居</h2><p><code>retry.maxDelayMs</code> 换成 <code>retry.provider.maxRetryDelayMs</code>，同时保留 <code>retry.provider</code> 下的其它设置。只改名字不搬位置，或者搬了位置把邻居键一起覆盖掉，都是这一组的典型失误。</p><h2>为什么这些字段会被单独列出来</h2><p>因为它们所在的读取器是「先拒绝再解释」的姿态：不猜你想说什么，也不做自动转换，而是把原文件和字段名一起摆出来。这种处理方式在多仓库、多机器的部署里更安全——你至少知道哪台机器上还有旧字段，而不是被静默改写之后再也找不到当时的写法。</p>"
+  },
+  {
+    "slug": "openclaw-qa-scenario-single-source",
+    "title": "一个 QA 场景文件就是一次运行的全部真源：分组、ID 与基线覆盖",
+    "summary": "qa/scenarios 下的每个 YAML 是一次测试运行的真源，按产品能力分组而不是源码目录；文件搬家时场景 ID 要保持不变，基线清单有九类必须覆盖的行为。",
+    "url": "https://docs.openclaw.ai/concepts/qa-e2e-automation/extending-the-stack",
+    "category": "AI教程",
+    "date": "2026-12-01",
+    "thumbnail": "https://www.google.com/s2/favicons?domain=docs.openclaw.ai&sz=64",
+    "content": "<h2>种子资产为什么放在 git 里</h2><p>OpenClaw 的 QA 种子资产放在仓库的 qa/ 目录：入口是 <code>qa/scenarios/index.yaml</code>，具体场景在 <code>qa/scenarios/&lt;theme&gt;/*.yaml</code>。文档给的理由是让 QA 计划同时对人和 agent 可见。这一点决定了后面所有组织规则：能被读、能被 diff、能被引用，才有资格当「真源」。</p><h2>一个 YAML 要写全哪些东西</h2><p>每个场景 YAML 是一次测试运行的真源，应当定义：顶层 title；scenario 元数据；scenario 里可选的 category、capability、lane 与 risk；场景引用的文档与代码位置；可选的插件需求；可选的网关配置补丁；以及可执行的顶层 flow，或者用 <code>scenario.execution.kind</code> 与 <code>scenario.execution.path</code> 声明的 Vitest 与 Playwright 场景。</p><h2>按能力分组，不按目录分组</h2><p>场景文件应当按产品能力分组，而不是按源码树的目录分组。文件移动时场景 ID 要保持稳定，实现的可追溯性交给 docsRefs 与 codeRefs。这条规则解决的是长期维护里的一个常见退化：目录随代码重构漂移，场景也跟着改名，于是历史结果再也对不上。</p><h2>基线清单该覆盖到什么程度</h2><p>文档列的基线覆盖是：私聊与频道聊天、线程行为、消息动作生命周期、定时回调、记忆召回、模型切换、子代理交接、仓库与文档阅读，以及一个小的构建任务。这不是「越多越好」的清单，而是「少一项就不算基线」的清单——每一项对应一条会悄悄坏掉的链路。</p><h2>身份敏感的渠道变更单独走一条流</h2><p>涉及身份判定的渠道改动，走隔离的 channel-participant-identity-inspection 流：它驱动一个真实的临时网关加 mock 提供方，然后用运营者同样的 <code>openclaw audit --run … --explain</code> JSON 与人类可读界面去检查已准入的运行。这条流本身包含由生命周期负责的重启，以及一条针对被拒的预运行入口的行数检查。</p><h2>可复用运行时保持通用</h2><p>支撑 flow 的那层运行时保持通用与横切：例如一个 YAML 场景可以把传输侧助手与浏览器侧助手组合起来，通过网关的 browser.request 接口驱动内嵌 Control UI，而不需要专门加一个特例运行器。这条约束的意思是：新增能力应当以助手形式加入，而不是给运行器加分支。</p>"
   }
 ]
