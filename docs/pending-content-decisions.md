@@ -1405,3 +1405,76 @@ QA 场景文件是唯一真源、按能力分组、搬文件不改 ID。
 `agent roster migration` 之外的子树（`channel webhook listeners`、`missing plugins during migration`、`native Codex recovery`）仍未开采；
 `gateway/troubleshooting/{channel-delivery-and-tools,config-validation-and-probes,updates-and-rollbacks}` 与
 `gateway/secrets/{runtime-model,secret-store-and-egress}` 已抓未切。以上均为 `.md` 直取可用、与既有 1188 篇无来源重叠。
+
+---
+
+## 三十六、第 216 批（2026-12-02）：教程首次开采密钥出口代理层与「症状优先」排障页（1188 → 1210）
+
+**一、基线**
+
+起始 HEAD `3458b37e`（含一条新闻 cron 提交）。工具 1293、原创池 1127（四条件通过 1127 == `tools.xml` 1127，池外 166 条 noindex）、
+教程 1188、快讯 14、工作区干净。按任务口径未动工具页与 `news.json`。
+`docs.openclaw.ai` 本轮 15 个候选页 `.md` 直取 15/15 全部 200（3.2k–30k）。
+代理 `127.0.0.1:7897` 本轮仍未起（`curl` exit 7），抓取与线上复核全部走 node 直连，属「代理通道缺失」而非「素材缺失」。
+
+**二、本批产出：教程页 22 条（1188 → 1210，`tutorials.xml` 1188 → 1210）**
+
+素材首次系统开采**密钥出口代理层**（`gateway/secrets/secret-store-and-egress` 一页切 7 篇、`gateway/secrets/runtime-model` 2 篇），
+以及**症状优先的排障页**（`channels/{telegram,discord}/troubleshooting` 4 篇）、
+渠道媒体与消息行为页（`channels/slack/media` 4 篇、`channels/telegram/media` 2 篇、`channels/msteams/messaging` 2 篇）、
+`gateway/troubleshooting/updates-and-rollbacks` 2 篇。
+与既有 1188 篇 14 字滑窗跨文 0、批内 0（初稿有 1 处撞句：`already handed to the upstream transport` 的中译与
+`openclaw-egress-grant-revocation-order` 重合 3 窗，已改写为「上游已经接手的字节…不会被收回」）；
+红线词 0（初稿 1 处「体验」改为「呈现效果」）、金额 0、标签闭合 22/22、h2 5–8、字数 703–1109。
+初稿 7 篇缺 OpenClaw 自身名，已逐篇补写进首段或小节。
+
+二十二条主线：哨兵只替换 URL／头／流式正文，WebSocket 只到握手、帧不换、HTTP/2 上游与非 443 不支持、明文一律拒 /
+主机绑定精确匹配（小写 punycode、无通配无端口）、重复 `--allow-host` 是整体替换、拒绝时报出确切命令、
+绑定不等于主机可信（反射与 DNS 劫持两条）／流量白名单省略=不限制、空数组=锁定、绑定主机与 bypassHosts 自动放行、
+只约束配合的客户端／授权在审批与启动检查后创建，退出/启动失败/取消/超时四种撤销，取消先撤销再终止进程，
+已交给上游的字节不可召回，快照按进程固定且先判目标再解明文，base64 不是加密／
+带 `Content-Length` ≤100 MiB 整包进内存、128 MiB 共享预算 + 256 KiB 余量 + 64 在途、超限 503、5 分钟含连接建立、
+审计记发送完成而非准备完成／十年 CA 但私钥属进程、一天叶证书最后一小时续、128 主机证书缓存、七天预警、
+降级时 RPC 仍可达故不能当证据、emSign ECC G3 根被排除／bypassHosts 盲隧道里哨兵是密文故安全、
+HTTPS 走上游 CONNECT、NO_PROXY 漏 loopback 会把本地目标转给上游代理自己的回环口／
+非活动面只发 `SECRETS_REF_IGNORED_INACTIVE_SURFACE`、五类非活动面、自动模式下搜索密钥按优先级择优后其余转非活动、
+`SECRETS_GATEWAY_AUTH_SURFACE` 与本地配置优先于环境变量／env 条目注入网关托管 exec（继承值之后、显式传参之前）、
+到不了 Codex 原生 shell 与沙箱、快照停在一次运行的首次执行／Slack 听写不向第三方应用发事件、
+音频片段是文件且需 `files:read`、两者保留策略不同／无字幕片段靠说出提及词过门槛（先授权再投机转写、不命中连转写一起丢）／
+八份文件上限与 `omitted: 8-file limit`、下载失败按跳过而非不支持格式、20 MB 与转写 `maxBytes` 两条上限／
+线程根附件只在新建或重置会话时注入／Teams `replyStyle` 四层解析 + 由 `requireMention` 派生的隐式默认、
+群聊与私聊的主动发送恒为顶层／群聊发文件必须绕 SharePoint、按用户链接、成员查询失败即失败而不放宽／
+Telegram 相册十张一组、字幕挂第一张、余数单发、字幕走 HTML 不走富消息块／附件下载两分钟按消息算、
+超时仍投递并留 `[media unavailable: download failed]`、网关关闭属整条重放／裸代理变量管不到媒体 DNS、
+`198.18.0.0/15` 已默认放行、`dangerouslyAllowPrivateNetwork` 不修 DNS／最终文本只重发一次故可能重复、
+媒体与交互载荷不重放、已入持久队列的消息走另一套策略／Discord 无渠道级超时、五分钟释放派发槽位、
+八次后进死信、失败回复需重新鉴权且 15 秒上限／`meta.lastTouchedVersion` 拦下六个动作、三步修法、
+降级不得删字段或绕过闸门／回滚后协议不匹配是陈旧客户端还在连，三步清理而不是放宽协议。
+
+**三、新方法论 91–93（已写入 SOP）**
+
+- 91：出口代理层的可写量来自「替换发生在哪一层」与「撤销的时机」，不是功能清单。判据：一页里同时出现
+  「一份替换位置清单 + 一条协议或端口限制 + 一个不可召回的动作」，就能切 5 篇以上
+  （`secret-store-and-egress` 一页切 7 篇）。
+- 92：`channels/*/troubleshooting` 是独立于配置层的「症状优先」素材面，写的是「谁在重试、重试几次、通知的前置条件」。
+  判据：一页里同时出现「一个可重试判定 + 一条次数或时间上限 + 一条通知的前置条件」，就能切 2–3 篇。
+- 93：同一件事存在两条路径时，先写「哪条路径能拿到数据」，再写配置。Slack 的听写与音频片段是最好的例子：
+  前者从不产生第三方可消费的事件，因此任何权限或清单改动都不会让它生效——这类边界必须在文章第一段说清，
+  否则读者会把能力缺失当成配置错误。
+
+**四、自检与提交**
+
+独立复算（与 `scripts/generate-sitemap.mjs` 同口径，按 `lib/tools.ts` 的 `toolPlainText`/`isCleanToolName` 实现）：
+工具 1293、原创池 1127、四条件通过 1127 == `tools.xml` 1127（池内未通过 0）；教程 1210、≥600 字 1210 ==
+`tutorials.xml` 1210；快讯 14 == `news.xml` 14；可索引合计 **1127 + 1210 + 14 = 2351**。
+22 个新 slug 全部命中 `tutorials.xml`；`categories.json` 15 类 count 合计 1293 == 工具总数，无需重算。
+
+**五、下一批建议**
+
+`gateway/secrets/secret-store-and-egress` 仍有未切角度：作业级 setup 授权（`withSetupSecretEgress` 与
+`settings.setupSecrets` 的有界映射）、Crabbox 前景命令的模型凭据（75 秒清理、`--timeout` 默认 600、detach 即失去访问）、
+以及 file 型 SecretRef 在 config `env` 块里永不解析这条坑。
+本批已抓未切：`channels/discord/events`、`channels/telegram/events`、`channels/slack/transports`、
+`channels/imessage/media`、`channels/matrix/rich-messages`、`gateway/troubleshooting/config-validation-and-probes`。
+`channels/discord/troubleshooting` 的 `ERR_MODULE_NOT_FOUND`（`--preserve-symlinks` 下重装无效）与 READY 超时
+（启动 15 秒、运行时 30 秒）两条本批未写，素材够但不适合与已写条目同源连排，可留给下一批。
