@@ -1478,3 +1478,91 @@ Telegram 相册十张一组、字幕挂第一张、余数单发、字幕走 HTML
 `channels/imessage/media`、`channels/matrix/rich-messages`、`gateway/troubleshooting/config-validation-and-probes`。
 `channels/discord/troubleshooting` 的 `ERR_MODULE_NOT_FOUND`（`--preserve-symlinks` 下重装无效）与 READY 超时
 （启动 15 秒、运行时 30 秒）两条本批未写，素材够但不适合与已写条目同源连排，可留给下一批。
+
+---
+
+## 三十七、第 217 批（2026-12-15）：教程首次开采配置校验恢复、Slack 富交互块与 Matrix 原生审批（1210 → 1232）
+
+**一、基线**
+
+起始 HEAD `99d716ad`。工具 1293、原创池 1127（四条件通过 1127 == `tools.xml` 1127，池外 166 条 noindex）、
+教程 1210、快讯 14、工作区干净。按 docs 第三十六节口径执行，未动工具页与 `news.json`。
+`docs.openclaw.ai` 本轮 14 个候选页 `.md` 直取 14/14 全部 200（2.4k–25.7k）；
+代理 `127.0.0.1:7897` 未探测，全部走 node 直连。
+
+**二、本批产出：教程页 22 条（1210 → 1232，`tutorials.xml` 1210 → 1232）**
+
+素材首次开采**配置校验与恢复层**（`gateway/troubleshooting/config-validation-and-probes` 2 篇：被拒副本与 32 份轮转、
+probe 警告码）、**Slack 富交互层**（`channels/slack/rich-messages` 6 篇：图表块限额、表格块限额、模态框插件路由、
+原生审批授权差异）、**Slack 传输运行时层**（`channels/slack/transports` 2 篇：socketMode 退役键与重连退避、
+relay 模式的路由边界与代理）、**Matrix 富消息与审批**（`channels/matrix/rich-messages` 2 篇：结构化控件与长提示分片、
+原生审批授权）、**Discord 运行时与排障**（`channels/discord/{events,troubleshooting}` 3 篇：autoPresence 三档映射、
+成对护栏预算、启动期模块缺失与 READY 双窗口）、**Telegram 运行时面**（`channels/telegram/events` 2 篇：回应与话题缓存、
+errorPolicy 与 configWrites）、**iMessage 媒体与恢复**（`channels/imessage/{media,messaging}` 2 篇：附件/分片/地址、
+停机补收与 15 分钟年龄栅栏）、**密钥出口代理剩余角度**（`gateway/secrets/secret-store-and-egress` 5 篇：库条目两类模式、
+写入刷新与 secrets 工具、来源 Basic 认证与持久命令省略、作业级 setup 授权、Crabbox 前景模型凭据）。
+与既有 1210 篇 14 字滑窗（仅计 ≥8 汉字）跨文 0、批内 0（初稿 1 处跨文撞句「可以把哨兵编码进用户名或密码」、
+1 处批内撞句「作为 OpenClaw 的原生审批客户端」均已改写）；红线词 0、金额 0、标签闭合 22/22、h2 5、字数 725–1479。
+初稿 1 篇缺 OpenClaw 自身名（probe 警告码），已补入首句。
+
+二十二条主线：共享密钥库 secret 只写不可读、无 reveal RPC、惰性直到被引用，env 可见且明文进网关托管 exec、
+不达 Codex/ACP/沙箱/远程 node、值上限 64 KiB、落盘不加密走 0600/0700／写入只刷新被引用的名字、
+在线保存成功刷新失败不回滚走 `secrets reload`、`secrets` 工具的遮罩输入不进对话抄本、提示绑定请求方且提交即终态、
+32 MiB 读预算超限显式失败／代理 Basic 认证 407、来源 Basic 只解 `Authorization: Basic` 并重编码、`Proxy-Authorization`
+转发前移除、未知/篡改/目的不符失败关闭、不跟随重定向、持久命令启动不带授权与哨兵且结果报告省略数量／
+作业级 setup 只读被点名 secret、devcontainer 只能从 `settings.setupSecrets` 白名单点名、Crabbox 0.79.2+ 公网 HTTPS 下载、
+明文 HTTP 直连、只导出 HTTPS 代理并取消继承 HTTP_PROXY、旧 `setupEnv` 要 doctor 修／Crabbox 前景命令模型凭据留宿主、
+需独占协调器租约与 API-key SecretRef、只走 HTTPS 443 的 responses/completions、`--timeout` 默认 600、清理宽限 75 秒、
+桥只放行所选主机不阻直连、客户端要认代理与 CA、脱离终端即失去访问、撤销不证明远端进程退出／autoPresence 三档映射
+online/idle/dnd、min≤interval、活动类型 4 为默认且 Streaming 与 activityUrl 互相绑定／allowBots 三档、mentions 不认
+reply ping、每条独立机器人帖各自满足条件、成对护栏按账号频道机器人对计数、20 条/60 秒、冷却 60 秒、四层优先级／
+`--preserve-symlinks` 导致 ERR_MODULE_NOT_FOUND 重装无效、元数据查询 30 秒、READY 启动 15 秒重连 30 秒、
+权限探测只认数字频道 ID、Discord 附件不继承 SSRF 私网放行／Telegram 回应以 message_reaction 到达、付费回应忽略、
+own 靠已发消息缓存、话题从有界缓存按三键找回、缺失或错作用域跳过并警告、requireTopic 下丢弃／errorPolicy 三档默认
+always、once 按唯一错误+冷却、重启保存回复提示不用重发、未保存则请重问、configWrites 默认开含群迁移与 /config／
+Socket Mode pong 超时固定 15 秒不可配、socketMode 退休三键由 doctor --fix 删且保留自加键、应用消息不等于传输存活、
+退避 2→30 秒、永久凭据错误快失败、一次中断共用一个起点不续两分钟宽限／relay 必须 wss、路由器 hello 身份断开即清、
+ping/pong 探活不靠沉默、遵守代理环境与 CONNECT 隧道、代理错误不静默直连、Slack 多连接可把载荷投到任意一条／
+图表标题与轴标签 50 字符、饼图 1–12 正值段、线柱面积 1–12 系列且 1–20 分类、标签 20 字符、每消息最多两个
+data_visualization、超量顺延后续消息、invalid_blocks 移除原生数据块保留并级控件并转可见文本／表格 1–20 列、
+1–100 数据行加表头、行内单元格数一致、整消息 10,000 字符、Markdown 管道表不提升、编辑超限显式报错不截断、
+兜底保持字面量防提及、`response_url` 五次调用预算、入站旧式表格转 TSV、无兜底日期转 ISO UTC／模态框
+callback_id 前缀或 private_metadata 路由、处理器拿 view_submission/view_closed 与原始 stateValues、要系统事件须留路由字段、
+返回值 summary/reference/data 进脱敏紧凑事件／Slack 执行审批 enabled 需 true/auto 且解析出审批人、插件审批走
+approvals.plugin.slack、执行审批人不能批插件、显式空列表全拒、Enterprise Grid 缺工作区范围阻止投递、有按钮就不发
+/approve、卡片可能已到就不发第二提示／iMessage 入站附件默认关、只附件消息静默丢弃可能无日志、SCP 严格主机键、
+根目录追加合并、出站暂存仅所有者可读并尽力清理、分片 4000 默认、Markdown 样式按 macOS 版本、裸联系人名拒绝需
+auto/imessage/sms 前缀／iMessage GUID 墓碑 4 小时 10,000 条、since_rowid 重启补收、重放最多 500 行与约 2 小时、
+实时行早于 15 分钟算旧积压被抑制、远程 SSH 窗口更窄、游标读不到即启动失败、抑制日志含 recovery 标志、
+catchup 弃用且禁用块由 doctor 移除／Matrix 控件带 presentation 与可读兜底、纯控件也发消息、多附件首事件带控件、
+流式定稿保留、审批元数据 com.openclaw.approval、超长提示只第一段挂审批且反应绑第一段、quiet 预览需推送规则／
+Matrix 执行与系统审批用 execApprovers 回落 dm.allowFrom、插件审批只走 dm.allowFrom、enabled 留空或 auto 需解析出审批人、
+target 默认 dm、三种快捷反应与斜杠命令、频道投递含命令文本仅限可信房间／配置被拒留 .rejected 与 .clobbered、
+每路径保留 32 份、自动迁移仅限合格单文件且需整体校验含插件、$include/Nix/更新版本需人工修、
+last-known-good 跳过脱敏占位符、size-drop 等签名、恢复推迟的警告／probe 六类警告：SSH 隧道失败仍试直连、
+多网关把隧道代理算同一网关多传输、probe_scope_limited 需 operator.read、诊断降级比较 connect.ok 与 connect.rpcOk、
+pairing-pending、SecretRef 未解析。
+
+**三、新方法论 94–96（已写入 SOP）**
+
+- 94：通道的「传输运行时层」（`channels/*/transports`、`events`）与配置层、消息行为层并列，写的是「连接怎么活、
+  失败怎么退避、凭据怎么换」。判据：一页里同时出现「一个固定超时或退避区间 + 一个退役键 + 一条失败是否重试的判别」，
+  就能切 2 篇（`transports` 切 2 篇：退役调优与 relay 边界）。
+- 95：富交互面（图表/表格/模态/审批）按「平台硬限制 + 兜底恢复 + 权限名单」三段切，一页可切 4 篇以上；
+  最值钱的是「平台未文档化上限」（每消息两张图表）与「被拒后保留什么、丢掉什么」。
+- 96：恢复类页面按「文件证据 → 常见签名 → 修复顺序」组织，不要写成命令清单；`*.rejected`、`*.clobbered`
+  与 32 份轮转是读者最先看到却最难解释的东西，先解释它们再给命令。
+
+**四、自检与提交**
+
+独立复算：工具 1293、原创池 1127、`tools.xml` 1127（其余 166 noindex）；教程 1232、≥600 字 1232 == `tutorials.xml` 1232；
+快讯 14 == `news.xml` 14；可索引合计 **1127 + 1232 + 14 = 2373**。22 个新 slug 全部命中 `tutorials.xml`；
+`categories.json` 15 类 count 合计 1293 == 工具总数，无需重算；教程 slug 无重复。
+
+**五、下一批建议**
+
+已抓未切：`channels/matrix/messaging`（入站 SQLite 暂存、首登忽略历史、流式模式、语音转写先于 mention gate、
+reaction 解析顺序）、`channels/config-channels/personal-messaging`（WhatsApp 多账号默认、iMessage SSH 包装与
+TCC -1743、远程 imsg 0.13.4 限制）、`channels/discord/events` 未写的 reaction 通知四档、gateway proxy 显式代理、
+PluralKit 与 configWrites、`gateway/troubleshooting/channel-delivery-and-tools`（automation 跳过策略、node 工具失败签名、
+browser 插件被 allowlist 排除与 existing-session 限制）。
