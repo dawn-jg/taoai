@@ -46685,5 +46685,559 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/skillry-dev.ico",
     "domain": "skillry.dev"
+  },
+  {
+    "slug": "teamily-ai",
+    "name": "Teamily AI",
+    "description": "属于AI聊天助手·通用对话AI分类。Teamily AI是一款AI聊天助手领域的免费增值AI工具，Teamily AI 是人与智能体协作的 AI 原生即时通讯工具。支持智能体、聊天。",
+    "url": "https://teamily.ai/",
+    "categories": [
+      "ai-chat"
+    ],
+    "tags": [
+      "智能体",
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-20",
+    "updatedAt": "2026-11-20",
+    "subcategory": "ai-chat-general",
+    "logo": "/logos/teamily-ai.png",
+    "domain": "teamily.ai"
+  },
+  {
+    "slug": "bizpeel-com",
+    "name": "BizPeel",
+    "description": "属于AI搜索引擎·AI搜索引擎分类。BizPeel是一款AI搜索引擎领域的免费增值AI工具，BizPeel 是竞品调研与商业分析工具，专门拆解真实公司的收入规模、用户来源渠道以及增长方式。支持搜索引擎。",
+    "url": "https://bizpeel.com/",
+    "categories": [
+      "ai-search"
+    ],
+    "tags": [
+      "搜索引擎"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-23",
+    "updatedAt": "2026-11-23",
+    "subcategory": "ai-search-engine",
+    "logo": "/logos/bizpeel-com.png",
+    "domain": "bizpeel.com"
+  },
+  {
+    "slug": "adbuddy-qq-com",
+    "name": "AdBuddy",
+    "description": "属于AI智能体·AI自动化分类。AdBuddy是一款AI智能体领域的免费增值AI工具，AdBuddy是 AI 驱动的腾讯营销智能投放助手。支持文案、聊天。",
+    "url": "https://adbuddy.qq.com/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "文案",
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-23",
+    "updatedAt": "2026-11-23",
+    "subcategory": "ai-agent-automation",
+    "logo": "/logos/adbuddy-qq-com.png",
+    "domain": "adbuddy.qq.com"
+  },
+  {
+    "slug": "pandaresume-cn",
+    "name": "熊猫简历",
+    "description": "属于AI办公工具·AI文档处理分类。熊猫简历是一款AI办公工具领域的免费增值AI工具，熊猫简历是一站式 AI 简历制作工具，覆盖13个行业、1000+岗位，提供19,000+份简历范文和HR严选的专业模板一键套用。支持简历、智能体。",
+    "url": "https://www.pandaresume.cn/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "简历",
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-25",
+    "updatedAt": "2026-11-25",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/pandaresume-cn.png",
+    "domain": "pandaresume.cn"
+  },
+  {
+    "slug": "baozan-tv",
+    "name": "爆赞AI",
+    "description": "属于AI视频工具·AI视频生成分类。爆赞AI是一款AI视频工具领域的免费增值AI工具，爆赞AI是一站式AI视频创作平台，以画布工作流串联创意、剧本、分镜、生成、配音字幕全流程，聚合Seedance 2.5、Wan 3.0等…。支持视频生成、配音、字幕、自动化。",
+    "url": "https://www.baozan.tv/",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频生成",
+      "配音",
+      "字幕",
+      "自动化"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-26",
+    "updatedAt": "2026-11-26",
+    "subcategory": "ai-video-generation",
+    "logo": "/logos/baozan-tv.png",
+    "domain": "baozan.tv"
+  },
+  {
+    "slug": "techlab-design",
+    "name": "方舟 TechLab",
+    "description": "属于AI设计工具·AI平面设计分类。方舟 TechLab是一款AI设计工具领域的免费增值AI工具，方舟 TechLab 是面向建筑与室内设计师的 AI 辅助设计平台。支持3D、设计、提示词。",
+    "url": "https://techlab.design/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "3D",
+      "设计",
+      "提示词"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-02",
+    "updatedAt": "2026-12-02",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/techlab-design.png",
+    "domain": "techlab.design"
+  },
+  {
+    "slug": "t3-codes",
+    "name": "T3 Code",
+    "description": "属于AI编程工具·AI代码生成分类。T3 Code是一款AI编程工具领域的免费增值AI工具，T3 Code 是 Theo Browne 团队开源的 AI Coding Agent 本地统一工作台，T3 Code 不卖模型和 To…。支持智能体、编程、开源。",
+    "url": "https://t3.codes/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "智能体",
+      "编程",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/t3-codes.png",
+    "domain": "t3.codes"
+  },
+  {
+    "slug": "paseo-sh",
+    "name": "Paseo",
+    "description": "属于AI编程工具·AI代码生成分类。Paseo是一款AI编程工具领域的免费增值AI工具，Paseo 是开源的多智能体协作开发工具，通过在本地机器运行守护进程（daemon）托管 Claude Code、Codex、OpenC…。支持智能体、编程、开源。",
+    "url": "https://paseo.sh/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "智能体",
+      "编程",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/paseo-sh.png",
+    "domain": "paseo.sh"
+  },
+  {
+    "slug": "orca-dev",
+    "name": "Orca",
+    "description": "属于AI编程工具·AI编程助手分类。Orca是一款AI编程工具领域的免费增值AI工具，Orca 是 Stably AI 开源的多 Agent IDE 协作工具，支持 macOS、Windows 和 Linux。支持UI设计、设计、智能体、编程。",
+    "url": "https://orca.dev/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "UI设计",
+      "设计",
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "subcategory": "ai-coding-ide",
+    "logo": "/logos/orca-dev.png",
+    "domain": "orca.dev"
+  },
+  {
+    "slug": "cuddler-ai",
+    "name": "Cuddler",
+    "description": "属于AI视频工具·AI视频生成分类。Cuddler是一款AI视频工具领域的免费增值AI工具，Cuddler 是 AI 互动故事与视频创作平台。支持视频生成、配音。",
+    "url": "https://cuddler.ai/",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频生成",
+      "配音"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "subcategory": "ai-video-generation",
+    "logo": "/logos/cuddler-ai.png",
+    "domain": "cuddler.ai"
+  },
+  {
+    "slug": "vibepaper-io",
+    "name": "VibePaper Global",
+    "description": "属于AI设计工具·AI平面设计分类。VibePaper Global是一款AI设计工具领域的免费增值AI工具，VibePaper Global 是从对话开始的 AI 影像创作平台。支持配音、设计、智能体、写作。",
+    "url": "https://vibepaper.io/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "配音",
+      "设计",
+      "智能体",
+      "写作"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-02",
+    "updatedAt": "2026-12-02",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/vibepaper-io.png",
+    "domain": "vibepaper.io"
+  },
+  {
+    "slug": "vormly-ai",
+    "name": "Vormly",
+    "description": "属于AI设计工具·AI平面设计分类。Vormly是一款AI设计工具领域的免费增值AI工具，Vormly 是一站式 AI 创作平台，能用文本生成图片、视频、音乐和 3D 模型。支持音乐生成、抠图、图片放大、3D。",
+    "url": "https://vormly.ai/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "音乐生成",
+      "抠图",
+      "图片放大",
+      "3D"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-02",
+    "updatedAt": "2026-12-02",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/vormly-ai.png",
+    "domain": "vormly.ai"
+  },
+  {
+    "slug": "aimaker-gamer-qq-com",
+    "name": "爱造",
+    "description": "属于AI设计工具·AI平面设计分类。爱造是一款AI设计工具领域的免费增值AI工具，爱造是腾讯推出的一站式AI游戏创作平台，爱造把AI生成能力嵌入小游戏生产全流程：素材广场提供图生图、抠图、制谱等工具，可批量生成角色、动…。支持抠图。",
+    "url": "https://aimaker.gamer.qq.com/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "抠图"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-02",
+    "updatedAt": "2026-12-02",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/aimaker-gamer-qq-com.png",
+    "domain": "aimaker.gamer.qq.com"
+  },
+  {
+    "slug": "omnirush-ai",
+    "name": "OmniRush",
+    "description": "属于AI编程工具·AI代码生成分类。OmniRush是一款AI编程工具领域的免费增值AI工具，OmniRush 是面向软件开发者的 AI 编程智能体平台，由 Frontier 模型驱动。支持UI设计、智能体、编程。",
+    "url": "https://omnirush.ai/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "UI设计",
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-04",
+    "updatedAt": "2026-12-04",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/omnirush-ai.png",
+    "domain": "omnirush.ai"
+  },
+  {
+    "slug": "mirrordraw-cn",
+    "name": "MirrorDraw.AI",
+    "description": "属于AI办公工具·AI文档处理分类。MirrorDraw.AI是一款AI办公工具领域的免费增值AI工具，MirrorDraw.AI 是湖南梦镜科技自研的一站式 AI 全模态画布式协同办公平台，面向企业与团队协作，专为影视制作、电商、短视频、…。支持设计、文案。",
+    "url": "https://mirrordraw.cn/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "设计",
+      "文案"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/mirrordraw-cn.png",
+    "domain": "mirrordraw.cn"
+  },
+  {
+    "slug": "xfyun-cn",
+    "name": "讯飞开放平台",
+    "description": "属于AI开发平台·API服务平台分类。讯飞开放平台是一款AI开发平台领域的免费增值AI工具，讯飞开放平台是科大讯飞旗下以语音交互为核心的人工智能开放平台，面向开发者与企业提供语音识别、语音合成、文字识别、机器翻译、星火大模型等全…。支持配音、翻译、大模型。",
+    "url": "https://www.xfyun.cn/",
+    "categories": [
+      "ai-platform"
+    ],
+    "tags": [
+      "配音",
+      "翻译",
+      "大模型"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-04",
+    "updatedAt": "2026-12-04",
+    "subcategory": "ai-platform-api",
+    "logo": "/logos/xfyun-cn.png",
+    "domain": "xfyun.cn"
+  },
+  {
+    "slug": "pillowfort-google-labs",
+    "name": "Pillowfort",
+    "description": "属于AI设计工具·AI平面设计分类。Pillowfort是一款AI设计工具领域的免费增值AI工具，Pillowfort 是 Google Labs 联合《纪念碑谷》开发商 ustwo studios 推出的实验性 AI 游戏创作工具，…。支持平面设计。",
+    "url": "https://labs.google.com/pillowfort/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "平面设计"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-07",
+    "updatedAt": "2026-12-07",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/pillowfort-google-labs.png",
+    "domain": "labs.google.com"
+  },
+  {
+    "slug": "bitahub-studio",
+    "name": "BitaStudio",
+    "description": "属于AI开发平台·模型部署平台分类。BitaStudio是一款AI开发平台领域的免费增值AI工具，BitaStudio 是中科类脑推出的一站式云端AI创作与模型推理平台，面向AI创作者、开发者及中小团队，将GPU算力、AI镜像和模型运…。支持模型部署平台。",
+    "url": "https://www.bitahub.studio/",
+    "categories": [
+      "ai-platform"
+    ],
+    "tags": [
+      "模型部署平台"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "subcategory": "ai-platform-deploy",
+    "logo": "/logos/bitahub-studio.png",
+    "domain": "bitahub.studio"
+  },
+  {
+    "slug": "hiburst-hidreamai-com",
+    "name": "HiBurst",
+    "description": "属于AI设计工具·AI平面设计分类。HiBurst是一款AI设计工具领域的免费增值AI工具，HiBurst 是依托自研HiDream模型（AA榜全球Top2）与主流模型搭建的全链路 AIGC 创作协作智能体，采用「无限画布 + …。支持智能体、文案。",
+    "url": "https://hiburst.hidreamai.com/register",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "智能体",
+      "文案"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-12",
+    "updatedAt": "2026-12-12",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/hiburst-hidreamai-com.png",
+    "domain": "hiburst.hidreamai.com"
+  },
+  {
+    "slug": "multica-ai",
+    "name": "Multica",
+    "description": "属于AI编程工具·AI代码生成分类。Multica是一款AI编程工具领域的免费增值AI工具，Multica 是面向编程 Agent 的团队工作空间，把 Antigravity、Claude Code、Codex 等 Agent …。支持智能体、编程。",
+    "url": "https://multica.ai/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/multica-ai.png",
+    "domain": "multica.ai"
+  },
+  {
+    "slug": "yitu-art",
+    "name": "意兔",
+    "description": "属于AI图像工具·AI图片插画生成分类。意兔是一款AI图像工具领域的免费增值AI工具，意兔是专注于 AI 照片风格转换的应用，意兔通过 AI 图像生成技术，将人物、宠物及生活照片转化为卡通漫画、水彩与手绘插画等艺术风格作品。支持图像生成。",
+    "url": "https://yitu.art/",
+    "categories": [
+      "ai-image"
+    ],
+    "tags": [
+      "图像生成"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-10",
+    "updatedAt": "2026-12-10",
+    "subcategory": "ai-image-illustration",
+    "logo": "/logos/yitu-art.png",
+    "domain": "yitu.art"
+  },
+  {
+    "slug": "banmaliuhen-cn",
+    "name": "斑马文盾",
+    "description": "属于AI办公工具·AI文档处理分类。斑马文盾是一款AI办公工具领域的免费增值AI工具，斑马文盾是离线AI文书脱敏安全工具，专为文职、法务、行政及国企机关人员推出，聚焦 AI 协作场景下的敏感信息防护需求。支持文档处理。",
+    "url": "https://www.banmaliuhen.cn/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "文档处理"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/banmaliuhen-cn.png",
+    "domain": "banmaliuhen.cn"
+  },
+  {
+    "slug": "studio-oiloil-org",
+    "name": "Oil Studio",
+    "description": "属于AI视频工具·AI视频编辑分类。Oil Studio是一款AI视频工具领域的免费增值AI工具，Oil Studio 是面向独立开发者、SaaS 产品经理和技术博主的自动运镜录屏工具，同时支持 macOS 与 Windows 11。支持视频编辑。",
+    "url": "https://studio.oiloil.org/",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频编辑"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "subcategory": "ai-video-edit",
+    "logo": "/logos/studio-oiloil-org.png",
+    "domain": "studio.oiloil.org"
+  },
+  {
+    "slug": "lap-ai",
+    "name": "Lap",
+    "description": "属于AI设计工具·AI平面设计分类。Lap是一款AI设计工具领域的免费增值AI工具，Lap是腾讯光子工作室推出的游戏资产智能平台，专注游戏资产创作的AI Agent。支持3D、智能体、自动化、聊天。",
+    "url": "https://lap.ai/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "3D",
+      "智能体",
+      "自动化",
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-11",
+    "updatedAt": "2026-12-11",
+    "subcategory": "ai-design-graphic",
+    "logo": "/logos/lap-ai.png",
+    "domain": "lap.ai"
+  },
+  {
+    "slug": "mira-pro",
+    "name": "Mira",
+    "description": "属于AI编程工具·AI代码生成分类。Mira是一款AI编程工具领域的免费增值AI工具，Mira（原 Mirasim）是多 Agent 协作工作台，把 Claude Code、Codex、DSH 等本地 CLI Agent …。支持UI设计、智能体。",
+    "url": "https://mira.pro/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "UI设计",
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/mira-pro.png",
+    "domain": "mira.pro"
+  },
+  {
+    "slug": "superlogical-com",
+    "name": "Rex",
+    "description": "属于AI编程工具·AI代码生成分类。Rex是一款AI编程工具领域的免费增值AI工具，Rex 是 Superlogical 推出面向开发者的 AI 编程智能体协作工具。支持智能体、编程。",
+    "url": "https://www.superlogical.com/rex",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/superlogical-com.png",
+    "domain": "superlogical.com"
   }
 ]
