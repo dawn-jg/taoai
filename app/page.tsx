@@ -71,7 +71,10 @@ export default function HomePage() {
           </div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          {curatedTools.map(t => <ToolCard key={t.slug} tool={t} />)}
+          {curatedTools.slice(0, 48).map(t => <ToolCard key={t.slug} tool={t} />)}
+          {curatedTools.length > 48 && (
+            <p className="col-span-full text-xs text-gray-400 pt-1">以上为首页展示的 48 款，完整 {curatedTools.length} 款精选请按下方分类查看。</p>
+          )}
         </div>
       </section>
 
