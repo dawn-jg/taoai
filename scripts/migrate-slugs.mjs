@@ -246,5 +246,8 @@ oldSlugs.forEach((old) => lines.push(`/tools/${old}  /tools/${db[old].new}  301`
 lines.push('');
 oldSlugs.forEach((old) => lines.push(`/content/${old}  /tools/${db[old].new}  301`));
 lines.push('');
+// 2026-12-16：教程整批退出索引，tutorials.xml 已删除；清掉边缘缓存残留的旧 sitemap
+lines.push('/tutorials.xml  /tools.xml  301');
+lines.push('');
 writeFileSync(REDIRECTS_PATH, lines.join('\n'), 'utf-8');
 console.log(`已生成 public/_redirects（累计 ${oldSlugs.length} 条旧 slug，${oldSlugs.length * 2} 行 301）`);
