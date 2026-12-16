@@ -1,122 +1,122 @@
 [
   {
-    "date": "2026-12-15",
-    "title": "国行 Apple 智能正式上线：iPhone、iPad、Mac 可通过 Siri 调用千问",
-    "summary": "12月15日，Apple 在中国正式上线 Apple 智能，支持符合条件的 iPhone、iPad 与 Mac 机型。用户可通过 Siri 调用千问，针对照片或文档内容提问，也可使用系统写作工具中的「千问创作」；完成商品查询、资料整理等复杂任务时，可跳转至千问 App 内继续处理。",
-    "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html",
-    "source": "每日经济新闻",
-    "slug": "apple-intelligence-china-launch-qwen"
+    "date": "2026-12-17",
+    "title": "谷歌发布网络安全专用模型 Gemini Titanium：48 小时发现超 100 个零日漏洞",
+    "summary": "12 月 17 日，谷歌推出面向网络防御的前沿模型 Gemini Titanium，围绕漏洞发现与修复、恶意软件分析、渗透测试等任务设计。谷歌称在早期测试中，五家外部安全研究团队借助该模型在 48 小时内发现并报告了 100 多个此前未知的零日漏洞。在 Chrome 团队测试中，其发现并验证的漏洞数量达同级竞品模型 5 倍，含 140 个此前未知漏洞；超过 97% 的测试案例中补丁质量优于其他主流模型。模型定价为每百万输入 Token 6 美元、输出 30 美元，暂不向公众开放，仅通过 Fairwind Beacon 层级向经过额外审查的获批合作伙伴提供。",
+    "url": "https://www.163.com/dy/article/LEB466QU0556I485.html",
+    "source": "网易（凤凰网科技）",
+    "slug": "google-gemini-titanium-cyber-defense"
   },
   {
-    "date": "2026-12-15",
-    "title": "DeepSeek 更新 V4.1 Flash：英伟达与昇腾 950DT 联合训练，版本号 V4.1-Flash-1214",
-    "summary": "12月14日，DeepSeek 将 V4.1 Flash 迭代至 V4.1-Flash-1214，官方称新版本由英伟达 GPU 与昇腾 950DT GPU 联合训练，加入并行工具调用能力，以减少 Agent 等待工具返回的次数、缩短长程任务端到端耗时。网页端、App 与 API 已同步更新，API 调用方式与价格不变，仍使用 deepseek-flash 调用。",
-    "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html",
-    "source": "每日经济新闻",
-    "slug": "deepseek-v4-1-flash-1214"
+    "date": "2026-12-17",
+    "title": "谷歌发布首款全双工语音模型 Gemini Live Duplex 1，可同时看、听、说",
+    "summary": "当地时间 12 月 16 日，谷歌发布实时语音模型 Gemini Live Duplex 1 与 Gemini Live 1。其中 Duplex 1 是谷歌首款全双工 AI 模型，可在 AI 讲话时接收用户的简短回应而不被打断，也能主动插话；经用户授权后还能边说话边观察摄像头或屏幕画面并实时调整回答。另一款 Gemini Live 1 面向大规模商业应用，支持 70 多种语言和超过 2000 种预设音色。在 Artificial Analysis 语音对话模型综合指数中，两款模型分列第一和第三。两款均已登陆 Google AI Studio，付费版纯语音每分钟 0.09 美元、开启视频每分钟 0.105 美元。",
+    "url": "https://news.qq.com/rain/a/20261217A044RI00",
+    "source": "腾讯新闻（凤凰网科技）",
+    "slug": "gemini-live-duplex-1-full-duplex-voice"
   },
   {
-    "date": "2026-12-15",
-    "title": "甲骨文第二财季营收增长 38%，云基础设施收入同比增长 146%",
-    "summary": "甲骨文公布截至 2026 年 11 月 30 日的 2027 财年第二财季业绩：当季营收同比增长 38% 至 220.9 亿美元，调整后每股收益 2.04 美元。云服务总营收同比增长 80% 至 143.3 亿美元，其中云基础设施（IaaS）营收同比增长 146%、突破 100 亿美元。公司称已提前完成得克萨斯州阿比林的大型 AI 数据中心园区建设，剩余履约义务（RPO）达 6380 亿美元。",
-    "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html",
-    "source": "每日经济新闻",
-    "slug": "oracle-q2-ai-cloud-growth"
+    "date": "2026-12-17",
+    "title": "字节跳动大模型业务 ARR 突破 500 亿元，豆包日均 Token 调用达 400 万亿",
+    "summary": "12 月 16 日，字节跳动在火山引擎 FORCE 原动力大会上披露，截至 11 月底大模型业务 ARR 突破 500 亿元；豆包大模型日均 Token 调用量已达 400 万亿，同比增长 6 倍。会上发布新一代视频生成模型 Seedance 2.6、语言模型 Seed 2.2 Turbo 及世界模型 Seed-World 1.0 Preview。豆包工作上线 4 个月日活跃用户突破 1200 万，与飞书的企业客户 ARR 合计超过 65 亿元。火山引擎客户中年 Token 消耗超 1 万亿的已有 500 多家，一年前约为 100 家。",
+    "url": "https://paper.cnstock.com/html/2026-12/17/content_2303330.htm",
+    "source": "上海证券报",
+    "slug": "bytedance-ai-arr-50-billion-yuan-seedance-2-6"
   },
   {
-    "date": "2026-12-15",
-    "title": "OpenAI 推出 ChatGPT 新功能 Skydive：语音操控 Mac 桌面应用",
-    "summary": "12月14日，OpenAI 宣布推出名为 Skydive 的 ChatGPT 新功能，为 macOS 桌面应用加入实时电脑操作能力。用户可通过语音或文字下达任务，系统持续接收桌面视频流并在不同应用间点击、输入和导航，执行中用户可随时补充指令、改变方向或接管鼠标。OpenAI 在 OSWorld 2.1 测试中称，Skydive 完成单项任务平均约 2 分钟，既有 Computer Use 约 11 分钟。首批逐步开放给 macOS 端 Pro 用户（欧洲经济区、英国和瑞士除外）及全球 Business Premium 用户。",
-    "url": "https://www.nbd.com.cn/articles/2026-12-15/4678367.html",
-    "source": "每日经济新闻 / OpenAI 官方博客",
-    "slug": "openai-skydive-voice-computer"
+    "date": "2026-12-17",
+    "title": "新一代全国产超节点发布：单机柜集成 192 张算力卡",
+    "summary": "据国家先进计算产业创新中心消息，新一代全国产超节点近日正式发布，单个机柜可集成 192 张算力卡。国家先进计算产业创新中心主任历军表示，新超节点有利于构建更大规模训推一体算力集群，补齐算力网建设中的高端算力供给短板，可支撑国产 10 万亿级大模型的训练与推理。依托超节点技术的新一代十万卡级算力集群将采用工厂预制、现场「搭积木」的建设模式，建设周期缩短至 90 至 150 天。中国移动已启动 2026 至 2027 年新一代人工智能超节点设备第二批集采，规模升至 52160 卡。",
+    "url": "http://www.zqrb.cn/finance/hangyedongtai/2026-12-17/A1797439497626.html",
+    "source": "证券日报网",
+    "slug": "china-domestic-supernode-192-cards"
   },
   {
-    "date": "2026-12-15",
-    "title": "Anthropic 为 Claude Enterprise 测试「自动选模」路由器 Auto",
-    "summary": "Anthropic 面向 Claude Enterprise 开启 Auto 测试。这一路由器会为每一段新对话在 Haiku 5.5、Sonnet 5.5 与 Opus 5.5 之间自动挑选模型，在成本与能力之间取平衡。此外，Claude in VS Code 新增了直接解释终端构建失败原因的能力；公司还在测试将 Claude Chat 与 Claude Code 合并的开关。",
-    "url": "https://www.ccidnet.com/AIqqy/1135208.jhtml",
-    "source": "赛迪网",
-    "slug": "anthropic-claude-auto-model-router"
+    "date": "2026-12-17",
+    "title": "北京推动智能眼镜「破圈」：一季度完成首批 27 家线下体验门店",
+    "summary": "12 月 16 日，北京市经信局介绍，2027 年一季度将推出智能眼镜新春推广行动，举办 4 场旗舰新品发布会，完成首批 27 家智能眼镜线下门店体验销售网络建设，并启动眼科健康、适老助残、运动健康、跨境出行等重点场景试用示范。北京将支持小米 AI 眼镜 Pro 等旗舰产品发布，大明眼镜本月底前完成全市 27 家门店体验区改造。在眼科健康场景，将支持建设视觉健康创新平台并发布相关标准；在助残场景，将推动与盲人学校合作试点约百人规模的助盲眼镜。",
+    "url": "https://finance.sina.cn/2026-12-17/detail-inkekaek1205139.d.html",
+    "source": "新浪财经（北京商报）",
+    "slug": "beijing-smart-glasses-27-experience-stores"
   },
   {
-    "date": "2026-12-15",
-    "title": "OpenAI 将 GPT-6.3 Astra 付费套餐三倍使用额度改为永久政策",
-    "summary": "OpenAI 宣布，GPT-6.3 Astra 在付费 ChatGPT 套餐上的三倍使用额度已由短期促销转为永久政策。同日 Astra（Max）在 Arena 智能体指数上空降第二，落后榜首 Claude Fable 5.2 约 46 分。另外，Codex CLI 现已支持通过 Amazon Bedrock 与 Vertex AI 调用。",
-    "url": "https://www.ccidnet.com/AIqqy/1135208.jhtml",
-    "source": "赛迪网",
-    "slug": "openai-gpt-6-3-astra-3x-usage-permanent"
+    "date": "2026-12-17",
+    "title": "谷歌与美国 FTC 达成 10 亿美元和解，同意学校关闭搜索 AI 功能",
+    "summary": "12 月 17 日，据英国《金融时报》报道，谷歌已与美国联邦贸易委员会（FTC）达成价值 10 亿美元的和解协议，同意允许学校关闭其搜索引擎中的 AI 功能。此前谷歌因涉嫌未经家长同意允许未满 13 岁儿童使用 Gemini 聊天机器人、不当收集未成年人数据而被调查。谷歌将推出不包含 AI 模式与 AI 概览的搜索版本，Gemini 在学校环境中默认关闭。该调查依据美国《儿童在线隐私保护法》展开，谷歌支付的 10 亿美元将进入美国财政部。",
+    "url": "https://news.qq.com/rain/a/20261217A04GJE00",
+    "source": "腾讯新闻（凤凰网科技）",
+    "slug": "google-ftc-1b-settlement-school-ai-search-off"
   },
   {
-    "date": "2026-12-15",
-    "title": "谷歌在 Gemini API 推出 Gemini Transcribe 1 与 Gemini Live 1 两款语音模型",
-    "summary": "谷歌在 Gemini API 中推出两款语音转写模型：Gemini Transcribe 1 面向最长 8 小时的录音文件做批处理转写，Gemini Live 1 面向实时流媒体与电话音频。官方称新模型针对真实场景音频提升了准确度，并把此前单一的转录产品拆分为「离线长录音」与「实时通话」两条产品线，方便开发者按延迟要求选择。",
-    "url": "https://www.ccidnet.com/AIqqy/1135208.jhtml",
-    "source": "赛迪网",
-    "slug": "google-gemini-transcribe-live-voice-models"
+    "date": "2026-12-17",
+    "title": "Anthropic 联手 Arm 推进物理 AI 标准 MHS，英飞凌、亚马逊等入局",
+    "summary": "Anthropic 与 Arm 分别发布公告，宣布共同推进「模型硬件标准」（MHS），旨在让 AI 智能体通过统一接口操控从工业机器人到微型传感器的各类实体设备。Arm 贡献了 Device Connect 技术，帮助 MHS 跨网络发现、协调和管理多台设备，并可在内存与功耗受限的设备上运行。英飞凌正推动旗下芯片兼容 MHS，恩智浦探索将其集成进 eIQ 软件生态，优傲机器人已演示用 MHS 让智能体编写机器人程序。目前已有 200 家早期客户使用这项技术，各方尚未披露商业合同金额与收费模式。",
+    "url": "https://news.qq.com/rain/a/20261217A0218B00",
+    "source": "腾讯新闻（财联社）",
+    "slug": "anthropic-arm-model-hardware-standard-physical-ai"
   },
   {
-    "date": "2026-12-15",
-    "title": "中科院团队开源 3.01B 数学推理模型 Jiwawa1.2-3B",
-    "summary": "12月14日，中国科学院理论物理研究所张潘团队与合作者开源数学推理模型 Jiwawa1.2-3B。团队先用 MixT 张量网络方法压缩开源母模型，再以公开数据多阶段微调，将文本模型参数从 4.21B 降至 3.01B。在 AIME 2024—2026 及 HMMT 2025、2026 共 153 道竞赛数学题的评测中，模型开启 Python 执行辅助时准确率为 87.78%，关闭工具后为 84.12%。研究团队称训练全程使用 41.2B Token 公开数据，BF16 模型文件约 6.02GB，支持最长 256K 上下文，按 Apache 2.0 协议开放模型权重、推理插件、训练数据切片及训练轨迹。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI每日简报（微信公众号）",
-    "slug": "jiwawa-1-2-3b-open-math-model"
+    "date": "2026-12-17",
+    "title": "央视网调查：AI 算力「无限额度教程」几元兜售，限额破解并不成立",
+    "summary": "央视网 12 月 17 日报道，随着 AI 算力资源收紧，购物平台上出现售价几元到几十元的「无限额度教程」「额度补充包」「限额破解」等商品。报道称有用户花 12.99 元购买「豆包会员月卡」，应到账的 1000 额度实际只到账 200，商家以退差价为由退还 9 元。业内人士指出，所谓「解除限额」无非是多注册账号轮流领取免费额度，或倒卖共享账号池。豆包方面曾表示订阅权益仅通过官方渠道发放，不存在破解方式；此类低价代充还存在账号与信息泄露风险。",
+    "url": "https://news.cctv.com/2026/12/17/ARTIszZKFjkX20gQtzMLcJng261217.shtml",
+    "source": "央视网",
+    "slug": "ai-compute-unlimited-quota-tutorial-investigation"
   },
   {
-    "date": "2026-12-15",
-    "title": "Google 推出持续对话式 Gemini Agent，支持多任务后台执行",
-    "summary": "12月14日，Google 推出新一代 Gemini Agent，将多项日常任务整合进一个持续对话。用户可同时交办多项工作，Agent 在后台执行时仍可继续交流，并连接 Gmail 和 Google Calendar，整理邮件、协调日程、跟踪待办和处理网页事务；在发送消息、完成购买等重要操作前会征求确认。新 Agent 首批向美国、加拿大、澳大利亚和韩国的 18 岁以上个人 Google 账户用户开放，支持网页、Android、iOS 及桌面端，初期免费。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI简报（微信公众号）",
-    "slug": "google-gemini-agent-continuous-chat"
+    "date": "2026-12-17",
+    "title": "蚂蚁集团领投，星曜同谐完成数亿元天使+轮融资",
+    "summary": "据科创板日报 12 月 16 日消息，北京星曜同谐科技有限公司完成数亿元天使+轮融资，由蚂蚁集团领投，国开金融、中关村科学城、九坤投资、雄安基金、顺为资本跟投。星曜同谐成立于 2026 年 6 月，总部位于北京海淀，专注具身智能与物理交互模型研发，资金将投向模型训练与场景验证环节。报道提及，2026 年下半年同赛道融资活跃：LiberAI 于 9 月完成数亿元 Pre-A++ 轮，机器科学、零次方机器人于 11 月分别完成数亿元 A2 轮与 A 轮融资。",
+    "url": "https://caifuhao.eastmoney.com/news/20261217024926535825160",
+    "source": "东方财富财富号（科创板日报）",
+    "slug": "xingyao-tongxie-ant-group-angel-funding"
   },
   {
-    "date": "2026-12-15",
-    "title": "华为云、Soul、元汐联合发布多场景交互 AI 硬件方案「元力星星」",
-    "summary": "12月15日，华为云、Soul、元汐在上海举行联合发布会，发布多场景交互 AI 硬件解决方案，AI 智能硬件「元力星星」同步亮相。此前 11 月 24 日，Soul 正式加入华为云智能体伙伴开放计划，元汐与华为云签署战略合作协议，三方合作从生态共建走向具体的解决方案与产品落地。",
-    "url": "https://www.thepaper.cn/newsDetail_forward_34703948",
-    "source": "澎湃新闻",
-    "slug": "huawei-cloud-soul-yuanxi-ai-hardware"
+    "date": "2026-12-17",
+    "title": "贵安机器人产业「聚链成势」：数据工厂已集聚 22 家具身智能企业",
+    "summary": "贵州日报 12 月 17 日报道，贵安新区贵州人工智能数据工厂已集聚企业 30 家，其中具身智能相关企业 22 家，今年前 10 个月园区营收近 3 亿元。智擎机器人今年 6 月试生产，截至 10 月实现产值 1.79 亿元，半自动化产线日产能约 1500 个 P65 关节模组。威迈尔科技贵安基地已具备年产一万台机器人产能，今年 1 至 10 月累计生产机器人超 3000 台。当地已建成 27 个大型及以上数据中心，总算力达 178 EFLOPS，智能算力占比超 98%。",
+    "url": "https://finance.sina.com.cn/jjxw/2026-12-17/doc-inkektai7429027.shtml",
+    "source": "新浪财经（贵州日报）",
+    "slug": "guian-robot-industrial-chain-cluster"
   },
   {
-    "date": "2026-12-15",
-    "title": "首尔启动无人驾驶出租车试运营，首批投放一辆 Genesis GV80",
-    "summary": "12月15日，首尔市在麻浦区上岩洞启动无人驾驶出租车试运营，首批投入一辆搭载 RideFlux 自动驾驶系统的 Genesis GV80，驾驶席无人，乘客可通过现代汽车集团 Shucle 应用预约。初期服务范围为上岩数字媒体城，工作日 10 时至 17 时免费运营，安全人员坐在副驾驶位置，远程控制中心同步监控车辆。首尔市计划逐步增加车辆、扩大服务区域，并将自动驾驶学习数据累计规模目标设为到 2030 年达到 1 亿公里。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI简报（微信公众号）/ Korea.net",
-    "slug": "seoul-robotaxi-pilot-genesis-gv80"
+    "date": "2026-12-17",
+    "title": "光明日报：如何把算力优势转化为发展优势",
+    "summary": "《光明日报》12 月 17 日刊文讨论如何把算力优势转化为发展优势。文章提出，算力基础设施的规模优势要延续为长期产业竞争力，必须在硬件之外同步完成制度规则、人才结构和产业生态协同：将算力调度与交易规则体系从技术标准前置为市场规则，研究算力并网准入条件与责任分配；把词元从计费单位上升为可监管、可审计的价值尺度，建立计量审计、质量分级认证与跨区域互认结算机制；并推进算力运营、词元质量评估等复合能力认证，引导链主企业以标准化接口向中小企业开放能力。",
+    "url": "https://finance.sina.cn/2026-12-17/detail-inkektai7415541.d.html",
+    "source": "新浪财经（光明日报）",
+    "slug": "how-to-turn-compute-advantage-into-industrial-advantage"
   },
   {
-    "date": "2026-12-15",
-    "title": "SK hynix 在 IEDM 2026 提出集成式 AI 存储平台路线",
-    "summary": "12月14日，SK hynix 副总裁 Son Yunik 在 IEDM 2026 全体会议演讲中提出面向 AI 系统的集成式存储平台路线：公司将晶圆键合外围电路技术与设计技术协同优化（DTCO）结合，并引入系统技术协同优化（STCO），把优化范围从存储芯片扩展至封装、系统架构和 AI 工作负载。SK hynix 称相关创新可使最高存储器 I/O 速度提升约 15%、DTCO 流程时间缩短约 35%；公司在本届会议共提交 12 篇论文。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI简报（微信公众号）/ SK hynix",
-    "slug": "sk-hynix-ai-memory-platform-idem"
+    "date": "2026-12-17",
+    "title": "人民日报金台锐评：治理 AI「换脸」要打好组合拳",
+    "summary": "《人民日报》12 月 17 日刊发金台锐评《治理 AI「换脸」要打好组合拳》。文章提到，有媒体披露有人利用 AI 合成储户人脸、冒名开通数字人民币钱包，合计盗刷 13 万余元；杭州中院与长沙雨花区法院也公布过利用 AI 伪造人脸视频重置支付密码、盗刷他人资金的案件。文章认为，单一的人脸识别不是牢不可破的防线，金融交易核验应叠加密码、动态口令、设备指纹等多因素交叉验证，并织密异常交易监测网；同时要求落实生成合成内容标识、管住人脸数据采集与存储、压实平台主体责任。",
+    "url": "https://news.yunnan.cn/system/2026/12/17/034222549.shtml",
+    "source": "云南网（人民日报）",
+    "slug": "people-daily-comment-ai-face-swap-governance"
   },
   {
-    "date": "2026-12-15",
-    "title": "SK hynix 考虑在日本宫城县建设半导体封装工厂",
-    "summary": "12月15日，韩国《亚洲日报》援引《日本经济新闻》报道称，SK hynix 正与韩日两国政府协调，考虑在日本宫城县建设半导体后段工厂，主要承担晶圆切割、封装和检测，投资规模预计达数千亿日元。报道称公司拟于明年公布相关计划，宫城县因半导体材料、零部件和设备企业集聚以及东北大学周边研发资源而成为候选地点。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI简报（微信公众号）/ KBS World",
-    "slug": "sk-hynix-japan-miyagi-packaging-plant"
+    "date": "2026-12-17",
+    "title": "传 SpaceX 联手博通开发自研 AI 芯片，最早 2028 年年中投产",
+    "summary": "12 月 17 日消息，据报道 SpaceX 正与博通合作开发自研 AI 芯片，最早于 2028 年年中投产。报道同时梳理了科技巨头的自研芯片进展：OpenAI 表示其自研芯片从设计到流片仅用 9 个月，早期测试显示每瓦性能有望显著优于当前产品，拟作为多代算力平台的起点；亚马逊 12 月推出 Trainium3SR 推理芯片，并称下一代 Trainium4 计算能力有望达 Trainium3 的 10 倍，预计 2027 年下半年推出，其 Trainium 与 Graviton 芯片业务 2026 年第二季度年化营收运行率已超 250 亿美元。",
+    "url": "https://news.qq.com/rain/a/20261217A04E6B00",
+    "source": "腾讯新闻",
+    "slug": "spacex-broadcom-custom-ai-chip-report"
   },
   {
-    "date": "2026-12-15",
-    "title": "宿迁召开人工智能发展工作会议：已落地 106 项示范场景",
-    "summary": "12月14日，宿迁市召开人工智能发展工作会议。会议介绍，今年以来宿迁已编制《宿迁市数智新城建设行动方案（2026—2028年）》，帕西尼、新石器、紫光闪芯等项目陆续落户，106 项人工智能示范场景落地，宿迁（京东）人工智能+技术创新中心建成运行。会议提出继续壮大具身智能和大数据产业，统筹建设算力中心、词元工厂和设计研发、中试转化载体，并围绕「AI+诊断」「AI+生产」等方向挖掘应用场景。",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MjcwMTI4Nw==&mid=2247494653&idx=1&sn=0b42c3f8d67f594e8c1eddd20e95d373",
-    "source": "每日AI简报（微信公众号）/ 中共江苏省委新闻网",
-    "slug": "suqian-ai-scenarios-meeting"
+    "date": "2026-12-17",
+    "title": "大湾区与东盟共拓 AI 合作新空间，深圳—东盟跨境数据验证平台启动",
+    "summary": "人民日报海外版 12 月 17 日报道，2026 大湾区—东盟经济合作（前海）论坛在深圳前海举办，主题为「智联未来 数启东盟」，聚焦人工智能、数字经济等领域。中国—东盟自贸区 3.0 版升级议定书于 12 月 1 日起生效，专设数字经济章节；2027 年被定为「中国—东盟人工智能合作年」。论坛上，深圳—东盟跨境数据验证平台正式启动，将在前海落地运营。今年前 10 个月，深圳对东盟进出口 7960.2 亿元，增长 35.9%。",
+    "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202612/17/content_30197254.html",
+    "source": "人民日报海外版",
+    "slug": "greater-bay-area-asean-ai-cooperation-qianhai"
   },
   {
-    "date": "2026-12-15",
-    "title": "经济日报：智能体安全治理须关口前移，安全可控是首要原则",
-    "summary": "经济日报刊文指出，中央经济工作会议明确提出深入推进「人工智能+」行动；此前国家网信办、国家发展改革委、工业和信息化部联合印发《智能体规范应用与创新发展实施意见》，把「安全可控」列为智能体发展首要原则。文章认为，智能体的算法、数据、系统风险叠加交织，治理须从被动响应转向主动设防，把防范关口前移至研发部署全环节，做好源头准入、过程管控与责任闭环。",
-    "url": "http://paper.ce.cn/pad/content/202612/15/content_343496.html",
-    "source": "经济日报",
-    "slug": "agent-safety-governance-forward-defense"
+    "date": "2026-12-17",
+    "title": "澳大利亚团队发布「Sans AI」字体，让文本人类可读但机器难辨",
+    "summary": "科技日报 12 月 17 日报道，澳大利亚皇家墨尔本理工大学团队开发出一种人类可读但机器难以辨认的新字体「Sans AI」，旨在使 AI 工具难以抓取已发布的文本，从而保护原创作品。团队表示，该字体适用于作家、记者、编剧、诗人和剧作家等内容创作者。字体以 Chrome 扩展程序的形式免费提供，在网络平台或 PDF 文档中键入的文本可在发布前转换为 Sans AI，以阻止 AI 爬虫轻易抓取。",
+    "url": "https://www.stdaily.com/web/gdxw/2026-12/17/content_631012.html",
+    "source": "科技日报",
+    "slug": "sans-ai-font-resist-ai-scraping"
   }
 ]
