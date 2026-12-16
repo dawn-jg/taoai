@@ -256,6 +256,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/youmind-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/youmind-com.png</image:loc>
+      <image:title>YouMind logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/miaobi-xinhuaskl-com</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
