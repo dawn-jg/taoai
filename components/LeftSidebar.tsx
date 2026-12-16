@@ -1,18 +1,19 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { categories } from '@/lib/tools';
+import { categories, getCuratedTools } from '@/lib/tools';
 
 const secondaryNav = [
   { name: '📖 AI内容库', href: '/content' },
   { name: '📰 每日AI快讯', href: '/news' },
-  { name: '📚 AI教程资源', href: '/tutorials' },
   { name: '📋 关于我们', href: '/about' },
   { name: '📬 联系我们', href: '/contact' },
 ];
 
 export default function LeftSidebar() {
   const pathname = usePathname();
+  const curated = getCuratedTools();
+  const curatedCount = (slug: string) => curated.filter(t => (t.categories || []).includes(slug)).length;
 
   return (
     <aside className="w-[220px] shrink-0 h-screen sticky top-0 overflow-y-auto bg-white border-r border-gray-200 flex flex-col">
@@ -24,7 +25,7 @@ export default function LeftSidebar() {
             Tao<span className="text-blue-600">AI</span>
           </span>
         </Link>
-        <p className="text-xs text-gray-400 mt-1">发现最好的AI工具</p>
+        <p className="text-xs text-gray-400 mt-1">编辑精选的 AI 工具导航</p>
       </div>
 
       {/* Main Nav */}
@@ -48,7 +49,7 @@ export default function LeftSidebar() {
               <span>{cat.icon}</span>
               <span>{cat.name}</span>
             </span>
-            <span className="text-xs text-gray-400">{cat.count}</span>
+            <span className="text-xs text-gray-400">{curatedCount(cat.slug) || ''}</span>
           </Link>
         ))}
 

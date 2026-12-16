@@ -7,6 +7,7 @@ import tutorialsData from '@/data/tutorials.json';
 import editorialsData from '@/data/editorials.json';
 import categoryIntrosData from '@/data/category_intros.json';
 import toolProfilesData from '@/data/tool_profiles.json';
+import curatedToolsData from '@/data/curated_tools.json';
 
 export const tools = toolsData as AITool[];
 export const categories = categoriesData as unknown as Category[];
@@ -127,6 +128,11 @@ export function getEditorialBySlug(slug: string): EditorialItem | undefined {
 // 不在原创池的页面保留可访问性，但输出 noindex,follow。
 // 判定规则同时被 sitemap 生成脚本复用，保证「sitemap 只收录可索引页」。
 
+/** 编辑精选白名单（2026-12-16 AdSense 收口）：只有本表内的工具页允许被索引 */
+const curatedToolSlugs = new Set<string>((curatedToolsData as { tools?: string[] }).tools || []);
+/** 教程白名单：默认空（2026-12-16 起教程整批 noindex） */
+const curatedTutorialSlugs = new Set<string>((curatedToolsData as { tutorials?: string[] }).tutorials || []);
+
 /** 原创内容池：只有出现在这里的 slug 才有资格被索引 */
 const originalToolSlugs = new Set<string>([
   ...editorials.map(e => e.slug),
@@ -171,6 +177,8 @@ export function normalizeName(name: string): string {
  * 池内页面仍须通过体量校验（≥600 字且提到自身工具名），防止空壳页被误放行。
  */
 export function isToolIndexable(tool: AITool): boolean {
+  // 2026-12-16 AdSense 收口：只允许「编辑精选白名单」内的工具页被索引
+  if (!curatedToolSlugs.has(tool.slug)) return false;
   if (!originalToolSlugs.has(tool.slug)) return false;
   if (!isCleanToolName(tool.name)) return false;
 
@@ -200,11 +208,19 @@ export function tutorialPlainText(tutorial: TutorialItem): string {
 }
 
 export function isTutorialIndexable(tutorial: TutorialItem): boolean {
+  // 2026-12-16 AdSense 收口：教程整批退出索引（除非进入 curated_tools.json 的 tutorials 白名单）
+  if (!curatedTutorialSlugs.has(tutorial.slug)) return false;
   return tutorialPlainText(tutorial).length >= TUTORIAL_MIN_CONTENT_CHARS;
 }
 
 export function getIndexableTutorials(): TutorialItem[] {
   return tutorialItems.filter(isTutorialIndexable);
+}
+
+/** 编辑精选工具（按白名单顺序） */
+export function getCuratedTools(): AITool[] {
+  const order = (curatedToolsData as { tools?: string[] }).tools || [];
+  return order.map(s => tools.find(t => t.slug === s)).filter(Boolean) as AITool[];
 }
 
 export function getEditorials(): EditorialItem[] {

@@ -34,7 +34,7 @@ export default function Footer() {
             <h4 className="text-xs font-semibold text-gray-900 mb-2">关于</h4>
             <ul className="space-y-1">
               <li className="text-xs text-gray-500">TaoAI · 发现最好的AI工具</li>
-              <li className="text-xs text-gray-500">已收录 {categories.reduce((s,c)=>s+c.count,0)}+ 款</li>
+              <li className="text-xs text-gray-500">编辑精选的工具导航与选型参考</li>
               <li><Link href="/about" className="text-xs text-gray-500 hover:text-blue-600">关于我们</Link></li>
               <li><Link href="/authors" className="text-xs text-gray-500 hover:text-blue-600">编辑团队</Link></li>
               <li><Link href="/editorial-policy" className="text-xs text-gray-500 hover:text-blue-600">编辑政策</Link></li>

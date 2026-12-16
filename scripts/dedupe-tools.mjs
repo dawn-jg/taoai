@@ -32,6 +32,8 @@ const tools = JSON.parse(readFileSync(TOOLS_PATH, 'utf-8'));
 const editorials = JSON.parse(readFileSync(EDITORIALS_PATH, 'utf-8'));
 const toolProfiles = JSON.parse(readFileSync(TOOL_PROFILES_PATH, 'utf-8'));
 // 原创内容池（与 lib/tools.ts 的 isToolIndexable 保持一致）
+const CURATED = JSON.parse(readFileSync(join(ROOT, 'data', 'curated_tools.json'), 'utf-8'));
+const curatedSlugs = new Set(CURATED.tools || []);
 const originalSlugs = new Set([
   ...editorials.map((e) => e.slug),
   ...Object.keys(toolProfiles.items || {}),
@@ -50,7 +52,7 @@ const clean = (n) => {
   return !!s && s.length <= 30 && !s.includes(' | ') && !s.includes('&#') && !s.includes('--');
 };
 const indexable = (t) =>
-  originalSlugs.has(t.slug) && clean(t.name) && plain(t).length >= TOOL_MIN_CONTENT_CHARS && plain(t).includes(nk(t.name));
+  curatedSlugs.has(t.slug) && originalSlugs.has(t.slug) && clean(t.name) && plain(t).length >= TOOL_MIN_CONTENT_CHARS && plain(t).includes(nk(t.name));
 const normUrl = (u) => {
   try {
     const x = new URL(u);

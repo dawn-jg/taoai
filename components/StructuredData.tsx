@@ -10,7 +10,7 @@ export function OrganizationSchema() {
     '@type': 'Organization',
     name: 'TaoAI',
     url: 'https://taoai365.com',
-    description: '独立AI工具导航站，收录1200+款AI工具，编辑部真实评测，优缺点分析',
+    description: '编辑精选的 AI 工具导航与选型参考站：整理官方资料、适用场景与同类对比，标注来源与更新时间。',
     foundingDate: '2026-05',
     email: 'admin@taoai365.com',
     contactPoint: {
@@ -31,7 +31,7 @@ export function WebSiteSchema() {
     '@type': 'WebSite',
     name: 'TaoAI',
     url: 'https://taoai365.com',
-    description: '独立AI工具导航站，收录1200+款AI工具',
+    description: '编辑精选的 AI 工具导航与选型参考站',
     potentialAction: {
       '@type': 'SearchAction',
       target: 'https://taoai365.com/search?q={search_term_string}',

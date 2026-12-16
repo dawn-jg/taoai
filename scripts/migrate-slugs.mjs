@@ -31,6 +31,8 @@ const toolProfiles = JSON.parse(readFileSync(TOOL_PROFILES_PATH, 'utf-8'));
 // 原创内容池（与 lib/tools.ts 的 isToolIndexable 保持一致）：
 // 编辑部评测（editorials）+ 原创工具资料（tool_profiles.items）。
 // 第三轮 AdSense 整改后索引面收紧为「只认原创」，故 slug 迁移目标也仅限池内条目。
+const CURATED = JSON.parse(readFileSync(join(ROOT, 'data', 'curated_tools.json'), 'utf-8'));
+const curatedSlugs = new Set(CURATED.tools || []);
 const originalSlugs = new Set([
   ...editorials.map((e) => e.slug),
   ...Object.keys(toolProfiles.items || {}),
@@ -50,7 +52,8 @@ const isCleanName = (name) => {
   return true;
 };
 const isIndexable = (t) => {
-  // 只认原创池：不在池内的页面一律 noindex，无需迁移 slug
+  // 只认原创池 + 编辑精选白名单：不在池内或不在白名单的页面一律 noindex，无需迁移 slug
+  if (!curatedSlugs.has(t.slug)) return false;
   if (!originalSlugs.has(t.slug)) return false;
   if (!isCleanName(t.name)) return false;
   const p = plainText(t);

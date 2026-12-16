@@ -23,7 +23,7 @@ export default function EditorialPolicyPage() {
         <section>
           <h2 className="text-base font-semibold text-gray-900 mb-3">🎯 我们的立场</h2>
           <p>
-            TaoAI 是一个独立的 AI 工具导航与评测平台。我们的核心原则是：<strong className="text-gray-900">不搬运官方宣传语，不做付费好评，评测基于真实使用体验。</strong>
+            TaoAI 是一个编辑精选的 AI 工具导航与选型参考站。我们的核心原则是：<strong className="text-gray-900">内容基于官网与官方文档整理，标注来源与更新时间，不虚构功能、价格或使用体验，不做付费好评。</strong>
             我们收录工具的出发点只有一个——它是否真的对用户有用。
           </p>
         </section>

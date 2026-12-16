@@ -100,7 +100,7 @@ function buildToolDescription(tool: AITool): string {
     const dupPrefix = catName + '领域的';
     if (core.startsWith(dupPrefix)) core = core.slice(dupPrefix.length);
   }
-  const desc = `${tool.name}是${catName ? catName + '领域的' : ''}AI工具,${core}${pricingText ? '支持' + pricingText + '使用。' : ''}TaoAI 编辑实测推荐,收录于 taoai365.com AI工具导航。`;
+  const desc = `${tool.name}是${catName ? catName + '领域的' : ''}AI工具,${core}${pricingText ? '支持' + pricingText + '使用。' : ''}资料由 TaoAI 编辑部基于官方公开信息整理，收录于 taoai365.com AI工具导航。`;
   return desc.length > 120 ? desc.slice(0, 117) + '...' : desc;
 }
 
@@ -229,7 +229,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
             </div>
           </div>
           <p className="text-[10px] text-gray-400 mt-3 pt-3 border-t border-amber-100">
-            评测基于 TaoAI 编辑部的真实使用体验,更新时间 {editorial.date}。查看<a href="/editorial-policy" className="text-blue-600 hover:underline">评测标准</a>。
+            本文为 TaoAI 编辑部基于官方公开资料整理的分析，更新时间 {editorial.date}。查看<a href="/editorial-policy" className="text-blue-600 hover:underline">评测标准</a>。
           </p>
         </div>
       )}

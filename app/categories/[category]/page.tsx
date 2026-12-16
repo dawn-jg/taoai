@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCategoryBySlug, getToolsByCategory, getCategories, getCategoryIntro } from '@/lib/tools';
+import { getCategoryBySlug, getCategories, getCategoryIntro, getIndexableTools } from '@/lib/tools';
 import { Metadata } from 'next';
 import ToolCard from '@/components/ToolCard';
 import { SubcategoryGrid } from '@/components/SubcategoryGrid';
@@ -13,10 +13,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
   const cat = getCategoryBySlug((await params).category);
   if (!cat) return { title: '未找到' };
-  const count = getToolsByCategory(cat.slug).length;
+  const count = getIndexableTools().filter(t => t.categories.includes(cat.slug)).length;
   const baseName = cat.name.replace(/工具$/, '');
-  const title = `${baseName}工具大全（${count}款）- 2026年推荐 | TaoAI`;
-  const description = `收录${count}款${baseName}工具，含免费与付费产品对比、TaoAI 编辑部真实评测与优缺点分析，助你快速找到最适合的AI工具。每日更新。`;
+  const title = `${baseName}工具精选（${count}款）- 2026年推荐 | TaoAI`;
+  const description = `TaoAI 编辑精选的 ${count} 款${baseName}工具，逐款整理功能、价格模式与适用场景，并附同类对比与选型建议，帮助你快速判断哪款适合自己。`;
   return { title, description };
 }
 
@@ -25,7 +25,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const cat = getCategoryBySlug(category);
   if (!cat) notFound();
 
-  const tools = getToolsByCategory(category);
+  const tools = getIndexableTools().filter(t => t.categories.includes(category));
   const subcats = cat.subcategories || {};
   const intro = getCategoryIntro(category);
   const catFaqs = buildCategoryFaqs(cat, tools.length);
@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           <div>
             <h1 className="text-lg font-bold text-gray-900">{cat.name}</h1>
             <p className="text-xs text-gray-500">{cat.description}</p>
-            <p className="text-xs text-gray-400 mt-1">共 {tools.length} 款工具</p>
+            <p className="text-xs text-gray-400 mt-1">编辑精选 {tools.length} 款工具</p>
           </div>
         </div>
       </div>
@@ -65,8 +65,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       {/* What-is definition block (GEO: 可被生成式搜索引擎引用的定义内容) */}
       <div className="mb-4 bg-white rounded-xl border border-gray-200 p-5">
         <h2 className="text-base font-bold text-gray-900 mb-2">什么是{cat.name}？</h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">{cat.description}。本分类收录了 {tools.length} 款经过筛选的{cat.name}，覆盖{Object.keys(subcats).length > 0 ? Object.values(subcats).join('、') + '等细分场景' : '主流应用场景'}，从免费工具到企业级方案一应俱全。</p>
-        <p className="text-sm text-gray-600 leading-relaxed">选择{cat.name}时，建议从「是否免费」「中文支持」「生成质量」「使用门槛」四个维度对比。TaoAI 编辑部的分类介绍和每款工具的编辑评测可以帮助你快速决策。</p>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">{cat.description}。本分类精选了 {tools.length} 款{cat.name}，覆盖{Object.keys(subcats).length > 0 ? Object.values(subcats).join('、') + '等细分场景' : '主流应用场景'}，从免费工具到企业级方案一应俱全。</p>
+        <p className="text-sm text-gray-600 leading-relaxed">选择{cat.name}时，建议从「是否免费」「中文支持」「生成质量」「使用门槛」四个维度对比。TaoAI 编辑部的分类介绍与逐款工具的资料整理可以帮助你快速决策。</p>
       </div>
 
       {/* Subcategory Grid */}
@@ -112,7 +112,7 @@ function buildCategoryFaqs(cat: any, count: number) {
     },
     {
       question: `如何选择适合自己的${name}？`,
-      answer: `建议从使用场景出发：先确定你需要的核心功能（对应本页的子分类），再对比工具的评分、价格模式和用户评价。TaoAI 编辑部的分类介绍与编辑评测提供了真实使用体验，可作为参考。`,
+      answer: `建议从使用场景出发：先确定你需要的核心功能（对应本页的子分类），再对比工具的评分、价格模式和用户评价。TaoAI 编辑部的分类介绍与每款工具的资料整理可作为参考。`,
     },
   ];
 }

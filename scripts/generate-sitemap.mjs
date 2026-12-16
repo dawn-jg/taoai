@@ -74,7 +74,6 @@ function indexXml(sitemaps) {
 const staticUrls = [
   { loc: `${BASE_URL}/`, changefreq: 'daily', priority: '1.0', lastmod: today },
   { loc: `${BASE_URL}/news`, changefreq: 'daily', priority: '0.8', lastmod: today },
-  { loc: `${BASE_URL}/tutorials`, changefreq: 'weekly', priority: '0.7' },
   { loc: `${BASE_URL}/about`, changefreq: 'monthly', priority: '0.5' },
   { loc: `${BASE_URL}/authors`, changefreq: 'monthly', priority: '0.4' },
   { loc: `${BASE_URL}/editorial-policy`, changefreq: 'monthly', priority: '0.5' },
@@ -113,6 +112,9 @@ function isCleanToolName(name) {
 }
 
 // 原创内容池（必须与 lib/tools.ts 的 originalToolSlugs 保持一致）
+const CURATED = JSON.parse(readFileSync(join(ROOT, 'data', 'curated_tools.json'), 'utf-8'));
+const CURATED_TOOL_SLUGS = new Set(CURATED.tools || []);
+const CURATED_TUTORIAL_SLUGS = new Set(CURATED.tutorials || []);
 const ORIGINAL_SLUGS = new Set([
   ...EDITORIALS.map(e => e.slug),
   ...Object.keys(TOOL_PROFILES.items || {}),
@@ -126,6 +128,7 @@ function normalizeName(name) {
 
 // 索引面只认原创内容：采集正文不构成索引依据（AdSense 低价值内容整改第二轮）
 function isToolIndexable(tool) {
+  if (!CURATED_TOOL_SLUGS.has(tool.slug)) return false;
   if (!ORIGINAL_SLUGS.has(tool.slug)) return false;
   if (!isCleanToolName(tool.name)) return false;
   const plain = toolPlainText(tool);
@@ -159,7 +162,7 @@ function tutorialPlainText(t) {
   return String(t.content || '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
 }
 
-const indexableTutorials = TUTORIALS.filter(t => tutorialPlainText(t).length >= TUTORIAL_MIN_CONTENT_CHARS);
+const indexableTutorials = TUTORIALS.filter(t => CURATED_TUTORIAL_SLUGS.has(t.slug) && tutorialPlainText(t).length >= TUTORIAL_MIN_CONTENT_CHARS);
 const tutorialUrls = indexableTutorials.map(t => ({
   loc: `${BASE_URL}/tutorials/${t.slug}`,
   changefreq: 'monthly',

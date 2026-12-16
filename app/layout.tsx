@@ -7,11 +7,11 @@ import { OrganizationSchema, WebSiteSchema } from '@/components/StructuredData';
 
 export const metadata: Metadata = {
   title: 'TaoAI - AI工具导航 | 发现最好用的AI工具',
-  description: 'TaoAI 是独立 AI 工具导航站，收录 1200+ 款 AI 工具，覆盖 AI 对话、写作、绘画、视频、编程、设计、办公等 15 个分类。提供工具信息整理、分类检索与编辑部评测，每日更新 AI 快讯与使用教程。',
+  description: 'TaoAI 是编辑精选的 AI 工具导航与选型参考站：逐款整理官方资料、适用场景与同类对比，标注来源与更新时间，并每日更新 AI 快讯。',
   keywords: 'AI工具,AI导航,TaoAI,AI对话,AI写作,AI绘画,AI视频,AI编程,AI设计,AI办公,DeepSeek,豆包,Kimi,通义千问,AI工具推荐',
   openGraph: {
     title: 'TaoAI - AI工具导航 | 发现最好用的AI工具',
-    description: 'TaoAI 是独立 AI 工具导航站，收录 1200+ 款 AI 工具，提供工具信息整理、分类检索与编辑部评测。',
+    description: 'TaoAI 是编辑精选的 AI 工具导航与选型参考站，逐款整理官方资料与选型建议。',
     type: 'website',
     locale: 'zh_CN',
     siteName: 'TaoAI',

@@ -66,7 +66,7 @@ export default function AboutPage() {
           <h2 className="text-base font-semibold text-gray-900 mb-3">🎯 内容特色</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>工具导航</strong> — 按分类和子分类精准筛选，一键直达官网</li>
-            <li><strong>编辑评测</strong> — 真实使用体验 + 评分 + 优缺点列表，独立于商业合作</li>
+            <li><strong>资料整理</strong> — 基于官网与官方文档整理功能、适用场景与选型建议，附来源与更新日期</li>
             <li><strong>教程资源</strong> — 精选上手指南和深度评测，覆盖主流 AI 工具</li>
             <li><strong>每日快讯</strong> — 汇总 AI 行业最新动态和产品发布，注明来源</li>
           </ul>
@@ -82,7 +82,7 @@ export default function AboutPage() {
             ，核心原则：
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>真实使用后才评分，不接受「付费好评」</li>
+            <li>不做「未使用却写体验」的评测，不接受「付费好评」</li>
             <li>评分综合体验、功能、性价比、稳定性、生态五个维度</li>
             <li>优点缺点如实标注，不回避产品的短板</li>
             <li>广告与合作不影响收录与评分</li>
