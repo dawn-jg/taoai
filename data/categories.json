@@ -63,7 +63,7 @@
     "name": "AI智能体",
     "slug": "ai-agent",
     "icon": "🤖",
-    "count": 103,
+    "count": 104,
     "description": "AI Agent智能体搭建平台",
     "subcategories": {
       "ai-agent-framework": "AI Agent框架",
@@ -75,7 +75,7 @@
     "name": "AI聊天助手",
     "slug": "ai-chat",
     "icon": "💬",
-    "count": 66,
+    "count": 67,
     "description": "智能对话、问答助手",
     "subcategories": {
       "ai-chat-general": "通用对话AI",

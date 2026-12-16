@@ -47403,5 +47403,46 @@
     "subcategory": "ai-coding-generator",
     "logo": "/logos/superlogical-com.png",
     "domain": "superlogical.com"
+  },
+  {
+    "slug": "kwant-si",
+    "name": "kwant",
+    "description": "属于AI智能体·AI Agent框架分类。kwant是一款AI智能体领域的免费增值AI工具，Self-hosted, open-source AI agent team that runs as one binary。支持智能体、开源。",
+    "url": "https://kwant.si/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/kwant-si.png",
+    "domain": "kwant.si"
+  },
+  {
+    "slug": "zanbase-com",
+    "name": "Zanbase",
+    "description": "属于AI聊天助手·通用对话AI分类。Zanbase是一款AI聊天助手领域的免费增值AI工具，All-in-one workspace combining chat, docs, projects, and AI。支持聊天。",
+    "url": "https://zanbase.com/",
+    "categories": [
+      "ai-chat"
+    ],
+    "tags": [
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "subcategory": "ai-chat-general",
+    "logo": "/logos/zanbase-com.ico",
+    "domain": "zanbase.com"
   }
 ]
