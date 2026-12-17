@@ -1566,3 +1566,33 @@ reaction 解析顺序）、`channels/config-channels/personal-messaging`（Whats
 TCC -1743、远程 imsg 0.13.4 限制）、`channels/discord/events` 未写的 reaction 通知四档、gateway proxy 显式代理、
 PluralKit 与 configWrites、`gateway/troubleshooting/channel-delivery-and-tools`（automation 跳过策略、node 工具失败签名、
 browser 插件被 allowlist 排除与 existing-session 限制）。
+
+---
+
+## 三十八、第 219 批（2026-12-17）：索引面口径变更后，转向精选页「编辑选型笔记」（41 → 61）
+
+**一、基线（以仓库 HEAD 94b017bd 为准）**
+
+- 2026-12-16 AdSense 整改（`6f6df8c3`）引入 `data/curated_tools.json` 白名单：`tools` 40、`tutorials` 空数组；
+  教程整批退出索引（全部 noindex，`tutorials.xml` 删除），随后白名单扩至 269 个工具（每分类 ≥20）并上线每日上新机制。
+- 当前实况：工具 **1321**、精选白名单 **269**、可索引工具 **269 == `tools.xml` 269**；教程 1232（`tutorials` 白名单 0 → 全部 noindex）；
+  快讯 15 == `news.xml` 15；分类页 15 == `categories.xml` 15；静态页 9 == `static-pages.xml` 9。
+- 可索引合计 **269 + 15 + 15 + 9 = 308**。
+- 结论：docs 第三十七节的「教程页续写」路径与现行白名单冲突，本轮不再新增教程（新增也不可见）；按 `_adsense_remediation_2026-12-16.md`
+  「方案 B 深化」转向为可索引的精选工具页补原创内容。
+
+**二、本批产出：精选工具编辑选型笔记 20 条（41 → 61，剩余 208 个精选待补）**
+
+- 新增条目（均为精选白名单内、原有原创资料但缺选型笔记的工具）：`kiro-cli`、`augment-code`、`opencode-ai`、`coderider-gitlab-cn`、
+  `alpaca`、`iopaint-com`、`quiver-ai`、`higgsfield-ai`、`hitpaw-com`、`riffusion`、`clipchamp-com`、`keras-io`、`ollama-ai`、
+  `prompts-chat`、`gptzero-me`、`framer-ai`、`fast-ai`、`scikit-learn-org`、`tbox-cn`、`trae`。
+- 结构沿用「适合谁 / 需要注意 / 同类怎么选」三问；事实均取自各工具已有 `tool_profiles.json` 的官方来源，
+  并对 20 个官网逐一做可达性复核（15 个直连 200；其余 5 个当前网络直连失败，沿用既有官方来源，未新增未经核实的事实）。
+- 写入方式：追加进 `data/curated_notes.json`，并同步追加到 `data/tools.json` 对应工具正文末节「编辑选型笔记（2026-12）」、更新 `updatedAt` 为 2026-12-17。
+- 质检：新笔记 173–235 字；红线词 0；14 字滑窗跨文 0、批内 0（修正 2 处：coderider/trae 与 keras/fast-ai 的同类推荐句）；
+  269 个精选工具正文均 ≥600 字且含自身名；`categories.json` 15 类 count 合计 1321 == 工具总数，无需重算。
+
+**三、自检**
+
+- `node scripts/generate-sitemap.mjs`：tools.xml 收录 269/1321、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15。
+- 未动 `news.json`；推送后线上抽查与 robots 结果见自动化运行小结。
