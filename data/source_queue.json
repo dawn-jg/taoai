@@ -341,5 +341,148 @@
     "domain": "postmote.com",
     "category": "ai-agent",
     "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:tabifai-46824166",
+    "name": "Tabifai",
+    "desc": "AI tool that builds and maintains web scrapers from a plain-text brief.",
+    "url": "https://tabifai.com/",
+    "date": "2026-12-16",
+    "domain": "tabifai.com",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:cineboardhero-34f05142",
+    "name": "CineBoardHero",
+    "desc": "AI storyboard generator that turns scripts into visual frames.",
+    "url": "https://cineboardhero.com/",
+    "date": "2026-12-16",
+    "domain": "cineboardhero.com",
+    "category": "ai-writing",
+    "subcategory": "ai-writing-novel"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:tabichat-9b01e030",
+    "name": "TABI.CHAT",
+    "desc": "AI chatbot builder for Telegram, VK, and websites.",
+    "url": "https://tabi.chat/",
+    "date": "2026-12-16",
+    "domain": "tabi.chat",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:fifthdraft-857e9135",
+    "name": "FifthDraft",
+    "desc": "Turns voice memos into structured project briefs and mind maps.",
+    "url": "https://fifthdraft.ai/",
+    "date": "2026-12-16",
+    "domain": "fifthdraft.ai",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-tts"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:saleseq-eea57cca",
+    "name": "SalesEQ",
+    "desc": "AI platform that captures and searches sales call data in real time.",
+    "url": "https://www.saleseq.ai/",
+    "date": "2026-12-16",
+    "domain": "saleseq.ai",
+    "category": "ai-search",
+    "subcategory": "ai-search-engine"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50927126",
+    "name": "Local LLM Lab",
+    "desc": "Tracking My Progress on My Local AI Journey",
+    "url": "http://104.207.89.106:8110/",
+    "date": "2026-12-16",
+    "domain": "104.207.89.106",
+    "category": "ai-platform",
+    "subcategory": "ai-platform-training"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50927103",
+    "name": "Tracy",
+    "desc": "draw and talk to brief an AI agent on your Mac",
+    "url": "https://heytracy.dev/",
+    "date": "2026-12-16",
+    "domain": "heytracy.dev",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50923536",
+    "name": "Notedux MCP",
+    "desc": "No-login notes for AI agents",
+    "url": "https://mcp.notedux.com/",
+    "date": "2026-12-16",
+    "domain": "mcp.notedux.com",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50922709",
+    "name": "Pocket Models",
+    "desc": "Nostalgic Open-World AI Model Catching Game",
+    "url": "https://pocketmodels.riskgaming.com/welcome",
+    "date": "2026-12-16",
+    "domain": "pocketmodels.riskgaming.com",
+    "category": "ai-platform",
+    "subcategory": "ai-platform-training"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50921522",
+    "name": "Hushfall",
+    "desc": "I directed AI agents to build a 68-map FPS for the browser",
+    "url": "https://sumosizedginger.github.io/Hushfall/",
+    "date": "2026-12-16",
+    "domain": "sumosizedginger.github.io",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50920812",
+    "name": "Phone Coding",
+    "desc": "build a project directly in the AI apps on your phone",
+    "url": "https://polyhelper.ai/phone-coding/",
+    "date": "2026-12-16",
+    "domain": "polyhelper.ai",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50920259",
+    "name": "Stealthbox",
+    "desc": "A local browser for AI agents that gets past bot checks",
+    "url": "https://wooten-labs.com/stealthbox/",
+    "date": "2026-12-16",
+    "domain": "wooten-labs.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50917039",
+    "name": "Scalix Desktop",
+    "desc": "AI workspace with inline browser Take Over and BYOK",
+    "url": "https://scalix.world/desktop",
+    "date": "2026-12-16",
+    "domain": "scalix.world",
+    "category": null,
+    "subcategory": null
   }
 ]

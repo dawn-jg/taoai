@@ -2227,6 +2227,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/learning-prompt</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/learning-prompt.png</image:loc>
+      <image:title>Learning Prompt logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/muse-meta</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

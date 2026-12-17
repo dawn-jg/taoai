@@ -36,7 +36,7 @@
     "name": "AI视频工具",
     "slug": "ai-video",
     "icon": "🎬",
-    "count": 136,
+    "count": 137,
     "description": "AI视频生成与编辑工具",
     "subcategories": {
       "ai-video-generation": "AI视频生成",
@@ -100,7 +100,7 @@
     "name": "AI设计工具",
     "slug": "ai-design",
     "icon": "🖌️",
-    "count": 99,
+    "count": 102,
     "description": "AI辅助设计与创意工具",
     "subcategories": {
       "ai-design-graphic": "AI平面设计",

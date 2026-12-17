@@ -42450,9 +42450,13 @@
       {
         "title": "Learning Prompt 的应用场景",
         "html": "<ul><li>提示词入门：完全没写过提示词的人可以按教程顺序建立基本概念，避免一上来就收藏一堆模板。</li><li>Midjourney 上手：想尽快搞懂 Midjourney 写法与出图思路的读者，可以只走专门的 Midjourney 路径。</li><li>教学与内训：教师或团队培训负责人可以把 Learning Prompt 当作现成的教学大纲与练习素材。</li><li>自查补漏：已经会用的人可以回头补原理部分，弄清哪些写法为什么有效、哪些只是碰巧。</li><li>内容生产：写文案、做配图之前，用它整理出一套可复用的提示词思路。</li><li>参与开源：想做第一次开源协作的人，可以从反馈错别字或补充示例这类小任务开始。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>从零开始学提示词、想系统理解写法原理的读者，以及把它当作教学大纲的教师或团队培训负责人。</p><h3>需要注意</h3><p>它是免费开源教程而非提示词合集，作者明确不收罗现成模板；CC BY-NC 4.0 授权，引用与二次整理需署名且限非商业用途。</p><h3>同类怎么选</h3><p>只想马上找现成 prompt，直接搜提示词库更省事；想弄清写法为何有效，按 AI 入门、ChatGPT、Midjourney 三条路径顺序读更合适。</p>"
       }
     ],
-    "updatedAt": "2026-10-15"
+    "updatedAt": "2026-12-17"
   },
   {
     "slug": "muse-meta",
@@ -47524,5 +47528,89 @@
     "subcategory": "ai-chat-general",
     "logo": "/logos/zanbase-com.ico",
     "domain": "zanbase.com"
+  },
+  {
+    "slug": "xfzhizuo-cgref-cn",
+    "name": "智作TV",
+    "description": "属于AI视频工具·AI视频生成分类。智作TV是一款AI视频工具领域的免费增值AI工具，智作TV是讯飞智作推出的画布式AI视频创作平台，主打和Agent一起创作。支持视频生成、智能体、聊天。",
+    "url": "https://xfzhizuo.cgref.cn/s/4onyzvoejx",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频生成",
+      "智能体",
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "subcategory": "ai-video-generation",
+    "logo": "/logos/xfzhizuo-cgref-cn.png",
+    "domain": "xfzhizuo.cgref.cn"
+  },
+  {
+    "slug": "jiandanduo-com",
+    "name": "简单多MCW",
+    "description": "属于AI设计工具·AI海报制作分类。简单多MCW是一款AI设计工具领域的免费增值AI工具，简单多MCW是面向营销物料领域的AI创作平台。支持海报、文案。",
+    "url": "https://jiandanduo.com/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "海报",
+      "文案"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "subcategory": "ai-design-poster",
+    "logo": "/logos/jiandanduo-com.png",
+    "domain": "jiandanduo.com"
+  },
+  {
+    "slug": "manhuaxx-com",
+    "name": "漫画小星",
+    "description": "属于AI设计工具·AI海报制作分类。漫画小星是一款AI设计工具领域的免费增值AI工具，漫画小星是专为公众号、小红书创作者推出的 AI 漫画生成工具。支持海报、文案。",
+    "url": "https://manhuaxx.com/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "海报",
+      "文案"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "subcategory": "ai-design-poster",
+    "logo": "/logos/manhuaxx-com.png",
+    "domain": "manhuaxx.com"
+  },
+  {
+    "slug": "synthers-ai",
+    "name": "Synthers AI",
+    "description": "属于AI设计工具·AI UI设计分类。Synthers AI是一款AI设计工具领域的免费增值AI工具，AI synthetic users simulate real UX journeys to surface friction fast。支持UI设计。",
+    "url": "https://synthers.ai/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "UI设计"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-16",
+    "updatedAt": "2026-12-16",
+    "subcategory": "ai-design-ui",
+    "logo": "/logos/synthers-ai.ico",
+    "domain": "synthers.ai"
   }
 ]
