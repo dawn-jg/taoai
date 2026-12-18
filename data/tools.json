@@ -3180,9 +3180,13 @@
       {
         "title": "文状元 的应用场景",
         "html": "<p>文状元 的使用者集中在需要按固定文体行文的工作岗位，官网的分类本身就是场景清单：</p><ul><li>行政与办公室人员：撰写通知、请示、函件与情况报告。</li><li>党建与组织条线：准备党课讲稿、思想汇报与对照检查材料。</li><li>会议组织者：整理会议纪要、会议记录与主持词。</li><li>管理与业务骨干：写工作计划、实施方案与经营分析。</li><li>需要汇报的岗位：准备述职报告、汇报材料与调研报告。</li><li>迎检与整改阶段：整理问题清单、整改台账与自查报告。</li><li>宣传与经验总结：撰写事迹材料与经验介绍稿。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>机关、企事业单位里经常撰写工作总结、述职报告、通知请示、会议纪要与讲话稿等固定文体材料的行政、党建和管理人员。</p><h3>需要注意</h3><p>模板按文体细分，单份材料与套件材料需按任务挑选；生成初稿后要核对事实、数据与称谓，正式行文前按单位格式调整标题层级、落款与版式。</p><h3>同类怎么选</h3><p>只是零散的对话式写作，通用助手也能完成；需要按固定文体写公文材料时，文状元按文体组织的模板入口比通用对话更省事。</p>"
       }
     ],
-    "updatedAt": "2026-09-30"
+    "updatedAt": "2026-12-18"
   },
   {
     "slug": "xiaoyutai-com",
@@ -47692,5 +47696,48 @@
     "subcategory": "ai-design-ui",
     "logo": "/logos/synthers-ai.ico",
     "domain": "synthers.ai"
+  },
+  {
+    "slug": "deeppath-cc",
+    "name": "时踪 Sodalyn",
+    "description": "属于AI智能体·AI Agent框架分类。时踪 Sodalyn是一款AI智能体领域的免费增值AI工具，时踪 Sodalyn 是全端 AI 行动助手，帮助用户建立从目标探索、计划制定到实际执行的完整行动闭环。支持智能体、聊天。",
+    "url": "https://deeppath.cc/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/deeppath-cc.png",
+    "domain": "deeppath.cc"
+  },
+  {
+    "slug": "bugquill-com",
+    "name": "BugQuill",
+    "description": "属于AI编程工具·AI代码生成分类。BugQuill是一款AI编程工具领域的免费增值AI工具，Website feedback widget that generates AI fix specs for coding agents。支持UI设计、智能体、编程。",
+    "url": "https://bugquill.com/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "UI设计",
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-17",
+    "updatedAt": "2026-12-17",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/bugquill-com.png",
+    "domain": "bugquill.com"
   }
 ]

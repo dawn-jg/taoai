@@ -484,5 +484,137 @@
     "domain": "scalix.world",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:flowpaste-ebc2705b",
+    "name": "FlowPaste",
+    "desc": "Chrome extension that converts AI-generated HTML into native Webflow.",
+    "url": "https://flowpaste.com/",
+    "date": "2026-12-17",
+    "domain": "flowpaste.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:deskcrew-90c91bfe",
+    "name": "DeskCrew",
+    "desc": "Helpdesk with live chat, tickets, and AI answers for small teams.",
+    "url": "https://deskcrew.io/",
+    "date": "2026-12-17",
+    "domain": "deskcrew.io",
+    "category": "ai-chat",
+    "subcategory": "ai-chat-general"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:coauthor-44a47f58",
+    "name": "Coauthor",
+    "desc": "AI autocomplete that predicts your next words in any Mac app.",
+    "url": "https://coauthor.so/",
+    "date": "2026-12-17",
+    "domain": "coauthor.so",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:mel-2a0fd8c5",
+    "name": "Mel",
+    "desc": "AI agentic terminal that plans, builds, tests, and ships code.",
+    "url": "https://www.openmel.dev/",
+    "date": "2026-12-17",
+    "domain": "openmel.dev",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:gradescom-ab61758b",
+    "name": "Grades.com",
+    "desc": "AI-powered platform to generate, manage, and analyze reviews.",
+    "url": "https://www.grades.com/",
+    "date": "2026-12-17",
+    "domain": "grades.com",
+    "category": "ai-platform",
+    "subcategory": "ai-platform-deploy"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:openclipsai-634858b2",
+    "name": "OpenClips.AI",
+    "desc": "AI marketing studio with 107 models for video ads and visuals.",
+    "url": "https://openclips.ai/",
+    "date": "2026-12-17",
+    "domain": "openclips.ai",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50941588",
+    "name": "Mythra",
+    "desc": "Open-Source AI Production Studio Demo",
+    "url": "https://demo.mythra.tech/login",
+    "date": "2026-12-17",
+    "domain": "demo.mythra.tech",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50939015",
+    "name": "Sudoer",
+    "desc": "a Vim-first IDE built around agent CLIs and actor-driven flows",
+    "url": "https://coderats.llc/",
+    "date": "2026-12-17",
+    "domain": "coderats.llc",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50938911",
+    "name": "Jotlee",
+    "desc": "AI-powered career toolkit",
+    "url": "https://www.jotlee.ai/",
+    "date": "2026-12-17",
+    "domain": "jotlee.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50938634",
+    "name": "AI Fruit",
+    "desc": "talking fruit short videos in the browser",
+    "url": "https://aifruit.video/",
+    "date": "2026-12-17",
+    "domain": "aifruit.video",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50936654",
+    "name": "Dockazor",
+    "desc": "a Mac app to run coding agents in parallel",
+    "url": "https://www.dockazor.com/",
+    "date": "2026-12-17",
+    "domain": "dockazor.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50935557",
+    "name": "AudioToText Studio",
+    "desc": "Whisper and Nova-3 Transcription on Workers AI",
+    "url": "https://audiototext.studio/",
+    "date": "2026-12-17",
+    "domain": "audiototext.studio",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-edit"
   }
 ]

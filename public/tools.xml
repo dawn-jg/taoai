@@ -346,6 +346,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/wenzhuangyuan-cn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/wenzhuangyuan-cn.png</image:loc>
+      <image:title>文状元 logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/fanyi-youdao-com</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
