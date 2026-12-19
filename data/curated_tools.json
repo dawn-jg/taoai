@@ -1,6 +1,6 @@
 {
   "_note": "编辑精选白名单：只有进入本表的工具页允许被索引（同时仍须通过原创池+四条件校验）；其余工具页可访问但 noindex,follow。2026-12-16 扩至每分类 ≥20 款。",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "tools": [
     "chatgpt",
     "claude",
@@ -272,7 +272,8 @@
     "aiprm-com",
     "youmind-com",
     "learning-prompt",
-    "wenzhuangyuan-cn"
+    "wenzhuangyuan-cn",
+    "lightx2v-studio"
   ],
   "tutorials": []
 }

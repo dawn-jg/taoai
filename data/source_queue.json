@@ -616,5 +616,137 @@
     "domain": "audiototext.studio",
     "category": "ai-audio",
     "subcategory": "ai-audio-edit"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:buru-6ed83dc2",
+    "name": "BURU",
+    "desc": "BURU centralizes project context so AI tools need no recap.",
+    "url": "https://heyburu.com/",
+    "date": "2026-12-18",
+    "domain": "heyburu.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:butter-edit-9c23bdcd",
+    "name": "Butter Edit",
+    "desc": "AI desktop video editor that cuts, captions, and polishes footage.",
+    "url": "https://www.butteredit.com/",
+    "date": "2026-12-18",
+    "domain": "butteredit.com",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:ricuicui-3b700eca",
+    "name": "Ricuicui",
+    "desc": "A local AI platform for Mac and Windows that runs offline.",
+    "url": "https://ricuicui.com/",
+    "date": "2026-12-18",
+    "domain": "ricuicui.com",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:velo-06145ad8",
+    "name": "Velo",
+    "desc": "AI platform that turns docs and recordings into business videos.",
+    "url": "https://usevelo.ai/",
+    "date": "2026-12-18",
+    "domain": "usevelo.ai",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:eggie-54cc893c",
+    "name": "Eggie",
+    "desc": "Cloud hosting built for apps created by AI coding agents.",
+    "url": "https://eggie.io/",
+    "date": "2026-12-18",
+    "domain": "eggie.io",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50958480",
+    "name": "Distribution Factory",
+    "desc": "Manage Ad Campaigns from Claude Code or Codex",
+    "url": "https://telosplatforms.com/products/distribution-factory",
+    "date": "2026-12-18",
+    "domain": "telosplatforms.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50957440",
+    "name": "Niblings",
+    "desc": "a voice AI agent like Muse Charm, running on a $29 puck",
+    "url": "https://bloodynora.ai/",
+    "date": "2026-12-18",
+    "domain": "bloodynora.ai",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-tts"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50956665",
+    "name": "Peeky",
+    "desc": "Real-time AI assistant for meetings, no bot joins the call",
+    "url": "https://thepeeky.com/",
+    "date": "2026-12-18",
+    "domain": "thepeeky.com",
+    "category": "ai-office",
+    "subcategory": "ai-office-meeting"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50951987",
+    "name": "Saner.ai",
+    "desc": "a self-organizing planner for notes, todos, and calendar",
+    "url": "https://www.saner.ai/",
+    "date": "2026-12-18",
+    "domain": "saner.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50951707",
+    "name": "dcut.studio",
+    "desc": "Auto-expand simple prompts into cinematic AI video prompt",
+    "url": "https://dcut.studio/",
+    "date": "2026-12-18",
+    "domain": "dcut.studio",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50951674",
+    "name": "Phototosticker.ai",
+    "desc": "Browser-local ONNX photo and GIF sticker maker",
+    "url": "https://phototosticker.ai/",
+    "date": "2026-12-18",
+    "domain": "phototosticker.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50950575",
+    "name": "Colorize.photos",
+    "desc": "Free AI tool to colorize black and white photos",
+    "url": "https://colorize.photos/",
+    "date": "2026-12-18",
+    "domain": "colorize.photos",
+    "category": null,
+    "subcategory": null
   }
 ]

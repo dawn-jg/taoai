@@ -2362,6 +2362,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/lightx2v-studio</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>/logos/lightx2v-studio.png</image:loc>
+      <image:title>LightX2V Studio logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/astudio</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

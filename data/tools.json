@@ -43192,9 +43192,13 @@
       {
         "title": "如何使用 LightX2V Studio",
         "html": "<ol><li>直接打开官方体验站（x2v.light-ai.top）注册后即可在网页端创作，适合快速试用文生视频与数字人口播。</li><li>创作者可先在「自由创作」中熟悉参数，再用工作流模式把固定流程沉淀为可复用模板。</li><li>需要批量生产时，改用智能体辅助模式，用自然语言描述目标由平台编排流程。</li><li>开发者如需集成到自有系统，可通过 API 接入，或在自有显卡环境部署开源版本。</li></ol><p>说明：平台功能与额度可能随版本调整，具体以官方体验站说明为准。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>想在自有消费级显卡上跑视频生成的个人创作者、需批量制作多语言数字人口播的运营团队，以及希望私有化集成的开发者。</p><h3>需要注意</h3><p>它基于开源 LightX2V 推理栈，主打少步数生成与低显存，8GB–24GB 消费级显卡可用；平台功能与额度可能随版本调整，批量生产前先在网页端跑通工作流，商用前确认授权。</p><h3>同类怎么选</h3><p>想快速在线出片可先用网页端；批量口播可试智能体辅助模式；要接入自有系统，走 API 或部署开源版本。</p>"
       }
     ],
-    "updatedAt": "2026-09-27"
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "astudio",
@@ -47819,5 +47823,46 @@
     "subcategory": "ai-coding-generator",
     "logo": "/logos/bugquill-com.png",
     "domain": "bugquill.com"
+  },
+  {
+    "slug": "tryacestes-com",
+    "name": "Acestes",
+    "description": "属于AI智能体·AI Agent框架分类。Acestes是一款AI智能体领域的免费增值AI工具，Open-source AI agent desktop app supporting Grok, Claude, and Gemini。支持智能体、开源。",
+    "url": "https://tryacestes.com/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/tryacestes-com.png",
+    "domain": "tryacestes.com"
+  },
+  {
+    "slug": "usedatabrain-com",
+    "name": "Databrain",
+    "description": "属于AI智能体·AI Agent框架分类。Databrain是一款AI智能体领域的免费增值AI工具，AI analytics platform with a semantic layer, agent, and MCP server。支持智能体。",
+    "url": "https://www.usedatabrain.com/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/usedatabrain-com.ico",
+    "domain": "usedatabrain.com"
   }
 ]
