@@ -39875,9 +39875,13 @@
       {
         "title": "Tencent Hy Research 的应用场景",
         "html": "<p>Tencent Hy Research 对不同角色有不同用法：</p><ul><li><strong>技术选型</strong>：需要为长上下文或 Agent 场景挑基座模型时，可以直接对照语言模型线的参数、上下文长度与能力侧重。</li><li><strong>办公场景落地</strong>：Co-design 栏目里给出腾讯文档这类办公链路的用法——用户给出主题、资料与要求后，模型理解意图并生成可继续编辑的初稿。</li><li><strong>图像与设计生产</strong>：关注文字渲染与画面一致性的团队，可参考视觉生成模型线的能力说明。</li><li><strong>语音场景</strong>：需要通用识别、上下文感知或方言覆盖时，语音识别模型线给出了相应的能力侧重。</li><li><strong>跟踪研究进展</strong>：做强化学习或预训练的研究者，可以从研究区文章里看到团队对批次规模、学习率等问题的分析结论。</li><li><strong>评估智能体能力</strong>：对递归自我改进型研究智能体感兴趣的话，Hyra 系列是官网明确披露的一条线。</li><li><strong>求职与招聘</strong>：官网提供校园招聘与社会招聘入口，可用于了解团队方向并投递。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要为长上下文或 Agent 场景做基座选型的技术团队，以及关注混元模型线进展的研究者。</p><h3>需要注意</h3><p>该板块偏模型发布与技术研究，试用需点各模型旁「立即试用」进入；部分海外访问会被提示切换国际站。</p><h3>同类怎么选</h3><p>若只想直接调用模型，优先看混元产品页；要对照架构、上下文与思考模式档位，或追踪 RL、预训练研究文章，再从这里入手。</p>"
       }
     ],
-    "updatedAt": "2026-10-06"
+    "updatedAt": "2026-12-20"
   },
   {
     "slug": "lamini-ai",
@@ -47944,5 +47948,45 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/usedatabrain-com.ico",
     "domain": "usedatabrain.com"
+  },
+  {
+    "slug": "wisdomtable-ai",
+    "name": "The Wisdom Table",
+    "description": "属于AI聊天助手·AI角色扮演分类。The Wisdom Table是一款AI聊天助手领域的免费增值AI工具，Ask life&#x27;s big questions and get answers from history&#x27;s wi…。支持小说。",
+    "url": "https://wisdomtable.ai/",
+    "categories": [
+      "ai-chat"
+    ],
+    "tags": [
+      "小说"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "subcategory": "ai-chat-roleplay",
+    "logo": "/logos/wisdomtable-ai.png",
+    "domain": "wisdomtable.ai"
+  },
+  {
+    "slug": "soloom-ai",
+    "name": "Soloom",
+    "description": "属于AI设计工具·AI UI设计分类。Soloom是一款AI设计工具领域的免费增值AI工具，A library of reusable UI Skills sourced from real apps and sites。支持UI设计。",
+    "url": "https://www.soloom.ai/",
+    "categories": [
+      "ai-design"
+    ],
+    "tags": [
+      "UI设计"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
+    "subcategory": "ai-design-ui",
+    "logo": "/logos/soloom-ai.png",
+    "domain": "soloom.ai"
   }
 ]

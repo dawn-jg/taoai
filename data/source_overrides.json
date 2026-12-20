@@ -1,3 +1,10 @@
 {
-  "bugquill.com": ["ai-coding", "ai-coding-generator"]
+  "bugquill.com": [
+    "ai-coding",
+    "ai-coding-generator"
+  ],
+  "wisdomtable.ai": [
+    "ai-chat",
+    "ai-chat-roleplay"
+  ]
 }

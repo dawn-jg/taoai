@@ -1804,6 +1804,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/tencent-hy-research</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/tencent-hy-research.png</image:loc>
+      <image:title>Tencent Hy Research logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/lamini-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

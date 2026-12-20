@@ -75,7 +75,7 @@
     "name": "AI聊天助手",
     "slug": "ai-chat",
     "icon": "💬",
-    "count": 67,
+    "count": 68,
     "description": "智能对话、问答助手",
     "subcategories": {
       "ai-chat-general": "通用对话AI",
@@ -100,7 +100,7 @@
     "name": "AI设计工具",
     "slug": "ai-design",
     "icon": "🖌️",
-    "count": 102,
+    "count": 103,
     "description": "AI辅助设计与创意工具",
     "subcategories": {
       "ai-design-graphic": "AI平面设计",
