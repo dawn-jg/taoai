@@ -1678,3 +1678,34 @@ browser 插件被 allowlist 排除与 existing-session 限制）。
 
 - `node scripts/generate-sitemap.mjs`：tools.xml 收录 272/1329、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15、categories.xml 15、static-pages.xml 9、sitemap-index 4 项。
 - 未动 `news.json`；推送后线上抽查与 robots 结果见自动化运行小结。
+
+---
+
+## 四十二、第 223 批（2026-12-21）：编辑选型笔记续补 20 条（125 → 145）
+
+**一、基线（以仓库 HEAD 为准）**
+
+- 起始 HEAD `32099b9b`（含 12-20 新闻 cron 与日常「精选 +1 / 工具库 +2」）。工具 **1331**、精选白名单 `curated_tools.json` **273** = `tools.xml` 273；
+  教程 1232 全部 noindex（`tutorials` 白名单为空）；快讯 15 == `news.xml` 15；分类页 15、静态页 9；`categories.json` 15 类 count 合计 1331 == 工具总数。
+- 可索引合计 **273 + 15 + 15 + 9 = 312**。依 docs 第三十八至四十一节口径：教程不新增、只补精选页「编辑选型笔记」，不碰 `news.json`。
+
+**二、本批产出：编辑选型笔记 20 条（`curated_notes.json` 125 → 145，剩余 128 个精选待补）**
+
+- 新增条目：`abeiai-com`、`jianying`、`lingxi-wps`、`dify-ai-cn`、`leewow`、`astronclaw`、`oiioii-ai`、`moonstatistics-com`、
+  `visualstudio-microsoft-com`、`sourcegraph-com`、`ibaotu-com`、`fakeyou-com`、`adobe-podcast`、`b-quark-cn`、`sophnet-com`、
+  `udacity`、`zh-d2l-ai`、`huggingface-co-3`、`moxby`、`gowinston-ai`（覆盖 AI 图像、视频、办公、智能体、编程、设计、音频、搜索、平台、学习、模型、提示词、检测）。
+- 结构沿用「适合谁 / 需要注意 / 同类怎么选」三问；事实均取自各工具已有 `tool_profiles.json` 的官方来源，未新增未经核实的事实。
+- 官网可达性复核：20 个官网中 15 个直连返回 200；`visualstudio.microsoft.com/zh-hans/services/intellicode` 返回 404、`moxby.com` 返回 403，
+  `www.dify-ai.cn`、`www.leewow.com`、`huggingface.co` 本轮直连失败（沿用既有官方来源，不编造）；无跳过条目。
+- 写入方式：追加进 `data/curated_notes.json`（`updated` 2026-12-21），并同步追加到 `data/tools.json` 对应工具正文末节「编辑选型笔记（2026-12）」、更新 `updatedAt` 为 2026-12-21。
+- 质检：新笔记 194–239 字；红线词 0、金额 0；标签闭合 20/20；14 字滑窗（仅计 ≥8 汉字）跨文 0、批内 0（初稿 63 处与既有资料/笔记撞句、3 处批内撞句已改写）；
+  273 个精选工具正文均 ≥600 字且含自身名；`categories.json` 15 类 count 合计 1331 == 工具总数，无需重算。
+
+**三、自检**
+
+- `node scripts/generate-sitemap.mjs`：tools.xml 收录 273/1331、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15、categories.xml 15、static-pages.xml 9、sitemap-index 4 项。
+- 未动 `news.json`；推送后线上抽查与 robots 结果见自动化运行小结。
+
+**四、下一批建议**
+
+精选页余 128 个缺笔记，继续每批 20 条；优先选 profile 完整、名称干净、三问素材充足者。
