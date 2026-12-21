@@ -718,9 +718,13 @@
       {
         "title": "Stable Diffusion 的应用场景",
         "html": "<ul><li><strong>企业内部内容生产</strong>：在自有环境中生成配图与素材，避免素材外传带来的合规顾虑。</li><li><strong>产品与二次开发</strong>：把模型集成进自有工具或业务流程，做定制化的图像生成功能。</li><li><strong>研究与实验</strong>：模型权重开放，便于做微调、算法对比与效果验证。</li><li><strong>个人创作与学习</strong>：无云端额度限制，适合长期练习与风格探索。</li></ul><p>需要注意：开源不等于无约束。不同模型版本与授权条款对商用范围的规定不同，社区微调模型还可能带有各自的附加条款，用于商业用途前应逐项确认。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>想下载模型权重到自有显卡环境出图、不依赖云端额度或上传素材的个人创作者、开发者与研究团队。</p><h3>需要注意</h3><p>开源不等于无约束，不同模型版本与授权条款对商用范围规定不同，社区微调模型也可能有附加条款，商用前应逐项确认；本地部署需要足够显存的显卡，建议先小规模验证。</p><h3>同类怎么选</h3><p>不想自建环境可走官方平台或 API，或借助社区界面；需要音频、视频、3D 模型可看官网其他模型线，企业规模化可评估自托管授权。</p>"
       }
     ],
-    "updatedAt": "2026-09-27"
+    "updatedAt": "2026-12-21"
   },
   {
     "slug": "cloudmusic-xiaowei",
@@ -48068,5 +48072,45 @@
     "subcategory": "ai-design-ui",
     "logo": "/logos/soloom-ai.png",
     "domain": "soloom.ai"
+  },
+  {
+    "slug": "leapsea-cn",
+    "name": "leapsea AI",
+    "description": "属于AI办公工具·AI文档处理分类。leapsea AI是一款AI办公工具领域的免费增值AI工具，leapsea AI是面向科研、工程与专业知识工作的桌面智能体工作台，支持 macOS 与 Windows。支持智能体。",
+    "url": "https://leapsea.cn/leapsea/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/leapsea-cn.png",
+    "domain": "leapsea.cn"
+  },
+  {
+    "slug": "apiprice-app",
+    "name": "apiprice",
+    "description": "属于AI开发平台·API服务平台分类。apiprice是一款AI开发平台领域的免费增值AI工具，apiprice 的主要功能包含API价格总表、价格竞速、成本计算器、模型对比 PK、模型价格变动记录、模型优惠与免费额度、模型接入教程。支持API服务平台。",
+    "url": "https://apiprice.app/zh/",
+    "categories": [
+      "ai-platform"
+    ],
+    "tags": [
+      "API服务平台"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "subcategory": "ai-platform-api",
+    "logo": "/logos/apiprice-app.ico",
+    "domain": "apiprice.app"
   }
 ]

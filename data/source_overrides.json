@@ -6,5 +6,9 @@
   "wisdomtable.ai": [
     "ai-chat",
     "ai-chat-roleplay"
+  ],
+  "llmpricing.dev": [
+    "ai-platform",
+    "ai-platform-api"
   ]
 }

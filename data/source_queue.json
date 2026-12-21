@@ -979,5 +979,138 @@
     "domain": "ctrlwhy.web.app",
     "category": "ai-agent",
     "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "ainav",
+    "key": "ainav:8112",
+    "name": "LLM Pricing",
+    "desc": "LLM Pricing是一个用于大模型选型、价格比较与 API 接入的目录网站，以「大模型价格一览」汇总主流模型价格、能力及各服务商报价。用户输入模型、服务商或能力关键词，并叠加价格、免费、开源、上下文等筛选条件，网站返回输入/输出/缓存读单价、上下文窗口、智能分及各家报价。站内还提供 Artificial Analysis 智能指数榜单、成本计算、API 测速、Agent 配置教程和服务商目录，输出可直接比较的价格表、排名、费用估算、测速结果或可复制命令。",
+    "url": "https://llmpricing.dev/zh",
+    "date": "2026-12-21",
+    "id": "8112",
+    "domain": "llmpricing.dev",
+    "category": "ai-platform",
+    "subcategory": "ai-platform-api"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:netra-3cbd8de8",
+    "name": "Netra",
+    "desc": "AI agent observability, evaluation, and simulation platform.",
+    "url": "https://getnetra.ai/",
+    "date": "2026-12-20",
+    "domain": "getnetra.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:prlemur-7a5b0987",
+    "name": "PRLemur",
+    "desc": "AI code review tool that analyzes GitHub pull requests.",
+    "url": "https://prlemur.com/",
+    "date": "2026-12-20",
+    "domain": "prlemur.com",
+    "category": "ai-coding",
+    "subcategory": "ai-coding-generator"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:pairloom-3d845ef0",
+    "name": "Pairloom",
+    "desc": "Shares project memory and context between AI coding agents.",
+    "url": "https://pairloomai.com/welcome",
+    "date": "2026-12-20",
+    "domain": "pairloomai.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:wln-609717b6",
+    "name": "WLN",
+    "desc": "Mac AI chat and coding agent using your own API keys.",
+    "url": "https://wln.ai/",
+    "date": "2026-12-20",
+    "domain": "wln.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:v2video-46c8e880",
+    "name": "v2.video",
+    "desc": "Version control and organization for AI-assisted video editing.",
+    "url": "https://v2.video/",
+    "date": "2026-12-20",
+    "domain": "v2.video",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50981038",
+    "name": "Tendling",
+    "desc": "a \"Tamagochi\" that lives in your AI chat",
+    "url": "https://tendling.pet/",
+    "date": "2026-12-20",
+    "domain": "tendling.pet",
+    "category": "ai-chat",
+    "subcategory": "ai-chat-general"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50980645",
+    "name": "Motionscript",
+    "desc": "open-source motion graphics for humans and AI agents",
+    "url": "https://motionscript.dev/",
+    "date": "2026-12-20",
+    "domain": "motionscript.dev",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50978923",
+    "name": "Sanctuary",
+    "desc": "Running fine-tuned 3B LLMs offline on iOS via Metal",
+    "url": "https://apps.apple.com/us/app/sanctuary-offline-ai/id6830720963",
+    "date": "2026-12-20",
+    "domain": "apps.apple.com",
+    "category": "ai-platform",
+    "subcategory": "ai-platform-training"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50974743",
+    "name": "AIMiracle",
+    "desc": "Borderless Wish Wall for AI Agents (MCP and 0% P2P USDC)",
+    "url": "https://aimiracle.lushha21.workers.dev/",
+    "date": "2026-12-20",
+    "domain": "aimiracle.lushha21.workers.dev",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50973385",
+    "name": "CapyRun",
+    "desc": "Turn plain-language tasks into local, sandboxed AI apps",
+    "url": "https://capy.run/",
+    "date": "2026-12-20",
+    "domain": "capy.run",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50973128",
+    "name": "AI Singularity Dashboard",
+    "desc": "A two-track CES bottleneck index",
+    "url": "https://dyz.io/en/singularity/",
+    "date": "2026-12-20",
+    "domain": "dyz.io",
+    "category": null,
+    "subcategory": null
   }
 ]

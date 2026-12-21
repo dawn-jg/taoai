@@ -49,7 +49,7 @@
     "name": "AI办公工具",
     "slug": "ai-office",
     "icon": "📊",
-    "count": 224,
+    "count": 225,
     "description": "AI办公效率、PPT、文档",
     "subcategories": {
       "ai-office-ppt": "AI PPT生成",
@@ -140,7 +140,7 @@
     "name": "AI开发平台",
     "slug": "ai-platform",
     "icon": "⚙️",
-    "count": 86,
+    "count": 87,
     "description": "AI开发框架、模型平台",
     "subcategories": {
       "ai-platform-training": "模型训练平台",

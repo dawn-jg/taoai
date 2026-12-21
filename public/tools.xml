@@ -148,6 +148,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/stability-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/stability-ai.png</image:loc>
+      <image:title>Stable Diffusion logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/cloudmusic-xiaowei</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
