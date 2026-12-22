@@ -1709,3 +1709,32 @@ browser 插件被 allowlist 排除与 existing-session 限制）。
 **四、下一批建议**
 
 精选页余 128 个缺笔记，继续每批 20 条；优先选 profile 完整、名称干净、三问素材充足者。
+
+---
+
+## 四十三、第 224 批（2026-12-22）：编辑选型笔记续补 20 条（146 → 166）
+
+**一、基线（以仓库 HEAD 为准）**
+
+- 起始 HEAD `f64ac4bd`（含 12-21 新闻 cron 与日常「精选 +1 / 工具库 +2」）。工具 **1333**、精选白名单 `curated_tools.json` **274** = `tools.xml` 274；
+  教程 1232 全部 noindex（`tutorials` 白名单为空）；快讯 15 == `news.xml` 15；分类页 15、静态页 9；`categories.json` 15 类 count 合计 1333 == 工具总数。
+- 可索引合计 **274 + 15 + 15 + 9 = 313**。依 docs 第三十八至四十二节口径：教程不新增、只补精选页「编辑选型笔记」，不碰 `news.json`。
+
+**二、本批产出：编辑选型笔记 20 条（`curated_notes.json` 146 → 166，剩余 108 个精选待补）**
+
+- 新增条目：`instreet-coze-site`、`evomap-ai`、`inscode-net`、`jan-ai`、`deepfloyd-ai`、`calicat`、`ai-bot-cn`、`deeplearning4j-suite-overview`、
+  `nafy-ai`、`tunee-ai`、`tokendance-space`、`loomy`、`douhuiai-com`、`lobe`、`splash`、`proofig-com`、`promptperfect`、`mornai-cn`、`kaisouai-com`、`world-liberty-financ`。
+- 结构沿用「适合谁 / 需要注意 / 同类怎么选」三问；事实均取自各工具已有 `tool_profiles.json` 的官方来源，未新增未经核实的事实。
+- 官网可达性复核：20 个官网中 14 个直连返回 200；`douhuiai.com` 403、`deepfloyd.ai/deepfloyd-if` 404，`jan.ai`/`kaisouai.com`/`mornai.cn`/`promptperfect.jina.ai`/`worldclaw.ai` 本轮直连失败（沿用既有官方来源，不编造）；无跳过条目。
+- 写入方式：追加进 `data/curated_notes.json`（`updated` 2026-12-22），并同步追加到 `data/tools.json` 对应工具正文末节「编辑选型笔记（2026-12）」、更新 `updatedAt` 为 2026-12-22。
+- 质检：新笔记 197–250 字；红线词 0、金额 0；标签闭合 20/20；14 字滑窗（仅计 ≥8 汉字）跨文 0、批内 0（初稿修正 6 条与自身 profile/既有笔记的撞句、1 处红线词「编辑部」改写，并压缩 3 条超长稿）；
+  274 个精选工具正文均 ≥600 字且含自身名；`categories.json` 15 类 count 合计 1333 == 工具总数，无需重算。
+
+**三、自检**
+
+- `node scripts/generate-sitemap.mjs`：tools.xml 收录 274/1333、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15、categories.xml 15、static-pages.xml 9、sitemap-index 4 项。
+- 未动 `news.json`；推送后线上抽查与 robots 结果见自动化运行小结。
+
+**四、下一批建议**
+
+精选页余 108 个缺笔记，继续每批 20 条；优先选 profile 完整、名称干净、三问素材充足者（剩余名单中资料 ≥900 字者：`looka-com`、`xue8nav-com`、`prompts-explinks-com`、`github-com-5`、`prompt-phodal-com`、`ibm-com`、`mxnet-apache-org`）。
