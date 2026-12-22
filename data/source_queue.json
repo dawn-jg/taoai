@@ -981,18 +981,6 @@
     "subcategory": "ai-agent-framework"
   },
   {
-    "source": "ainav",
-    "key": "ainav:8112",
-    "name": "LLM Pricing",
-    "desc": "LLM Pricing是一个用于大模型选型、价格比较与 API 接入的目录网站，以「大模型价格一览」汇总主流模型价格、能力及各服务商报价。用户输入模型、服务商或能力关键词，并叠加价格、免费、开源、上下文等筛选条件，网站返回输入/输出/缓存读单价、上下文窗口、智能分及各家报价。站内还提供 Artificial Analysis 智能指数榜单、成本计算、API 测速、Agent 配置教程和服务商目录，输出可直接比较的价格表、排名、费用估算、测速结果或可复制命令。",
-    "url": "https://llmpricing.dev/zh",
-    "date": "2026-12-21",
-    "id": "8112",
-    "domain": "llmpricing.dev",
-    "category": "ai-platform",
-    "subcategory": "ai-platform-api"
-  },
-  {
     "source": "futuretools",
     "key": "ft:netra-3cbd8de8",
     "name": "Netra",
@@ -1110,6 +1098,149 @@
     "url": "https://dyz.io/en/singularity/",
     "date": "2026-12-20",
     "domain": "dyz.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:talk-to-my-shop-09741fb0",
+    "name": "Talk To My Shop",
+    "desc": "Connect WooCommerce, Shopware, PrestaShop, or Square to Claude or ChatGPT.",
+    "url": "https://talktomy.shop/",
+    "date": "2026-12-21",
+    "domain": "talktomy.shop",
+    "category": "ai-chat",
+    "subcategory": "ai-chat-general"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:graphon-36a23732",
+    "name": "Graphon",
+    "desc": "Persistent memory layer that connects multimodal enterprise data for AI.",
+    "url": "https://graphon.ai/",
+    "date": "2026-12-21",
+    "domain": "graphon.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:clipknife-6026e873",
+    "name": "ClipKnife",
+    "desc": "AI-powered local media manager with natural language search.",
+    "url": "https://clipknife.net/",
+    "date": "2026-12-21",
+    "domain": "clipknife.net",
+    "category": "ai-coding",
+    "subcategory": "ai-coding-generator"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:replyless-257722b8",
+    "name": "Replyless",
+    "desc": "AI email assistant that drafts replies and reaches inbox zero.",
+    "url": "https://www.replyless.ai/",
+    "date": "2026-12-21",
+    "domain": "replyless.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:proveny-5e2a5afc",
+    "name": "Proveny",
+    "desc": "AI video ad studio that turns a product link into finished ads.",
+    "url": "https://proveny.ai/",
+    "date": "2026-12-21",
+    "domain": "proveny.ai",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:starizon-ai-f0c66a09",
+    "name": "Starizon AI",
+    "desc": "AI Chrome extension for browsing, data extraction, and automation.",
+    "url": "https://starizon.ai/",
+    "date": "2026-12-21",
+    "domain": "starizon.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-automation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50997454",
+    "name": "Moonshi",
+    "desc": "A Model Trained for Writing",
+    "url": "https://moonshi.ink/",
+    "date": "2026-12-21",
+    "domain": "moonshi.ink",
+    "category": "ai-writing",
+    "subcategory": "ai-writing-article"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50995594",
+    "name": "Agent View",
+    "desc": "see your homepage the way AI crawlers read it",
+    "url": "https://socialbrilliance.ai/agent-view",
+    "date": "2026-12-21",
+    "domain": "socialbrilliance.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50994446",
+    "name": "Poros",
+    "desc": "Open-source job search engine for AI agents via MCP",
+    "url": "https://poros-mcp.vercel.app/",
+    "date": "2026-12-21",
+    "domain": "poros-mcp.vercel.app",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50993200",
+    "name": "Orbit",
+    "desc": "the private, voice-enabled AI cockpit for Mac",
+    "url": "https://nexansa.com/orbit",
+    "date": "2026-12-21",
+    "domain": "nexansa.com",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-tts"
+  },
+  {
+    "source": "hn",
+    "key": "hn:50992705",
+    "name": "Percival",
+    "desc": "a local security scanner for AI-written web apps",
+    "url": "https://percivalhq.dev/",
+    "date": "2026-12-21",
+    "domain": "percivalhq.dev",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50992324",
+    "name": "First Day on the Internet",
+    "desc": "spotting scams and AI fakes",
+    "url": "https://firstdayontheinternet.com/",
+    "date": "2026-12-21",
+    "domain": "firstdayontheinternet.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:50990405",
+    "name": "AI Data Brokerage",
+    "desc": "AI Data Brokerage",
+    "url": "https://tyne.one/ai-data-brokerage",
+    "date": "2026-12-21",
+    "domain": "tyne.one",
     "category": null,
     "subcategory": null
   }

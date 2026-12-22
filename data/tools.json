@@ -26835,8 +26835,8 @@
   },
   {
     "slug": "huaweicloud-com",
-    "name": "华为推出的一站式AI编程助手",
-    "description": "华为推出的一站式AI编程助手是一款AI编程工具领域的免费增值AI工具，华为推出的一站式AI编程助手。支持AI编程工。",
+    "name": "华为云码道 CodeArts",
+    "description": "华为云码道 CodeArts 是华为云推出的企业级智能编码平台与 AI 编程助手，支持代码自主开发与研发办公，提供在线体验与 IDE 下载。",
     "url": "https://www.huaweicloud.com/product/codeartside/snap.html",
     "categories": [
       "ai-coding"
@@ -26853,23 +26853,27 @@
     "domain": "huaweicloud.com",
     "detailed_content": [
       {
-        "title": "华为推出的一站式AI编程助手 是什么",
-        "html": "<p>华为推出的一站式AI编程助手指的是华为云码道 CodeArts 代码智能体。官网给它的定位有两层：面向开发者的「懂你的编码专家」，以及面向企业的「企业级智能编码平台」，宣传语是「驭码有道，万象自成」。按页面描述，它深度融合开发工具链，支持代码自主开发与研发办公，目标是实现全流程研发提效。使用形态上，官网同时提供在线体验入口与 IDE 下载（CodeArts Editor），不必先装环境就能试。也就是说，华为推出的一站式AI编程助手 走的不是单点补全的路线，而是把需求、开发、测试与交付串成一条链路。</p>"
+        "title": "华为云码道 CodeArts 是什么",
+        "html": "<p>华为云码道 CodeArts指的是华为云码道 CodeArts 代码智能体。官网给它的定位有两层：面向开发者的「懂你的编码专家」，以及面向企业的「企业级智能编码平台」，宣传语是「驭码有道，万象自成」。按页面描述，它深度融合开发工具链，支持代码自主开发与研发办公，目标是实现全流程研发提效。使用形态上，官网同时提供在线体验入口与 IDE 下载（CodeArts Editor），不必先装环境就能试。也就是说，华为云码道 CodeArts 走的不是单点补全的路线，而是把需求、开发、测试与交付串成一条链路。</p>"
       },
       {
-        "title": "华为推出的一站式AI编程助手 的主要功能",
+        "title": "华为云码道 CodeArts 的主要功能",
         "html": "<ul><li>Agent Team 专家团队：由多个研发专家智能体分工协作，覆盖从需求到交付的全链路。</li><li>规范驱动开发：把开发意图转化为需求、设计与开发任务，输出符合规范、易维护的代码。</li><li>存量代码深度理解：提供千万行级代码索引，帮助开发者快速上手大型代码库，并用智能检索按需定位。</li><li>Agent Space 协作空间：多会话并行管理，让几条任务线同时推进。</li><li>鸿蒙能力：基于华为研发数据持续训练的鸿蒙代码增训模型，熟悉 ArkTS 高级语法与鸿蒙 API 生态，另有面向鸿蒙开发场景定制的智能体与配套技能。</li><li>效率特性：原生支持 CLI 与 TUI 终端直连，内置 Skills 市场，并提供持久化的长期记忆以记住编码风格与习惯。</li><li>质量特性：质量防护专家智能体覆盖单元测试、代码评审、代码分析到问题修复；企业级研发知识库支持把内部文档、技术资料作为问答上下文。</li><li>扩展与管理：自定义智能体支持企业、团队、个人分级创建，MCP 工具扩展接入更多工具，技能与规则可分级管理；管理端提供团队与成员角色管理、效能运营看板与精细化的 Token 配额控制。</li><li>安全合规：官网说明采用零信任架构控制访问，数据本地存储配合加密传输，智能体运行在网络沙箱中并做行为检测，内容风险可检测、可告警、可溯源。</li></ul>"
       },
       {
-        "title": "如何使用 华为推出的一站式AI编程助手",
-        "html": "<ol><li>打开官网产品页，先决定使用方式：直接在线体验，或下载 IDE（CodeArts Editor）在本地使用。</li><li>用华为云账号登录。官网常见问题里专门列出了登录失败与代理、host 配置相关的排查项，遇到问题可先对照。</li><li>把项目接进来，先让存量代码理解能力扫描一遍仓库，再开始改代码，避免在不了解结构的情况下动手。</li><li>用规范驱动开发的方式描述需求，让华为推出的一站式AI编程助手 先把意图拆成需求与开发任务，确认无误后再生成代码。</li><li>任务较多时在协作空间里开多个会话并行推进，分别跟踪进度。</li><li>提交前调用质量防护能力做单元测试、评审与分析，把问题拦在合并之前；团队还可把内部文档上传到知识库，让问答结果更贴合自家规范。</li><li>管理员在管理端配置成员角色与 Token 配额，并通过效能看板查看用量趋势，控制成本。</li></ol>"
+        "title": "如何使用 华为云码道 CodeArts",
+        "html": "<ol><li>打开官网产品页，先决定使用方式：直接在线体验，或下载 IDE（CodeArts Editor）在本地使用。</li><li>用华为云账号登录。官网常见问题里专门列出了登录失败与代理、host 配置相关的排查项，遇到问题可先对照。</li><li>把项目接进来，先让存量代码理解能力扫描一遍仓库，再开始改代码，避免在不了解结构的情况下动手。</li><li>用规范驱动开发的方式描述需求，让华为云码道 CodeArts 先把意图拆成需求与开发任务，确认无误后再生成代码。</li><li>任务较多时在协作空间里开多个会话并行推进，分别跟踪进度。</li><li>提交前调用质量防护能力做单元测试、评审与分析，把问题拦在合并之前；团队还可把内部文档上传到知识库，让问答结果更贴合自家规范。</li><li>管理员在管理端配置成员角色与 Token 配额，并通过效能看板查看用量趋势，控制成本。</li></ol>"
       },
       {
-        "title": "华为推出的一站式AI编程助手 的应用场景",
+        "title": "华为云码道 CodeArts 的应用场景",
         "html": "<ul><li>存量项目迭代：面对结构复杂、体量很大的老项目，先用代码理解能力摸清脉络再做增量开发。</li><li>标准化交付：用规范驱动开发把团队约定固化进流程，减少风格与结构上的分歧。</li><li>鸿蒙应用开发：借助鸿蒙专属模型与技能，处理 ArkTS 与鸿蒙 API 相关的开发工作。</li><li>质量保障：把测试、评审与问题修复交给防护型智能体，形成研发流程内的质量关卡。</li><li>企业知识沉淀：把内部技术文档接入知识库，让新成员也能查到一致的答案。</li><li>成本与合规治理：在管理端做配额与用量统计，同时满足对代码数据与访问权限的合规要求。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要把需求、开发、测试到交付串成链路的企业研发团队，以及做鸿蒙应用、要快速读懂大型存量代码库的开发者。</p><h3>需要注意</h3><p>官网提供在线体验与 IDE 下载两种入口，需用华为云账号登录；成员角色与 Token 配额在管理端配置，企业知识库需自行上传文档。</p><h3>同类怎么选</h3><p>偏个人编码可看 通义灵码、文心快码，偏 IDE 与终端代理可看 Cursor、Kiro CLI，偏大型代码库理解可看 Augment Code。</p>"
       }
     ],
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2026-12-22"
   },
   {
     "slug": "sketch2code",
@@ -48192,5 +48196,88 @@
     "subcategory": "ai-platform-api",
     "logo": "/logos/apiprice-app.ico",
     "domain": "apiprice.app"
+  },
+  {
+    "slug": "talents-ai-com",
+    "name": "TalentsAI",
+    "description": "属于AI办公工具·AI会议纪要分类。TalentsAI是一款AI办公工具领域的免费增值AI工具，TalentsAI是原壤（北京）智能科技有限公司（Humanlaya）推出的专家级数据标注平台。支持会议纪要。",
+    "url": "https://www.talents-ai.com/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "会议纪要"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "subcategory": "ai-office-meeting",
+    "logo": "/logos/talents-ai-com.png",
+    "domain": "talents-ai.com"
+  },
+  {
+    "slug": "experthub-tencent-com",
+    "name": "ExpertHub",
+    "description": "属于AI办公工具·AI会议纪要分类。ExpertHub是一款AI办公工具领域的免费增值AI工具，ExpertHub（智囊团）是腾讯旗下的大模型共建专家平台，致力于连接各领域专业人才与前沿AI项目。支持大模型。",
+    "url": "https://experthub.tencent.com/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "大模型"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "subcategory": "ai-office-meeting",
+    "logo": "/logos/experthub-tencent-com.png",
+    "domain": "experthub.tencent.com"
+  },
+  {
+    "slug": "corexpertdata-com",
+    "name": "Xpert",
+    "description": "属于AI编程工具·AI代码生成分类。Xpert是一款AI编程工具领域的免费增值AI工具，Xpert 专家社区是字节跳动推出的大模型专家数据平台，汇聚全球金融、法律、医疗、科研、编程等领域专家，共建高质量训练集与评测集（Ben…。支持编程、大模型。",
+    "url": "https://www.corexpertdata.com/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "编程",
+      "大模型"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/corexpertdata-com.png",
+    "domain": "corexpertdata.com"
+  },
+  {
+    "slug": "llmpricing-dev",
+    "name": "LLM Pricing",
+    "description": "属于AI开发平台·API服务平台分类。LLM Pricing是一款AI开发平台领域的免费增值AI工具，LLM Pricing是一个用于大模型选型、价格比较与 API 接入的目录网站，以「大模型价格一览」汇总主流模型价格、能力及各服务商报价。支持智能体、大模型、开源。",
+    "url": "https://llmpricing.dev/zh",
+    "categories": [
+      "ai-platform"
+    ],
+    "tags": [
+      "智能体",
+      "大模型",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "subcategory": "ai-platform-api",
+    "logo": "/logos/llmpricing-dev.ico",
+    "domain": "llmpricing.dev"
   }
 ]

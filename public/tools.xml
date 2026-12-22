@@ -976,6 +976,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/huaweicloud-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/huaweicloud-com.png</image:loc>
+      <image:title>华为云码道 CodeArts logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/sketch2code</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
