@@ -15130,9 +15130,13 @@
       {
         "title": "Shortcut 的应用场景",
         "html": "<p>官网列出的适用对象包括对冲基金、私募股权机构、银行、资产管理公司、FP&amp;A 团队、投资人、顾问公司、咨询公司、会计师事务所、家族办公室以及各类企业。从这份名单可以看出，Shortcut 的定位集中在「与数字和报表打交道的岗位」。</p><p>具体任务上，比较典型的是搭建与核对财务模型、批量处理表格数据、自动生成公式与报表，以及把散落在多个文件里的数据整理成可复用的结构。对需要频繁出模型的投资与财务团队，Shortcut 的价值在于把机械性操作交给智能体、减少手工出错；对咨询与会计团队，则适合用来加速数据整理与文档化流程。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>投行、私募、FP&amp;A 与会计师事务所里每天要写公式、搭 LBO/DCF 与三表模型的人，以及想把重复表格操作交给 AI 的财务团队。</p><h3>需要注意</h3><p>官网定位是金融与表格场景，不是通用聊天助手；除免费开始外区分个人与团队套餐，企业版另含审计与零数据留存等约定，订阅前按团队规模确认。模型给出的数字建议用「回溯到源文件」核对口径。</p><h3>同类怎么选</h3><p>只需要偶尔把自然语言转成公式，可先看 Excelly-AI 这类轻量工具；需要财务建模、Excel 加载项/CLI/桌面多端入口和数字溯源的团队，Shortcut 更对位。</p>"
       }
     ],
-    "updatedAt": "2026-09-28"
+    "updatedAt": "2026-12-23"
   },
   {
     "slug": "aitubiao-com",
@@ -48359,5 +48363,48 @@
     "subcategory": "ai-platform-api",
     "logo": "/logos/llmpricing-dev.ico",
     "domain": "llmpricing.dev"
+  },
+  {
+    "slug": "starcut-art",
+    "name": "StarCut",
+    "description": "属于AI音频工具·AI音频编辑分类。StarCut是一款AI音频工具领域的免费增值AI工具，StarCut是AI Agent驱动的智能视频剪辑工具。支持视频生成、字幕、智能体。",
+    "url": "https://starcut.art/",
+    "categories": [
+      "ai-audio"
+    ],
+    "tags": [
+      "视频生成",
+      "字幕",
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "subcategory": "ai-audio-edit",
+    "logo": "/logos/starcut-art.png",
+    "domain": "starcut.art"
+  },
+  {
+    "slug": "lobu-ai",
+    "name": "Lobu",
+    "description": "属于AI智能体·AI Agent框架分类。Lobu是一款AI智能体领域的免费增值AI工具，Open-source shared context layer for AI agents with governance。支持智能体、开源。",
+    "url": "https://lobu.ai/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/lobu-ai.ico",
+    "domain": "lobu.ai"
   }
 ]

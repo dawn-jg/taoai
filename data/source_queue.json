@@ -1243,5 +1243,148 @@
     "domain": "tyne.one",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:finaldeck-a5670e6e",
+    "name": "Finaldeck",
+    "desc": "AI tool that checks decks and reports against source files for errors.",
+    "url": "https://finaldeck.ai/",
+    "date": "2026-12-22",
+    "domain": "finaldeck.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:memrai-37716fa4",
+    "name": "Memrai",
+    "desc": "Turn PDFs and notes into a cited personal AI wiki.",
+    "url": "https://memrai.com/",
+    "date": "2026-12-22",
+    "domain": "memrai.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:peel-15d6219a",
+    "name": "Peel",
+    "desc": "AI tool that reverse-engineers YouTube video editing decisions.",
+    "url": "https://usepeel.com/",
+    "date": "2026-12-22",
+    "domain": "usepeel.com",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:ponderica-0dbc1d02",
+    "name": "Ponderica",
+    "desc": "A Mac assistant that researches, listens, and waits for user approval.",
+    "url": "https://ponderica.com/",
+    "date": "2026-12-22",
+    "domain": "ponderica.com",
+    "category": "ai-search",
+    "subcategory": "ai-search-engine"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:localepro-e67f9e9b",
+    "name": "LocalePro",
+    "desc": "WordPress plugin for automatic multilingual translation in 130 languages.",
+    "url": "https://localepro.com/",
+    "date": "2026-12-22",
+    "domain": "localepro.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:pixa-a618a3b6",
+    "name": "Pixa",
+    "desc": "AI tool that edits videos, creates product photos, and designs ads.",
+    "url": "https://pixa.com/",
+    "date": "2026-12-22",
+    "domain": "pixa.com",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:convella-2b9dde64",
+    "name": "Convella",
+    "desc": "Turns your YouTube channel into a website and newsletter.",
+    "url": "https://convella.com/",
+    "date": "2026-12-22",
+    "domain": "convella.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:ragnight-c2830ece",
+    "name": "Ragnight",
+    "desc": "AI teammates that prepare work using your company knowledge.",
+    "url": "https://ragnight.com/",
+    "date": "2026-12-22",
+    "domain": "ragnight.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51014305",
+    "name": "Scam Shield",
+    "desc": "a Chrome scam detector running on built-in Gemini Nano",
+    "url": "https://scamshieldapp.ai/",
+    "date": "2026-12-22",
+    "domain": "scamshieldapp.ai",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51014124",
+    "name": "Truediff",
+    "desc": "give your AI agent the full diff of a dependency update",
+    "url": "https://truediff.onetothousand.com/",
+    "date": "2026-12-22",
+    "domain": "truediff.onetothousand.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51010177",
+    "name": "Execution Tracing for Agents",
+    "desc": "Execution Tracing for Agents",
+    "url": "https://twitter.com/bashtwigs/status/2135405010015953311",
+    "date": "2026-12-22",
+    "domain": "twitter.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51009454",
+    "name": "Boltex 1.0.7",
+    "desc": "Local-first AI desktop, zero-CDP browser & E2E sync",
+    "url": "https://sparcle.app/boltex/",
+    "date": "2026-12-22",
+    "domain": "sparcle.app",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51006641",
+    "name": "ShipCheck by WestLabs",
+    "desc": "an AI first-time user for your web app",
+    "url": "https://go.withwest.net/shipcheck/",
+    "date": "2026-12-22",
+    "domain": "go.withwest.net",
+    "category": null,
+    "subcategory": null
   }
 ]

@@ -63,7 +63,7 @@
     "name": "AI智能体",
     "slug": "ai-agent",
     "icon": "🤖",
-    "count": 107,
+    "count": 108,
     "description": "AI Agent智能体搭建平台",
     "subcategories": {
       "ai-agent-framework": "AI Agent框架",
@@ -114,7 +114,7 @@
     "name": "AI音频工具",
     "slug": "ai-audio",
     "icon": "🎵",
-    "count": 105,
+    "count": 106,
     "description": "AI音乐、配音与音频处理",
     "subcategories": {
       "ai-audio-tts": "AI语音合成",
