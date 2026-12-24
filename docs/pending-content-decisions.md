@@ -1769,3 +1769,31 @@ browser 插件被 allowlist 排除与 existing-session 限制）。
 **四、下一批建议**
 
 精选页余 88 个缺笔记，继续每批 20 条；优先 profile 较完整、名称干净者：`studycorgi-com`、`motiofy`、`soloist-ai`、`alpha-sense-com`、`aidaxue-com`、`dall-e-3`、`obviously-ai`、`cloud-google-com`。
+
+---
+
+## 四十五、第 226 批（2026-12-24）：编辑选型笔记续补 20 条（188 → 208）
+
+**一、基线（以仓库 HEAD 为准）**
+
+- 起始 HEAD `fcb044a8`（含 12-23 新闻 cron 与日常「精选 +1 / 工具库 +2」）。工具 **1339**、精选白名单 `curated_tools.json` **276** = `tools.xml` 276；
+  教程 1232 全部 noindex（`tutorials` 白名单为空）；快讯 15 == `news.xml` 15；分类页 15、静态页 9；`categories.json` 15 类 count 合计 1339 == 工具总数。
+- 已写笔记 188 条，剩余 88 个精选待补；可索引合计 **276 + 15 + 15 + 9 = 315**。依 docs 第三十八至四十四节口径：教程不新增、只补精选页「编辑选型笔记」，不碰 `news.json`。
+
+**二、本批产出：编辑选型笔记 20 条（`curated_notes.json` 188 → 208，剩余 68 个精选待补）**
+
+- 新增条目：`sora`、`motiofy`、`chatpdf`、`you-com`、`felo-ai`、`qdrant-tech`、`alpha-sense-com`、`kaggle-com`、`originality-ai`、
+  `copyleaks-com`、`smodin-io`、`dall-e-3`、`mxnet-apache-org`、`obviously-ai`、`trancy-org`、`aistudio-baidu-com`、
+  `elementsofai-com`、`deepspeed`、`gradio`、`ibm-watsonx-ai`。
+- 结构沿用「适合谁 / 需要注意 / 同类怎么选」三问；事实均取自各工具已有 `tool_profiles.json` 的官方来源，未新增未经核实的事实。
+- 写入方式：追加进 `data/curated_notes.json`（`updated` 2026-12-24），并同步追加到 `data/tools.json` 对应工具正文末节「编辑选型笔记（2026-12）」、更新 `updatedAt` 为 2026-12-24。
+- 质检：新笔记 177–238 字；红线词 0、金额 0、标签闭合 20/20；14 字滑窗（仅计 ≥8 汉字）跨文 0、批内 0（初稿修正 4 处：copyleaks 与自身 profile 枚举句、elementsofai 翻译句、kaggle/mxnet 批内同类句、qdrant「推荐系统」改为「商品匹配」）；276 个精选工具正文均 ≥600 字且含自身名；`categories.json` 15 类 count 合计 1339 == 工具总数，无需重算。
+
+**三、自检**
+
+- `node scripts/generate-sitemap.mjs`：tools.xml 收录 276/1339、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15、categories.xml 15、static-pages.xml 9、sitemap-index 4 项。
+- 未动 `news.json`；推送后线上抽查与 robots 结果见自动化运行小结。
+
+**四、下一批建议**
+
+精选页余 68 个缺笔记，继续每批 20 条；优先 profile 较完整、名称干净者：`huimengi`、`astudio`、`pilex`、`tezign`、`nolibox-com`、`yinshu-me`、`moyin-com`、`lianqiai-cn`、`sheepgeo-com`、`aidaxue-com`、`cloud-google-com`。
