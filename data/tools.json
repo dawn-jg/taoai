@@ -3038,9 +3038,13 @@
       {
         "title": "灵犀速写 的应用场景",
         "html": "<p>灵犀速写 把文字与画面放在同一条流程里，因此适合的创作形态包括：</p><ul><li>长篇小说与网文连载：用章节创作与角色设定工作流推进日更。</li><li>短剧剧本：把已完成的小说改写成分集脚本，输出可拍摄的分镜与台词。</li><li>类型化仿写：用风格仿写工作流在保留自身特点的前提下贴近某种文风。</li><li>多作品并行管理：为不同项目建立独立工作区，资料互不干扰。</li><li>配套视觉：为作品产出角色立绘、场景插画与封面，减少外包环节。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>写长篇小说、网文连载的作者，以及需要把小说改编成短剧脚本、还想顺手做角色立绘和封面的创作者。</p><h3>需要注意</h3><p>它把角色档案、世界观词条与知识库放进创作流程，前期得先把设定补全；可视化工作流也要花时间搭模板。</p><h3>同类怎么选</h3><p>只做网文续写可对比墨狐AI；偏动漫图像与故事生成看NovelAI；要短剧拆集、分镜和封面一体化，灵犀速写覆盖更宽。</p>"
       }
     ],
-    "updatedAt": "2026-10-02"
+    "updatedAt": "2026-12-24"
   },
   {
     "slug": "copy-ai",
@@ -48486,5 +48490,69 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/lobu-ai.ico",
     "domain": "lobu.ai"
+  },
+  {
+    "slug": "32zi-com",
+    "name": "叁贰宝小说工坊",
+    "description": "属于AI写作工具·AI小说创作分类。叁贰宝小说工坊是一款AI写作工具领域的免费增值AI工具，叁贰宝小说工坊是叁贰子科技推出的 AI 长篇小说创作工作台，专为网文作者、连载创作者和内容工作室设计。支持设计、小说。",
+    "url": "https://www.32zi.com/sanerbao/",
+    "categories": [
+      "ai-writing"
+    ],
+    "tags": [
+      "设计",
+      "小说"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "subcategory": "ai-writing-novel",
+    "logo": "/logos/32zi-com.png",
+    "domain": "32zi.com"
+  },
+  {
+    "slug": "maliangwriter-com",
+    "name": "马良写作",
+    "description": "属于AI写作工具·AI小说创作分类。马良写作是一款AI写作工具领域的免费增值AI工具，马良写作（Maliang Writer）是专注长篇小说的 AI Agent 写作与工作流平台。支持智能体、自动化、小说、写作。",
+    "url": "https://maliangwriter.com/",
+    "categories": [
+      "ai-writing"
+    ],
+    "tags": [
+      "智能体",
+      "自动化",
+      "小说",
+      "写作"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "subcategory": "ai-writing-novel",
+    "logo": "/logos/maliangwriter-com.png",
+    "domain": "maliangwriter.com"
+  },
+  {
+    "slug": "keepnaro-com",
+    "name": "Keepnaro",
+    "description": "属于AI办公工具·AI文档处理分类。Keepnaro是一款AI办公工具领域的免费增值AI工具，Personal bookmark manager with optional AI-powered search。支持搜索。",
+    "url": "https://keepnaro.com/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "搜索"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-23",
+    "updatedAt": "2026-12-23",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/keepnaro-com.png",
+    "domain": "keepnaro.com"
   }
 ]

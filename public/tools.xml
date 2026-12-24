@@ -355,6 +355,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/lingxisuxie-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/lingxisuxie-com.jpg</image:loc>
+      <image:title>灵犀速写 logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/wenzhuangyuan-cn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

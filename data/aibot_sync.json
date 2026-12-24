@@ -1,5 +1,5 @@
 {
-  "lastMaxId": 92480,
-  "updated": "2026-12-23",
+  "lastMaxId": 92547,
+  "updated": "2026-12-24",
   "_note": "ai-bot.cn 工具同步水位：仅同步 ID > lastMaxId 的新站点；由 scripts/sync-aibot-tools.mjs 维护"
 }

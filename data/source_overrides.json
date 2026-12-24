@@ -10,5 +10,9 @@
   "llmpricing.dev": [
     "ai-platform",
     "ai-platform-api"
+  ],
+  "keepnaro.com": [
+    "ai-office",
+    "ai-office-doc"
   ]
 }

@@ -1386,5 +1386,181 @@
     "domain": "go.withwest.net",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:wery-257ebafd",
+    "name": "Wery",
+    "desc": "AI creative studio for videos, images, music, and stories.",
+    "url": "https://www.wery.ai/en",
+    "date": "2026-12-23",
+    "domain": "wery.ai",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-music"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:cape-70e73685",
+    "name": "Cape",
+    "desc": "A native macOS design canvas for AI coding agents.",
+    "url": "https://cape.so/",
+    "date": "2026-12-23",
+    "domain": "cape.so",
+    "category": "ai-design",
+    "subcategory": "ai-design-graphic"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:spronta-f8bcd019",
+    "name": "Spronta",
+    "desc": "AI-powered site search, analytics, and SEO monitoring tool.",
+    "url": "https://www.spronta.com/",
+    "date": "2026-12-23",
+    "domain": "spronta.com",
+    "category": "ai-search",
+    "subcategory": "ai-search-engine"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:nexplora-36aae681",
+    "name": "Nexplora",
+    "desc": "AI agents handle sales, support, finance, and coding for businesses.",
+    "url": "https://nexplora.ai/",
+    "date": "2026-12-23",
+    "domain": "nexplora.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:threecut-29a043f4",
+    "name": "ThreeCut",
+    "desc": "AI tool for talking head, faceless, and avatar videos.",
+    "url": "https://threecut.com/",
+    "date": "2026-12-23",
+    "domain": "threecut.com",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:thumbgate-44ecbc2b",
+    "name": "ThumbGate",
+    "desc": "Pre-action firewall that blocks AI coding agents from repeating mistakes.",
+    "url": "https://thumbgate.ai/",
+    "date": "2026-12-23",
+    "domain": "thumbgate.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:synter-a2340918",
+    "name": "Synter",
+    "desc": "AI media buying platform for search, social, and connected TV.",
+    "url": "https://synterai.com/",
+    "date": "2026-12-23",
+    "domain": "synterai.com",
+    "category": "ai-search",
+    "subcategory": "ai-search-engine"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:protocolcart-ded8638c",
+    "name": "ProtocolCart",
+    "desc": "Connects WooCommerce stores to AI shopping assistants like ChatGPT.",
+    "url": "https://protocolcart.com/",
+    "date": "2026-12-23",
+    "domain": "protocolcart.com",
+    "category": "ai-chat",
+    "subcategory": "ai-chat-general"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:huko-2be87f71",
+    "name": "Huko",
+    "desc": "Free AI video editor that turns ideas into animated videos.",
+    "url": "https://huko.ai/",
+    "date": "2026-12-23",
+    "domain": "huko.ai",
+    "category": "ai-video",
+    "subcategory": "ai-video-generation"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51027239",
+    "name": "Tillpad",
+    "desc": "Ephemeral workspaces and hard spend caps for AI agents",
+    "url": "https://tillpad.dev/",
+    "date": "2026-12-23",
+    "domain": "tillpad.dev",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51026629",
+    "name": "Saypace",
+    "desc": "Offline 45-IPA American English Audio Lab and Android AI",
+    "url": "https://saypace-english.github.io/american-english-ipa-chart/",
+    "date": "2026-12-23",
+    "domain": "saypace-english.github.io",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-edit"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51026199",
+    "name": "StillSafe",
+    "desc": "Check what keys and source maps your AI-built app ships",
+    "url": "https://stillsafe.galgrodetzki.workers.dev/",
+    "date": "2026-12-23",
+    "domain": "stillsafe.galgrodetzki.workers.dev",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51025071",
+    "name": "PhantomEnvironments",
+    "desc": "Training Agents in Fictional Worlds",
+    "url": "https://anmolkabra.com/blog/2026/phantom-environments/",
+    "date": "2026-12-23",
+    "domain": "anmolkabra.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51024113",
+    "name": "Which chips do AI agents pick?",
+    "desc": "Which chips do AI agents pick?",
+    "url": "https://socketindex.com/",
+    "date": "2026-12-23",
+    "domain": "socketindex.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51019306",
+    "name": "The_vission",
+    "desc": "AI News for Engineers",
+    "url": "https://jayaragul.github.io/THE_VISSION/",
+    "date": "2026-12-23",
+    "domain": "jayaragul.github.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51019226",
+    "name": "Airlock",
+    "desc": "let AI agents query production databases without a password",
+    "url": "https://dbshifts.com/demo",
+    "date": "2026-12-23",
+    "domain": "dbshifts.com",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
   }
 ]
