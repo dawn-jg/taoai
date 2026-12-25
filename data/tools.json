@@ -30500,9 +30500,13 @@
       {
         "title": "Vectorizer 的应用场景",
         "html": "<p>Vectorizer 解决的是「图片要放大或要被编辑」的问题，常见场景有：</p><ul><li>品牌与标志：把低分辨率 logo 转成矢量文件，便于印刷与多尺寸使用。</li><li>印刷与制版：把素材转成 EPS 或 PDF，满足印前对矢量格式的要求。</li><li>工程与制造：输出 DXF 用于 CAD 制图、刻字机与 CNC 加工路径。</li><li>网页与设计素材：SVG 体量小且可缩放，适合图标与插画在响应式页面中的使用。</li></ul><p>矢量化结果的质量高度依赖原图，噪点多或压缩痕迹明显的图片往往需要先做清理。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要把标志、插画、线稿、图表等位图放大或转成可编辑矢量文件的创作者，以及要把矢量化接入批量流程的开发者。</p><h3>需要注意</h3><p>处理在浏览器内完成，质量高度依赖原图，噪点多或压缩痕迹明显的图片建议先清理；免费额度与付费方案以官网定价页为准。</p><h3>同类怎么选</h3><p>专注于位图转矢量，可按下游输出格式选：网页用 SVG，印刷用 EPS/PDF，CAD 与 CNC 用 DXF；批量处理时 API 比逐张上传更合适。</p>"
       }
     ],
-    "updatedAt": "2026-09-29"
+    "updatedAt": "2026-12-25"
   },
   {
     "slug": "modaiyun-com",
@@ -48634,5 +48638,48 @@
     "subcategory": "ai-office-doc",
     "logo": "/logos/keepnaro-com.png",
     "domain": "keepnaro.com"
+  },
+  {
+    "slug": "youart-ai",
+    "name": "YouArt",
+    "description": "属于AI视频工具·AI视频生成分类。YouArt是一款AI视频工具领域的免费增值AI工具，YouArt是面向创作者与创意团队的多模型AI创作平台，集图像、视频、音频生成与编辑于一体。支持智能体、自动化、提示词。",
+    "url": "https://youart.ai/?invite=rz9q23",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "智能体",
+      "自动化",
+      "提示词"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "subcategory": "ai-video-generation",
+    "logo": "/logos/youart-ai.png",
+    "domain": "youart.ai"
+  },
+  {
+    "slug": "tryklint-ai",
+    "name": "Klint AI",
+    "description": "属于AI智能体·AI Agent框架分类。Klint AI是一款AI智能体领域的免费增值AI工具，AI agent tool for social media research and trend analysis。支持智能体、搜索。",
+    "url": "https://tryklint.ai/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "搜索"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/tryklint-ai.ico",
+    "domain": "tryklint.ai"
   }
 ]
