@@ -26241,9 +26241,13 @@
       {
         "title": "MonkeyCode 智能开发平台 的应用场景",
         "html": "<p>从官网给出的示例看，MonkeyCode 智能开发平台 覆盖的是从严肃项目到随手实验的一整段需求：</p><ul><li>用一段话描述玩法，让 AI 搭好项目骨架、处理碰撞检测并补上音效，一个下午做出可玩的小游戏。</li><li>丢进一条需求，让 AI 读懂仓库、沿用既有代码风格改文件、跑测试并提交 PR。</li><li>上线前安排一次安全体检，把常见漏洞、硬编码密钥与依赖风险整理成待修复清单。</li><li>写论文时让 AI 检索文献、列提纲、补实验代码、跑数据并完成 LaTeX 排版。</li><li>上传 CSV 或 Parquet 文件，描述想看的分析角度，由 AI 清洗数据、建模、画图并写出结论。</li><li>做技术选型时，让 AI 汇总公开资料、跑基准对比，输出带引用的调研报告。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>想用一句话让 AI 梳理需求、写文档、做数据分析，又需要接触本地代码库的开发者，以及有内网私有化部署要求的团队。</p><h3>需要注意</h3><p>浏览器端发起任务，涉及本地文件要另装桌面端 MonkeyWork 并授权文件夹，长任务可交给云端环境。核心代码已在 GitHub 开源，也支持企业内网独立部署；自动化代码审查、上线前安全体检与 SPEC 管理是它强调的差异点，建议先用小项目试用。</p><h3>同类怎么选</h3><p>偏浏览器里的对话式全栈生成看秒哒、CodeWave；偏 IDE 内补全看 Cursor、通义灵码；需要开源审计与内网部署时再考虑 MonkeyCode。</p>"
       }
     ],
-    "updatedAt": "2026-10-04"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "cli-iflow-cn",
@@ -48761,5 +48765,45 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/tryklint-ai.ico",
     "domain": "tryklint.ai"
+  },
+  {
+    "slug": "runthepress-com",
+    "name": "Run the Press",
+    "description": "属于AI写作工具·AI文章写作分类。Run the Press是一款AI写作工具领域的免费增值AI工具，Multi-site editorial platform for drafting, checking, and publishing…。支持文章写作。",
+    "url": "https://runthepress.com/",
+    "categories": [
+      "ai-writing"
+    ],
+    "tags": [
+      "文章写作"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "subcategory": "ai-writing-article",
+    "logo": "/logos/runthepress-com.ico",
+    "domain": "runthepress.com"
+  },
+  {
+    "slug": "sortbase-ai",
+    "name": "Sortbase",
+    "description": "属于AI办公工具·AI文档处理分类。Sortbase是一款AI办公工具领域的免费增值AI工具，Chrome extension to organize and transfer AI chats across platforms。支持聊天。",
+    "url": "https://sortbase.ai/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "聊天"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/sortbase-ai.ico",
+    "domain": "sortbase.ai"
   }
 ]

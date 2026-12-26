@@ -14,5 +14,13 @@
   "keepnaro.com": [
     "ai-office",
     "ai-office-doc"
+  ],
+  "runthepress.com": [
+    "ai-writing",
+    "ai-writing-article"
+  ],
+  "sortbase.ai": [
+    "ai-office",
+    "ai-office-doc"
   ]
 }

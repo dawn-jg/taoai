@@ -976,6 +976,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/monkeycode-ai-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/monkeycode-ai-com.png</image:loc>
+      <image:title>MonkeyCode 智能开发平台 logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/sourcegraph-com</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -1782,5 +1782,71 @@
     "domain": "ai-math.io",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:sourcinghq-3522672e",
+    "name": "SourcingHQ",
+    "desc": "AI sourcing assistant that collects and compares supplier quotes.",
+    "url": "https://sourcinghq.ai/",
+    "date": "2026-12-25",
+    "domain": "sourcinghq.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51056418",
+    "name": "AI Crew Room",
+    "desc": "Ask multiple AIs in one room and see where they disagree",
+    "url": "https://aicrewroom.com/",
+    "date": "2026-12-26",
+    "domain": "aicrewroom.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51053644",
+    "name": "AI Self Portraits in SVG",
+    "desc": "AI Self Portraits in SVG",
+    "url": "https://aiselfsvgs.com/",
+    "date": "2026-12-25",
+    "domain": "aiselfsvgs.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51051442",
+    "name": "Clothes Swap",
+    "desc": "browser-based AI clothes swapping, on-device and private",
+    "url": "https://swaptryon.com/",
+    "date": "2026-12-25",
+    "domain": "swaptryon.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51049377",
+    "name": "APrompt",
+    "desc": "500 free AI photo prompts for Gemini and ChatGPT",
+    "url": "https://aprompt.org/",
+    "date": "2026-12-25",
+    "domain": "aprompt.org",
+    "category": "ai-prompt",
+    "subcategory": "ai-prompt-library"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51047293",
+    "name": "Ravens",
+    "desc": "Start a task in one AI, pick it up in another",
+    "url": "https://ravens.run/",
+    "date": "2026-12-25",
+    "domain": "ravens.run",
+    "category": null,
+    "subcategory": null
   }
 ]
