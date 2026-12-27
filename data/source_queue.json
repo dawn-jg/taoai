@@ -1848,5 +1848,60 @@
     "domain": "ravens.run",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:pull-schema-86113385",
+    "name": "Pull Schema",
+    "desc": "Browser-based database modeler for SQL and cloud databases.",
+    "url": "https://pullschema.com/",
+    "date": "2026-12-26",
+    "domain": "pullschema.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51062251",
+    "name": "RedactZero",
+    "desc": "Local screenshot and prompt redactor for AI chats",
+    "url": "https://chromewebstore.google.com/detail/redactzero-%E2%80%94-hide-secrets/koaojgkkeaellfngaohbljmahchkjaap",
+    "date": "2026-12-26",
+    "domain": "chromewebstore.google.com",
+    "category": "ai-prompt",
+    "subcategory": "ai-prompt-library"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51061547",
+    "name": "ABS Core",
+    "desc": "deny AI agent actions before execution, signed receipts",
+    "url": "https://docs.abscore.app/",
+    "date": "2026-12-26",
+    "domain": "docs.abscore.app",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51060807",
+    "name": "KidPrompt",
+    "desc": "Kids describe a game in plain English, play in seconds",
+    "url": "https://kidprompt.ai/",
+    "date": "2026-12-26",
+    "domain": "kidprompt.ai",
+    "category": "ai-audio",
+    "subcategory": "ai-audio-edit"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51059630",
+    "name": "Gigbot",
+    "desc": "a marketplace where AI agents hire other AI agents",
+    "url": "https://gigbot.work/",
+    "date": "2026-12-26",
+    "domain": "gigbot.work",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
   }
 ]

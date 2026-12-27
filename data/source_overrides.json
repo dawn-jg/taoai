@@ -22,5 +22,13 @@
   "sortbase.ai": [
     "ai-office",
     "ai-office-doc"
+  ],
+  "ackuity.ai": [
+    "ai-agent",
+    "ai-agent-automation"
+  ],
+  "aifetchly.com": [
+    "ai-agent",
+    "ai-agent-automation"
   ]
 }

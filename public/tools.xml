@@ -661,6 +661,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/excelly-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/excelly-ai.png</image:loc>
+      <image:title>Excelly-AI logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/aijianli-cn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -15606,9 +15606,13 @@
       {
         "title": "Excelly-AI 的应用场景",
         "html": "<p>Excelly-AI 最直接的场景是「知道要算什么，但写不出公式」的时刻。销售、财务、运营岗位常要处理多列联动的汇总口径，用自然语言描述意图比手工拼函数更快，也更不容易写错括号与引用范围。</p><p>第二类场景是接手别人的表格。历史表格里往往堆着层层嵌套的公式，Excelly-AI 的解释功能可以把它们拆开讲清楚，比逐段搜索函数文档省事。第三类场景是跨表格软件迁移，把 Excel 公式批量转成 Google Sheets 版本，或反过来，减少手工改写。</p><p>计费方面，官网提供了带免费额度的入门方式与付费方案，免费与付费的分界可以对照官网的价格页确认。此外 Excelly-AI 还准备了公式速查表与计算器等辅助页面，可在写提示之前先去核对函数口径。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>常用 Excel 或 Google Sheets 做汇总、知道要算什么却写不出公式的销售与财务，以及接手历史表格、需看懂嵌套公式的人。</p><h3>需要注意</h3><p>官网有免费额度与付费方案，分界以价格页为准；生成公式附解释，但仍需对照自己表格的列结构核对引用范围。</p><h3>同类怎么选</h3><p>相比只吐公式的简易工具，它能上传 .xlsx 读取列结构，还支持公式解释、生成 VBA 及 Excel 与 Google Sheets 互转，团队版可接 Slack。</p>"
       }
     ],
-    "updatedAt": "2026-10-03"
+    "updatedAt": "2026-12-27"
   },
   {
     "slug": "sheetgod",
@@ -48885,5 +48889,47 @@
     "subcategory": "ai-office-doc",
     "logo": "/logos/sortbase-ai.ico",
     "domain": "sortbase.ai"
+  },
+  {
+    "slug": "ackuity-ai",
+    "name": "Ackuity",
+    "description": "属于AI智能体·AI自动化分类。Ackuity是一款AI智能体领域的免费增值AI工具，AI agent security checkpoint that controls actions before they run。支持UI设计、智能体。",
+    "url": "https://ackuity.ai/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "UI设计",
+      "智能体"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "subcategory": "ai-agent-automation",
+    "logo": "/logos/ackuity-ai.png",
+    "domain": "ackuity.ai"
+  },
+  {
+    "slug": "aifetchly-com",
+    "name": "aiFetchly",
+    "description": "属于AI智能体·AI自动化分类。aiFetchly是一款AI智能体领域的免费增值AI工具，Local-first desktop AI agent for business automation tasks。支持智能体、自动化。",
+    "url": "https://www.aifetchly.com/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "自动化"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "subcategory": "ai-agent-automation",
+    "logo": "/logos/aifetchly-com.png",
+    "domain": "aifetchly.com"
   }
 ]
