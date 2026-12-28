@@ -30,5 +30,13 @@
   "aifetchly.com": [
     "ai-agent",
     "ai-agent-automation"
+  ],
+  "prburn.pages.dev": [
+    "ai-coding",
+    "ai-coding-review"
+  ],
+  "deeptrainer.com": [
+    "ai-platform",
+    "ai-platform-deploy"
   ]
 }

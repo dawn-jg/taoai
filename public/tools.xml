@@ -1750,6 +1750,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/machine-learning-mastery</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/machine-learning-mastery.png</image:loc>
+      <image:title>Machine Learning Mastery logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/kaggle-com</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

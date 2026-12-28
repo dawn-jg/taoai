@@ -39207,9 +39207,13 @@
       {
         "title": "Machine Learning Mastery 的应用场景",
         "html": "<p>Machine Learning Mastery 的使用者主要是需要自己动手写模型的人：</p><ul><li>开发者转型：从工程背景补充机器学习与深度学习的实现能力。</li><li>工程团队内训：以教程和电子书作为统一的学习材料，按主题分阶段推进。</li><li>课程与自学：用主题列表规划学习路线，避免在东一篇西一篇的资料里打转。</li><li>按需查阅：已经上手后，把 Machine Learning Mastery 当作实现细节的参考手册，遇到具体主题时再翻对应教程。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>想亲手实现算法、从工程转向机器学习的开发者，以及需要统一教程做团队内训的技术负责人。</p><h3>需要注意</h3><p>内容以教程博客和电子书为主，强调从零实现算法而非只调框架，读时需自己跑代码；体系化推进按主题选对应电子书更合适。</p><h3>同类怎么选</h3><p>偏系统视频课可看 DeepLearning.AI，偏中文社区可看阿里云开发者社区；它更侧重按主题展开的动手教程与电子书。</p>"
       }
     ],
-    "updatedAt": "2026-09-28"
+    "updatedAt": "2026-12-28"
   },
   {
     "slug": "generative-ai-for-beginners",
@@ -48963,5 +48967,46 @@
     "subcategory": "ai-agent-automation",
     "logo": "/logos/aifetchly-com.png",
     "domain": "aifetchly.com"
+  },
+  {
+    "slug": "deeptrainer-com",
+    "name": "DeepTrainer",
+    "description": "属于AI开发平台·模型部署平台分类。DeepTrainer是一款AI开发平台领域的免费增值AI工具，An open-source framework for experimental AI research。支持搜索、开源。",
+    "url": "https://deeptrainer.com/",
+    "categories": [
+      "ai-platform"
+    ],
+    "tags": [
+      "搜索",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "subcategory": "ai-platform-deploy",
+    "logo": "/logos/deeptrainer-com.png",
+    "domain": "deeptrainer.com"
+  },
+  {
+    "slug": "prburn-pages-dev",
+    "name": "PRBurn",
+    "description": "属于AI编程工具·AI代码审查分类。PRBurn是一款AI编程工具领域的免费增值AI工具，Client-side auditor for AI-PR slop, thrash, and CI burn。支持代码审查。",
+    "url": "https://prburn.pages.dev/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "代码审查"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "subcategory": "ai-coding-review",
+    "logo": "/logos/prburn-pages-dev.png",
+    "domain": "prburn.pages.dev"
   }
 ]

@@ -1903,5 +1903,126 @@
     "domain": "gigbot.work",
     "category": "ai-agent",
     "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:wazam-092a643e",
+    "name": "Wazam",
+    "desc": "Paste a TikTok link to identify the movie or TV show it came from.",
+    "url": "https://trywazam.com/",
+    "date": "2026-12-27",
+    "domain": "trywazam.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:thinkgraph-ai-60c02749",
+    "name": "ThinkGraph AI",
+    "desc": "AI-powered SEO and content gap analyzer for WordPress blogs.",
+    "url": "https://thinkgraphai.com/",
+    "date": "2026-12-27",
+    "domain": "thinkgraphai.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51080183",
+    "name": "Study1Central",
+    "desc": "Offline-first study workspace (BYOK AI or Ollama)",
+    "url": "https://study1central.pages.dev/",
+    "date": "2026-12-28",
+    "domain": "study1central.pages.dev",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51079527",
+    "name": "VersyxDesk",
+    "desc": "Remote desktop, built for humans and AI",
+    "url": "https://versyx.digital/versyxdesk/",
+    "date": "2026-12-27",
+    "domain": "versyx.digital",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51079105",
+    "name": "AhaOnAir",
+    "desc": "Chrome extension bilingual subs for watch live streams",
+    "url": "https://ahaonair.kizuna.ai/en/",
+    "date": "2026-12-27",
+    "domain": "ahaonair.kizuna.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51076544",
+    "name": "2026 AI Wrapped",
+    "desc": "An interactive calendar of the year in AI",
+    "url": "https://wrapped2026.artfish.ai/",
+    "date": "2026-12-27",
+    "domain": "wrapped2026.artfish.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51075022",
+    "name": "GameHunt",
+    "desc": "78 browser games people built with AI",
+    "url": "https://gamehunt.lol/",
+    "date": "2026-12-27",
+    "domain": "gamehunt.lol",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51073836",
+    "name": "Quevvy",
+    "desc": "All-in-one AI app builder, BaaS, Auth, and hosting (free beta)",
+    "url": "https://quevvy.com/",
+    "date": "2026-12-27",
+    "domain": "quevvy.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51073186",
+    "name": "Orso",
+    "desc": "open-source Mac app that turns a GitHub repo to an CMS with AI",
+    "url": "https://projectorso.cc/",
+    "date": "2026-12-27",
+    "domain": "projectorso.cc",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51073077",
+    "name": "FitCheck",
+    "desc": "estimate which local AI models your GPU can run",
+    "url": "https://redlinecortex.itch.io/fitcheck",
+    "date": "2026-12-27",
+    "domain": "redlinecortex.itch.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51071562",
+    "name": "DLP in Miser AI Gateway",
+    "desc": "DLP in Miser AI Gateway",
+    "url": "https://rajeev.me/writing/miser-dlp-ai-gateway",
+    "date": "2026-12-27",
+    "domain": "rajeev.me",
+    "category": null,
+    "subcategory": null
   }
 ]

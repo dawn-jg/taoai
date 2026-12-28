@@ -87,7 +87,7 @@
     "name": "AI编程工具",
     "slug": "ai-coding",
     "icon": "💻",
-    "count": 84,
+    "count": 85,
     "description": "AI编程、代码生成与辅助",
     "subcategories": {
       "ai-coding-generator": "AI代码生成",
@@ -140,7 +140,7 @@
     "name": "AI开发平台",
     "slug": "ai-platform",
     "icon": "⚙️",
-    "count": 88,
+    "count": 89,
     "description": "AI开发框架、模型平台",
     "subcategories": {
       "ai-platform-training": "模型训练平台",
