@@ -1890,3 +1890,30 @@ browser 插件被 allowlist 排除与 existing-session 限制）。
 **四、下一批建议**
 
 精选页余 8 个缺笔记（收尾批）：`dexa-ai`、`lamini-ai`、`ai-google-2`、`baai-ac-cn`、`mmc-cc`、`xueshucha-youdao-com`、`xueshu-tuanxiang-com`、`aiseo-ai`。
+
+---
+
+## 四十九、第 230 批（2026-12-28）：编辑选型笔记收尾 8 条（272 → 280，精选 280/280 全覆盖）
+
+**一、基线（以仓库 HEAD b9004e16 为准）**
+
+- 起始 HEAD `b9004e16`（含 12-27 新闻 cron 与日常「精选 +1（excelly-ai）/ 工具库 +2」）。工具 **1348**、精选白名单 `curated_tools.json` **280**；已写笔记 272 条，剩余 8 条为 12-27 记录的收尾清单。
+- 教程 1232 全部 noindex（`tutorials` 白名单为空，`tutorials.xml` 不存在）；快讯 15 == `news.xml` 15；分类页 15、静态页 9；`categories.json` 15 类 count 合计 1348 == 工具总数。
+- 可索引合计 **280 + 15 + 15 + 9 = 319**。本轮为收尾批，未新增索引页，只补齐最后 8 个精选工具的编辑选型笔记。
+
+**二、本批产出：编辑选型笔记 8 条（`curated_notes.json` 272 → 280，剩余 0）**
+
+- 新增条目：`dexa-ai`（SearchGPT）、`lamini-ai`（GPT-4）、`ai-google-2`（PaLM 2）、`baai-ac-cn`（BAAI智源研究院）、`mmc-cc`（茅茅虫）、`xueshucha-youdao-com`（学术猹）、`xueshu-tuanxiang-com`（团象学术）、`aiseo-ai`（AISEO）。
+- 结构沿用「适合谁 / 需要注意 / 同类怎么选」三问；事实均取自各工具已有 `tool_profiles.json` 的官方来源，未新增未经核实的事实。8 条全部有既有官方资料来源可依，无跳过条目。
+- 写入方式：追加进 `data/curated_notes.json`（`updated` 2026-12-28），并同步追加到 `data/tools.json` 对应工具正文末节「编辑选型笔记（2026-12）」、更新 `updatedAt` 为 2026-12-28。
+- 质检：新笔记 187–211 字；红线词 0、金额 0；标签闭合 8/8；14 字滑窗（仅计 ≥8 汉字）跨文 0、批内 0（与既有笔记、自身 profile、教程正文比对）；280 个精选工具正文均 ≥600 字且含自身名；`categories.json` 15 类 count 合计 1348 == 工具总数，无需重算。
+
+**三、自检**
+
+- `node scripts/generate-sitemap.mjs`：tools.xml 收录 280/1348、tutorials.xml 收录 0/1232（文件不存在）、news.xml 15/15、categories.xml 15、static-pages.xml 9、sitemap-index 4 项。
+- 未动 `news.json`；工作区干净；提交 `d31f7434`，push 成功（`b9004e16..d31f7434`）。
+- 线上复核（代理 7897 返回 000，改用 node 直连；部署约 2 分钟生效）：8/8 个新补笔记页面 200、含「编辑选型笔记（2026-12）」与 2026-12-28、无 noindex、canonical 自指；`tools.xml` 200/280；`robots.txt` 200 且含 Sitemap 行并放行 GPTBot/ClaudeBot。
+
+**四、下一批建议**
+
+精选白名单 280 个工具的编辑选型笔记已全部覆盖（280/280）。后续批次随每日上新产生的精选新增项补笔记即可（每批按实际新增量，而非固定 20 条）；教程仍按 `tutorials` 白名单为空的口径保持 noindex，不新增。
