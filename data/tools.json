@@ -25531,9 +25531,13 @@
       {
         "title": "Open Assistant 的应用场景",
         "html": "<ul><li>对话模型研究：研究者用 Open Assistant 的数据集训练或评测指令跟随能力。</li><li>众包数据实践：团队借鉴它的人机协作标注流程，设计自己的反馈收集方案。</li><li>工程参考：开发者在搭建自有聊天服务时参考仓库前后端结构与接口设计。</li><li>课程与教学：Open Assistant 的开源栈适合作为大模型应用课程的示例项目。</li><li>数据集复用：把官方数据集用在模型对齐与评测实验中，减少从零采集的成本。</li><li>需要注意，项目已经停止维护，依赖版本与部署脚本可能过时，直接用于生产前要自行评估与升级。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>研究对话模型的研究者、需要众包标注参考的团队，以及想用现成数据集做评测的开发者。</p><h3>需要注意</h3><p>LAION 社区的开源对话模型项目，官方已说明开发阶段结束，oasst2 数据集已上传 Hugging Face；如今更偏向数据资产与工程参考，依赖和部署脚本可能过时，别直接用于生产。</p><h3>同类怎么选</h3><p>日常对话选 DeepSeek、通义等在线助手；做开源模型研究，它胜在聊天前端、数据收集工具与数据集一并开放。</p>"
       }
     ],
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2026-12-29"
   },
   {
     "slug": "pi-ai",
@@ -49008,5 +49012,46 @@
     "subcategory": "ai-coding-review",
     "logo": "/logos/prburn-pages-dev.png",
     "domain": "prburn.pages.dev"
+  },
+  {
+    "slug": "aura-try-com",
+    "name": "Aura",
+    "description": "属于AI图像工具·AI商品图生成分类。Aura是一款AI图像工具领域的免费增值AI工具，Aura 是专为服装电商推出的 AI 视觉创作工具，深度优化泳衣、内衣、睡衣等特殊品类的商品展示。支持商品图。",
+    "url": "https://www.aura-try.com/",
+    "categories": [
+      "ai-image"
+    ],
+    "tags": [
+      "商品图"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "subcategory": "ai-image-product",
+    "logo": "/logos/aura-try-com.png",
+    "domain": "aura-try.com"
+  },
+  {
+    "slug": "charterhq-io",
+    "name": "Charter",
+    "description": "属于AI智能体·AI Agent框架分类。Charter是一款AI智能体领域的免费增值AI工具，open-source AI agents builder, alternative to Dify。支持UI设计、智能体、开源。",
+    "url": "https://charterhq.io/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/charterhq-io.ico",
+    "domain": "charterhq.io"
   }
 ]

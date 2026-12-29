@@ -19,7 +19,7 @@
     "name": "AI图像工具",
     "slug": "ai-image",
     "icon": "🎨",
-    "count": 165,
+    "count": 166,
     "description": "AI绘画、图像生成与编辑",
     "subcategories": {
       "ai-image-illustration": "AI图片插画生成",
@@ -63,7 +63,7 @@
     "name": "AI智能体",
     "slug": "ai-agent",
     "icon": "🤖",
-    "count": 111,
+    "count": 112,
     "description": "AI Agent智能体搭建平台",
     "subcategories": {
       "ai-agent-framework": "AI Agent框架",

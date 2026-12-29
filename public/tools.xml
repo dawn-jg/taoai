@@ -940,6 +940,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/open-assistant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/open-assistant.png</image:loc>
+      <image:title>Open Assistant logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/hailuoai-com</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

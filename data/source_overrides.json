@@ -38,5 +38,9 @@
   "deeptrainer.com": [
     "ai-platform",
     "ai-platform-deploy"
+  ],
+  "charterhq.io": [
+    "ai-agent",
+    "ai-agent-framework"
   ]
 }

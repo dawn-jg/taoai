@@ -2024,5 +2024,93 @@
     "domain": "rajeev.me",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51093726",
+    "name": "Weight-space pruning",
+    "desc": "LLM agents prune models by editing weights",
+    "url": "https://research.bioscope.ai/posts/agentic-weight-space-pruning/",
+    "date": "2026-12-28",
+    "domain": "research.bioscope.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51091520",
+    "name": "Kivwick",
+    "desc": "Floating AI desktop assistant for Windows",
+    "url": "https://kivwick.in/",
+    "date": "2026-12-28",
+    "domain": "kivwick.in",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51091177",
+    "name": "7MEX",
+    "desc": "trading system for AI agents (Zig, Agentic trading)",
+    "url": "https://7mex.ai/",
+    "date": "2026-12-28",
+    "domain": "7mex.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51088907",
+    "name": "LanzAudio",
+    "desc": "Free AI-narrated history, classics and sleep stories",
+    "url": "https://lanzaudio.app/library",
+    "date": "2026-12-28",
+    "domain": "lanzaudio.app",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51087663",
+    "name": "Do you feel free using AI?",
+    "desc": "Do you feel free using AI?",
+    "url": "https://youpaywhodecides.alperugurcan.workers.dev/",
+    "date": "2026-12-28",
+    "domain": "youpaywhodecides.alperugurcan.workers.dev",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51085802",
+    "name": "Sculta",
+    "desc": "Parametric CAD and 3D Modeling for AI Agents",
+    "url": "https://sculta.net/",
+    "date": "2026-12-28",
+    "domain": "sculta.net",
+    "category": "ai-image",
+    "subcategory": "ai-image-3d"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51085608",
+    "name": "Snapser Studio",
+    "desc": "a game studio in a box, run by a team of AI buddies",
+    "url": "https://snapserstudio.com/",
+    "date": "2026-12-28",
+    "domain": "snapserstudio.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51083589",
+    "name": "AntiAIFilter",
+    "desc": "Browser-local anti-AI pixel filter and EXIF scrubber",
+    "url": "https://antiaifilter.app/",
+    "date": "2026-12-28",
+    "domain": "antiaifilter.app",
+    "category": null,
+    "subcategory": null
   }
 ]
