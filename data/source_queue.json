@@ -2112,5 +2112,115 @@
     "domain": "antiaifilter.app",
     "category": null,
     "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51111655",
+    "name": "CursorMesh",
+    "desc": "Visible multi-agent AI cursors for real Chrome and Edge",
+    "url": "https://cursormesh.app/",
+    "date": "2026-12-29",
+    "domain": "cursormesh.app",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51111485",
+    "name": "Kalamus",
+    "desc": "AI ePub translator that preserves original layout",
+    "url": "https://kalamus.app/en",
+    "date": "2026-12-29",
+    "domain": "kalamus.app",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51110779",
+    "name": "Pinin",
+    "desc": "Photo restoration, colorization and repair",
+    "url": "https://pinin.ai/",
+    "date": "2026-12-29",
+    "domain": "pinin.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51110139",
+    "name": "Inzuapp",
+    "desc": "AI assistant for restaurant pricing and profitability",
+    "url": "https://inzuapp.com/en",
+    "date": "2026-12-29",
+    "domain": "inzuapp.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51105051",
+    "name": "Policy Feed",
+    "desc": "Zero-JS, zero-AI CPSC/FDA recall screener (7,477 recalls)",
+    "url": "https://policyfeed.dev/check",
+    "date": "2026-12-29",
+    "domain": "policyfeed.dev",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51104812",
+    "name": "GridCheck",
+    "desc": "Test AI models on power grid and circuit design tasks",
+    "url": "https://gridcheck.ai/#try",
+    "date": "2026-12-29",
+    "domain": "gridcheck.ai",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51103731",
+    "name": "RedactLatch",
+    "desc": "Local, zero-network secret redactor for AI chats",
+    "url": "https://redactlatch.llmcosthub.com/",
+    "date": "2026-12-29",
+    "domain": "redactlatch.llmcosthub.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51103723",
+    "name": "Yamori",
+    "desc": "Stop AI slop, see your codebase as a plain-language map",
+    "url": "https://try-yamori.dev/",
+    "date": "2026-12-29",
+    "domain": "try-yamori.dev",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51102823",
+    "name": "SkyCanvasPro",
+    "desc": "Figma-compatible canvas for AI agents",
+    "url": "https://skycanvaspro.vercel.app/",
+    "date": "2026-12-29",
+    "domain": "skycanvaspro.vercel.app",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51101838",
+    "name": "Postman for AI Agents",
+    "desc": "Postman for AI Agents",
+    "url": "https://www.mockagent.online/",
+    "date": "2026-12-29",
+    "domain": "mockagent.online",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
   }
 ]

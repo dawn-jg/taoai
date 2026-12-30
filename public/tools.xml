@@ -2245,6 +2245,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/ai-prompt-generator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/ai-prompt-generator.png</image:loc>
+      <image:title>AI Prompt Generator logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/aishort</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

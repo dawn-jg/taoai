@@ -42780,9 +42780,13 @@
       {
         "title": "AI Prompt Generator 的应用场景",
         "html": "<p>AI Prompt Generator 适合几类具体的提示词需求：</p><ul><li><strong>写作与办公任务</strong>：把「帮我写一份年终总结」这类口语化需求，转成带角色设定与输出格式的结构化提示词。</li><li><strong>图像创作</strong>：需要控制画面风格、光照与画幅比例时，可以用图像类生成器补全这些参数。</li><li><strong>开源扩散模型调参</strong>：使用 SD 或 SDXL 时，正面与负面提示词分开生成，减少反复试错。</li><li><strong>视频脚本与分镜</strong>：给 Sora、Veo、Kling 这类文本转视频模型写镜头运动与画面描述。</li><li><strong>跨模型迁移</strong>：同一想法要在不同模型上复用，可按模型各生成一版而不是照搬。</li><li><strong>隐私敏感场景</strong>：官网声明不需要账号、不保存输入的想法与生成的提示词，适合不想留痕的使用者。</li></ul><p>官网也提醒，提示词质量仍需自己复核，生成结果只是起点。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要把口语化想法改写成结构化提示词的创作者，尤其是同时使用 ChatGPT、Claude、Midjourney 等对话与图像模型的用户。</p><h3>需要注意</h3><p>官网称免费、无需注册，也不保存输入与生成内容；输入上限 300 字，流式输出，结果仍需复核后再粘贴到目标工具。</p><h3>同类怎么选</h3><p>它按目标模型拆分生成器并附各模型提示词指南；若只需单一模型的通用模板，可优先看模板库型工具，跨模型复用想法时更合适。</p>"
       }
     ],
-    "updatedAt": "2026-10-06"
+    "updatedAt": "2026-12-30"
   },
   {
     "slug": "aishort",
@@ -49053,5 +49057,46 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/charterhq-io.ico",
     "domain": "charterhq.io"
+  },
+  {
+    "slug": "biao-vvcut-cn",
+    "name": "智审标",
+    "description": "属于AI办公工具·AI文档处理分类。智审标是一款AI办公工具领域的免费增值AI工具，智审标是面向投标团队的在线 AI 审标工具，专注在交标前排查风险。支持文档处理。",
+    "url": "https://biao.vvcut.cn/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "文档处理"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/biao-vvcut-cn.png",
+    "domain": "biao.vvcut.cn"
+  },
+  {
+    "slug": "agent-trust-gateway-onrender-com",
+    "name": "AegisAgent",
+    "description": "属于AI智能体·AI Agent框架分类。AegisAgent是一款AI智能体领域的免费增值AI工具，Open-source firewall for AI agents (<5ms loop breaker)。支持智能体、开源。",
+    "url": "https://agent-trust-gateway.onrender.com/",
+    "categories": [
+      "ai-agent"
+    ],
+    "tags": [
+      "智能体",
+      "开源"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "subcategory": "ai-agent-framework",
+    "logo": "/logos/agent-trust-gateway-onrender-com.png",
+    "domain": "agent-trust-gateway.onrender.com"
   }
 ]
