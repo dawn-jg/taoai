@@ -2011,6 +2011,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/matrix-tencent-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/matrix-tencent-com.png</image:loc>
+      <image:title>朱雀AI检测助手 logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/gptzero-me</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

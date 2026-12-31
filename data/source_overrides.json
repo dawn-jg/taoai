@@ -42,5 +42,13 @@
   "charterhq.io": [
     "ai-agent",
     "ai-agent-framework"
+  ],
+  "docugen.dev": [
+    "ai-office",
+    "ai-office-doc"
+  ],
+  "obto.co": [
+    "ai-coding",
+    "ai-coding-generator"
   ]
 }

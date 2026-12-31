@@ -41379,9 +41379,13 @@
       {
         "title": "腾讯推出的AI内容检测助手 的应用场景",
         "html": "<ul><li>内容平台初筛：投稿量大的平台用 腾讯推出的AI内容检测助手 做第一道过滤，再交人工终审。</li><li>学术与出版场景：辅助判断稿件是否存在大面积机器生成内容，作为编辑判断的参考项之一。</li><li>图片素材审核：识别疑似 AI 生成的配图，避免版权与真实性风险。</li><li>媒体自查：发布前对稿件做一次机检，减少后续更正的成本。</li><li>产品集成：通过 API 把检测能力嵌入自有系统，统一在后台查看判定结果。</li><li>需要注意判定存在边界情况，改写程度高的文本可能难以识别，训练语料之外的领域也会有偏差，因此不适合作为唯一的判定依据。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要初筛投稿、稿件或配图是否由 AI 生成的内容平台编辑、学术出版与媒体审核人员，以及想把检测能力接入自有系统的开发者。</p><h3>需要注意</h3><p>官方定位是辅助判断，结果不能作为审查或处罚的唯一依据；文本与图片入口判定逻辑不同，短文本波动较大，检测前应去掉个人信息。</p><h3>同类怎么选</h3><p>它由腾讯提供，强调中文数据表现，并提供中英文界面与 API；偶尔单次判断用网页入口即可，需要批量处理再选 API 接入。</p>"
       }
     ],
-    "updatedAt": "2026-10-08"
+    "updatedAt": "2026-12-31"
   },
   {
     "slug": "gptzero-me",
@@ -49098,5 +49102,45 @@
     "subcategory": "ai-agent-framework",
     "logo": "/logos/agent-trust-gateway-onrender-com.png",
     "domain": "agent-trust-gateway.onrender.com"
+  },
+  {
+    "slug": "docugen-dev",
+    "name": "DocuGen AI",
+    "description": "属于AI办公工具·AI文档处理分类。DocuGen AI是一款AI办公工具领域的免费增值AI工具，AI tool that generates PRDs, UX briefs, and tech specs。支持UI设计。",
+    "url": "https://docugen.dev/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "UI设计"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "subcategory": "ai-office-doc",
+    "logo": "/logos/docugen-dev.ico",
+    "domain": "docugen.dev"
+  },
+  {
+    "slug": "obto-co",
+    "name": "OBTO",
+    "description": "属于AI编程工具·AI代码生成分类。OBTO是一款AI编程工具领域的免费增值AI工具，MCP-native platform to build and deploy full-stack apps via AI。支持UI设计。",
+    "url": "https://www.obto.co/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "UI设计"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "subcategory": "ai-coding-generator",
+    "logo": "/logos/obto-co.png",
+    "domain": "obto.co"
   }
 ]
