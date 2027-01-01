@@ -1417,6 +1417,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/bohrium-com</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/bohrium-com.png</image:loc>
+      <image:title>Bohrium logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/dexa-ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

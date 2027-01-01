@@ -34474,8 +34474,8 @@
   },
   {
     "slug": "bohrium-com",
-    "name": "新一代科研知识库与AI学术搜索平台",
-    "description": "新一代科研知识库与AI学术搜索平台是一款AI搜索引擎领域的免费增值AI工具，新一代科研知识库与AI学术搜索平台。支持AI搜索引。",
+    "name": "Bohrium",
+    "description": "Bohrium 是新一代科研知识库与 AI 学术搜索平台，官网主张「Evidence-backed AI for Scientific Research」，把学术对话、文献发现、知识库沉淀与学术写作放在同一个界面里。",
     "url": "https://www.bohrium.com/",
     "categories": [
       "ai-search"
@@ -34492,23 +34492,27 @@
     "domain": "bohrium.com",
     "detailed_content": [
       {
-        "title": "新一代科研知识库与AI学术搜索平台 是什么",
-        "html": "<p>新一代科研知识库与AI学术搜索平台 指的是 Bohrium，官网首页的英文主张是「Evidence-backed AI for Scientific Research」，也就是做有证据支撑的科研 AI。它把聊天、检索与阅读放在同一个界面里：左侧导航能看到 New Chat、Discover、Knowledge Base、Academic Writing、Agents、Chat with Paper 等入口。页面标题同样写着「Explore further. Understand more」，整体定位偏向帮研究者把查文献、读论文、写综述这几件事串起来。</p>"
+        "title": "Bohrium 是什么",
+        "html": "<p>Bohrium 官网首页的英文主张是「Evidence-backed AI for Scientific Research」，也就是做有证据支撑的科研 AI。它把聊天、检索与阅读放在同一个界面里：左侧导航能看到 New Chat、Discover、Knowledge Base、Academic Writing、Agents、Chat with Paper 等入口。页面标题同样写着「Explore further. Understand more」，整体定位偏向帮研究者把查文献、读论文、写综述这几件事串起来。</p>"
       },
       {
-        "title": "新一代科研知识库与AI学术搜索平台 的主要功能",
-        "html": "<p>新一代科研知识库与AI学术搜索平台 的界面把科研流程切成了若干模块，首页列出的功能点包括：</p><ul><li>学术对话：在 New Chat 里发起提问，回答带来源标注（Source）。</li><li>文献发现：Discover 与 Feeds 用来浏览和筛选最新的研究动态。</li><li>知识库：Knowledge Base 用来沉淀自己的文献与资料。</li><li>学术写作：Literature Review Writer 支持更快地写文献综述，并强调内容有真实论文支撑。</li><li>论文伴读：Chat with Paper 面向单篇论文的问答。</li><li>智能体：Agents 区域里有面向科研的智能体，其中 BioMaster 专注生物研究与可复现工作流。</li><li>语种切换：右上角提供 English（EN）等语言入口。</li></ul>"
+        "title": "Bohrium 的主要功能",
+        "html": "<p>Bohrium 的界面把科研流程切成了若干模块，首页列出的功能点包括：</p><ul><li>学术对话：在 New Chat 里发起提问，回答带来源标注（Source）。</li><li>文献发现：Discover 与 Feeds 用来浏览和筛选最新的研究动态。</li><li>知识库：Knowledge Base 用来沉淀自己的文献与资料。</li><li>学术写作：Literature Review Writer 支持更快地写文献综述，并强调内容有真实论文支撑。</li><li>论文伴读：Chat with Paper 面向单篇论文的问答。</li><li>智能体：Agents 区域里有面向科研的智能体，其中 BioMaster 专注生物研究与可复现工作流。</li><li>语种切换：右上角提供 English（EN）等语言入口。</li></ul>"
       },
       {
-        "title": "如何使用 新一代科研知识库与AI学术搜索平台",
-        "html": "<p>按官网导航的排布，新一代科研知识库与AI学术搜索平台 的常规用法可以这样组织：</p><ol><li>先从首页的快捷动作入手，页面给了「Write a literature review」「Read a paper」「Conduct in-depth research」三个常见起点。</li><li>需要泛读时进 Discover，用 Feeds 与筛选把感兴趣的研究方向缩小。</li><li>遇到想细读的论文，交给 Chat with Paper 逐篇提问。</li><li>把常用的文献与资料归到 Knowledge Base，形成自己的资料库。</li><li>写综述时切到 Literature Review Writer，让产出对齐真实文献。</li><li>生物方向的课题可以去 Agents 里试 BioMaster。</li></ol>"
+        "title": "如何使用 Bohrium",
+        "html": "<p>按官网导航的排布，Bohrium 的常规用法可以这样组织：</p><ol><li>先从首页的快捷动作入手，页面给了「Write a literature review」「Read a paper」「Conduct in-depth research」三个常见起点。</li><li>需要泛读时进 Discover，用 Feeds 与筛选把感兴趣的研究方向缩小。</li><li>遇到想细读的论文，交给 Chat with Paper 逐篇提问。</li><li>把常用的文献与资料归到 Knowledge Base，形成自己的资料库。</li><li>写综述时切到 Literature Review Writer，让产出对齐真实文献。</li><li>生物方向的课题可以去 Agents 里试 BioMaster。</li></ol>"
       },
       {
-        "title": "新一代科研知识库与AI学术搜索平台 的应用场景",
-        "html": "<p>结合官方对「有证据支撑」的强调，新一代科研知识库与AI学术搜索平台 适合下面这些场景：</p><ul><li>选题调研：先摸清某个方向的近期进展，再决定切口。</li><li>综述撰写：用带来源引用的写作助手加快文献综述的初稿。</li><li>论文精读：围绕单篇论文连续追问，把方法细节问清楚。</li><li>资料管理：把散落的文献集中到知识库，减少重复查找。</li><li>交叉方向探索：生物等垂直领域可以直接调用对应的科研智能体。</li></ul>"
+        "title": "Bohrium 的应用场景",
+        "html": "<p>结合官方对「有证据支撑」的强调，Bohrium 适合下面这些场景：</p><ul><li>选题调研：先摸清某个方向的近期进展，再决定切口。</li><li>综述撰写：用带来源引用的写作助手加快文献综述的初稿。</li><li>论文精读：围绕单篇论文连续追问，把方法细节问清楚。</li><li>资料管理：把散落的文献集中到知识库，减少重复查找。</li><li>交叉方向探索：生物等垂直领域可以直接调用对应的科研智能体。</li></ul>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>需要把查文献、读论文、写综述串起来的科研人员与研究生，尤其是做选题调研、常管理大量文献的人。</p><h3>需要注意</h3><p>回答带来源标注、强调真实论文支撑，但它仍是辅助工具；界面导航为英文，右上角提供 English 等语言入口。</p><h3>同类怎么选</h3><p>单篇精读用 Chat with Paper，综述初稿用 Literature Review Writer，沉淀资料靠 Knowledge Base，生物课题可试 Agents 里的 BioMaster。</p>"
       }
     ],
-    "updatedAt": "2026-10-05"
+    "updatedAt": "2027-01-01"
   },
   {
     "slug": "dexa-ai",
@@ -49142,5 +49146,46 @@
     "subcategory": "ai-coding-generator",
     "logo": "/logos/obto-co.png",
     "domain": "obto.co"
+  },
+  {
+    "slug": "swarmpane-com",
+    "name": "SwarmPane",
+    "description": "属于AI编程工具·AI编程助手分类。SwarmPane是一款AI编程工具领域的免费增值AI工具，Run multiple AI coding agents like Claude Code and Codex in parallel。支持智能体、编程。",
+    "url": "https://swarmpane.com/",
+    "categories": [
+      "ai-coding"
+    ],
+    "tags": [
+      "智能体",
+      "编程"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "subcategory": "ai-coding-ide",
+    "logo": "/logos/swarmpane-com.ico",
+    "domain": "swarmpane.com"
+  },
+  {
+    "slug": "ciny-io",
+    "name": "Ciny",
+    "description": "属于AI视频工具·AI视频编辑分类。Ciny是一款AI视频工具领域的免费增值AI工具，AI Mac screen recorder that auto-edits raw takes into demo videos。支持视频生成。",
+    "url": "https://ciny.io/",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频生成"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "subcategory": "ai-video-edit",
+    "logo": "/logos/ciny-io.svg",
+    "domain": "ciny.io"
   }
 ]

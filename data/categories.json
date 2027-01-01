@@ -36,7 +36,7 @@
     "name": "AI视频工具",
     "slug": "ai-video",
     "icon": "🎬",
-    "count": 138,
+    "count": 139,
     "description": "AI视频生成与编辑工具",
     "subcategories": {
       "ai-video-generation": "AI视频生成",
@@ -87,7 +87,7 @@
     "name": "AI编程工具",
     "slug": "ai-coding",
     "icon": "💻",
-    "count": 86,
+    "count": 87,
     "description": "AI编程、代码生成与辅助",
     "subcategories": {
       "ai-coding-generator": "AI代码生成",

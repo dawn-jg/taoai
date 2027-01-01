@@ -2464,5 +2464,148 @@
     "domain": "wikis.ai",
     "category": "ai-platform",
     "subcategory": "ai-platform-training"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:sonik-ai-e8e6d3b3",
+    "name": "Sonik AI",
+    "desc": "AI assistant for chat, browser tasks, coding, and design.",
+    "url": "https://sonikai.io/",
+    "date": "2026-12-31",
+    "domain": "sonikai.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:cadding-7dbd1ddd",
+    "name": "Cadding",
+    "desc": "Browser-based AI CAD tool for designing 3D-printable parts.",
+    "url": "https://cadding.io/",
+    "date": "2026-12-31",
+    "domain": "cadding.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:magent-de3e3181",
+    "name": "Magent",
+    "desc": "Clinical calculators and medical code lookup API for AI agents.",
+    "url": "https://magentlab.com/",
+    "date": "2026-12-31",
+    "domain": "magentlab.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:spackit-b94795ad",
+    "name": "Spackit",
+    "desc": "MCP server that gives AI agents 18 video editing styles for reels.",
+    "url": "https://spackit.com/",
+    "date": "2026-12-31",
+    "domain": "spackit.com",
+    "category": "ai-video",
+    "subcategory": "ai-video-edit"
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:huetray-b93bac09",
+    "name": "HueTray",
+    "desc": "Free browser tool to tile and export 300 DPI seamless patterns for POD.",
+    "url": "https://huetray.com/",
+    "date": "2026-12-31",
+    "domain": "huetray.com",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "futuretools",
+    "key": "ft:pulselake-512c0ca8",
+    "name": "PulseLake",
+    "desc": "AI-native operating system for end-to-end market research.",
+    "url": "https://www.pulselake.co/",
+    "date": "2026-12-31",
+    "domain": "pulselake.co",
+    "category": "ai-search",
+    "subcategory": "ai-search-engine"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51141737",
+    "name": "SilentDiff",
+    "desc": "audit what your AI coding agent changed vs. what you asked",
+    "url": "https://cozec.github.io/silentdiff/",
+    "date": "2027-01-01",
+    "domain": "cozec.github.io",
+    "category": null,
+    "subcategory": null
+  },
+  {
+    "source": "hn",
+    "key": "hn:51135741",
+    "name": "Igotchu",
+    "desc": "Evidence-gated security and SEO audits for AI coding agents",
+    "url": "https://abhijeeth12.github.io/igotchu/",
+    "date": "2026-12-31",
+    "domain": "abhijeeth12.github.io",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51135653",
+    "name": "Science Signals",
+    "desc": "AI finds the 5 most important science papers daily",
+    "url": "https://sciencesignals.com/",
+    "date": "2026-12-31",
+    "domain": "sciencesignals.com",
+    "category": "ai-search",
+    "subcategory": "ai-search-academic"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51130642",
+    "name": "AdaShape 0.4",
+    "desc": "a 3D modeler that tries to be uncomplicated",
+    "url": "https://www.adashape.com/",
+    "date": "2026-12-31",
+    "domain": "adashape.com",
+    "category": "ai-image",
+    "subcategory": "ai-image-3d"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51129709",
+    "name": "Scrim UI",
+    "desc": "197 React motion, shader, and AI UI components",
+    "url": "https://scrimui.dev/",
+    "date": "2026-12-31",
+    "domain": "scrimui.dev",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51128500",
+    "name": "Realdetector MCP",
+    "desc": "Reality check and injection firewall for AI agents",
+    "url": "https://realdetector.ai/agents",
+    "date": "2026-12-31",
+    "domain": "realdetector.ai",
+    "category": "ai-agent",
+    "subcategory": "ai-agent-framework"
+  },
+  {
+    "source": "hn",
+    "key": "hn:51128256",
+    "name": "Sgyal",
+    "desc": "Local AI for Mac/Linux with a scanner for Claude trackers",
+    "url": "https://sgyal.ai/",
+    "date": "2026-12-31",
+    "domain": "sgyal.ai",
+    "category": "ai-design",
+    "subcategory": "ai-design-ui"
   }
 ]

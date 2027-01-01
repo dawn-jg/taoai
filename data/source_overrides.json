@@ -50,5 +50,21 @@
   "obto.co": [
     "ai-coding",
     "ai-coding-generator"
+  ],
+  "swarmpane.com": [
+    "ai-coding",
+    "ai-coding-ide"
+  ],
+  "ciny.io": [
+    "ai-video",
+    "ai-video-edit"
+  ],
+  "spackit.com": [
+    "ai-video",
+    "ai-video-edit"
+  ],
+  "sciencesignals.com": [
+    "ai-search",
+    "ai-search-academic"
   ]
 }
