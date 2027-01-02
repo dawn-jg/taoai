@@ -21235,9 +21235,13 @@
       {
         "title": "Manus 的应用场景",
         "html": "<ul><li><strong>交付类任务</strong>：需要产出幻灯片、文档或网页原型的日常工作。</li><li><strong>建站与原型</strong>：把想法快速做成可访问的页面。</li><li><strong>调研类工作</strong>：用 Wide Research 完成需要覆盖较多来源的课题。</li><li><strong>跨应用流程自动化</strong>：把分散在多个工具里的重复步骤串起来。</li><li><strong>内容与设计</strong>：借助 AI 图像生成器、AI 音乐生成器等模块产出素材。</li><li><strong>个人与团队日常</strong>：从个人事务到团队协作流程都可以尝试交给 Manus 推进。</li></ul><p>Manus 处理的是「把事情做完」这类任务，效果取决于需求描述是否清晰；首次使用时建议从边界清楚的小任务开始，再逐步扩大委托范围。</p>"
+      },
+      {
+        "title": "编辑选型笔记（2026-12）",
+        "html": "<h3>适合谁</h3><p>想把整件事交给智能体并直接拿到成品的人，例如做幻灯片、建网站、做设计；也适合想自动化跨应用重复流程的个人与团队。</p><h3>需要注意</h3><p>效果取决于需求描述是否清晰，首次建议从边界清楚的小任务开始；涉及对外发布与数据准确性时保留人工确认。</p><h3>同类怎么选</h3><p>它定位为「行动引擎」而非问答助手。单点任务可用其 AI 幻灯片、AI 设计、AI 图像与音乐生成器；大范围调研看 Wide Research，代操作网页用浏览器操作员。</p>"
       }
     ],
-    "updatedAt": "2026-09-27"
+    "updatedAt": "2027-01-02"
   },
   {
     "slug": "autoglm-zhipuai-cn",
@@ -49187,5 +49191,46 @@
     "subcategory": "ai-video-edit",
     "logo": "/logos/ciny-io.svg",
     "domain": "ciny.io"
+  },
+  {
+    "slug": "picsart-com",
+    "name": "Firegoat",
+    "description": "属于AI视频工具·AI视频生成分类。Firegoat是一款AI视频工具领域的免费增值AI工具，Picsart&#x27;s AI video model generates 5–15s clips with sound。支持视频生成、大模型。",
+    "url": "https://picsart.com/blog/introducing-firegoat-ai-video-model/",
+    "categories": [
+      "ai-video"
+    ],
+    "tags": [
+      "视频生成",
+      "大模型"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "subcategory": "ai-video-generation",
+    "logo": "/logos/picsart-com.png",
+    "domain": "picsart.com"
+  },
+  {
+    "slug": "intellislide-ai",
+    "name": "IntelliSlide",
+    "description": "属于AI办公工具·AI PPT生成分类。IntelliSlide是一款AI办公工具领域的免费增值AI工具，AI PowerPoint add-in for consulting-grade slides and charts。支持PPT。",
+    "url": "https://intellislide.ai/",
+    "categories": [
+      "ai-office"
+    ],
+    "tags": [
+      "PPT"
+    ],
+    "featured": false,
+    "rating": 4,
+    "pricing": "freemium",
+    "createdAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "subcategory": "ai-office-ppt",
+    "logo": "/logos/intellislide-ai.ico",
+    "domain": "intellislide.ai"
   }
 ]

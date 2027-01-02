@@ -36,7 +36,7 @@
     "name": "AI视频工具",
     "slug": "ai-video",
     "icon": "🎬",
-    "count": 139,
+    "count": 140,
     "description": "AI视频生成与编辑工具",
     "subcategories": {
       "ai-video-generation": "AI视频生成",
@@ -49,7 +49,7 @@
     "name": "AI办公工具",
     "slug": "ai-office",
     "icon": "📊",
-    "count": 231,
+    "count": 232,
     "description": "AI办公效率、PPT、文档",
     "subcategories": {
       "ai-office-ppt": "AI PPT生成",

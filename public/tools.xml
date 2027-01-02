@@ -715,6 +715,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://taoai365.com/tools/manus-im</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>/logos/manus-im.png</image:loc>
+      <image:title>Manus logo</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://taoai365.com/tools/autoglm-zhipuai-cn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
